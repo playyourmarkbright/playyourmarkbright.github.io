@@ -4,16 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Play your Mark Bright</title>
-  <!-- Load Tailwind CSS for responsive layout utilities -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-stadium: #111914;
-      --bg-slate: #1a241d;
+      --bg-stadium: #141b16;
+      --bg-slate: #1c241e;
       --parchment: #e8d5a8;
       --parchment-light: #f3e5c3;
       --gold-foil: #c4a46a;
@@ -32,10 +31,11 @@
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100dvh;
       background-color: var(--bg-stadium);
       background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(196, 164, 106, 0.16) 0%, transparent 55%),
-        radial-gradient(ellipse at 50% 100%, rgba(20, 42, 26, 0.72) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 0%, rgba(196, 164, 106, 0.14) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 100%, rgba(20, 42, 26, 0.65) 0%, transparent 60%),
         repeating-linear-gradient(
           90deg,
           rgba(255, 255, 255, 0.012) 0px,
@@ -48,18 +48,22 @@
       overflow-x: hidden;
     }
 
-    /* Subtle vintage paper/film grain overlay */
     .grain-overlay {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 50;
-      opacity: 0.045;
+      opacity: 0.04;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    .font-serif-vintage { font-family: 'Playfair Display', Georgia, serif; }
-    .font-display { font-family: 'Bebas Neue', 'Oswald', sans-serif; }
+    .font-serif-vintage {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-display {
+      font-family: 'Bebas Neue', 'Oswald', sans-serif;
+    }
 
     /* Option 1: Retro Trading Card Frame */
     .retro-card {
@@ -75,24 +79,8 @@
         0 0 0 5px var(--parchment),
         0 0 0 7px var(--gold-deep),
         inset 0 0 28px rgba(0, 0, 0, 0.45);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, box-shadow 0.25s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
       overflow: hidden;
-    }
-
-    .retro-card.glow-correct {
-      box-shadow:
-        0 0 0 2px #14532d,
-        0 0 0 5px #86efac,
-        0 0 28px rgba(74, 222, 128, 0.65),
-        0 20px 40px -12px rgba(0, 0, 0, 0.72);
-    }
-
-    .retro-card.glow-wrong {
-      box-shadow:
-        0 0 0 2px #7f1d1d,
-        0 0 0 5px #fca5a5,
-        0 0 28px rgba(248, 113, 113, 0.65),
-        0 20px 40px -12px rgba(0, 0, 0, 0.72);
     }
 
     .retro-card-inner {
@@ -102,7 +90,7 @@
       background:
         radial-gradient(circle at 50% 38%, rgba(232, 213, 168, 0.16) 0%, rgba(0, 0, 0, 0.18) 100%),
         linear-gradient(180deg, rgba(168, 134, 72, 0.18) 0%, rgba(0, 0, 0, 0.28) 100%);
-      padding: 12px 12px 16px;
+      padding: 14px 12px 16px;
       box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.4);
       display: flex;
       flex-direction: column;
@@ -121,7 +109,6 @@
       z-index: 2;
     }
 
-    /* Vintage Corner Ornaments */
     .corner-accent {
       position: absolute;
       width: 14px;
@@ -135,17 +122,17 @@
     .corner-bl { bottom: 6px; left: 6px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 3px; }
     .corner-br { bottom: 6px; right: 6px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 3px; }
 
-    /* Club-specific card backdrop tints */
+    /* Card Backdrop Themes */
     .card-theme-red { background: linear-gradient(160deg, #8b201b 0%, #5b1411 55%, #3c0c0a 100%); }
     .card-theme-blue { background: linear-gradient(160deg, #1b3d6f 0%, #11284c 55%, #0a1932 100%); }
     .card-theme-skyblue { background: linear-gradient(160deg, #2c5b7c 0%, #1c3d56 55%, #112636 100%); }
     .card-theme-black { background: linear-gradient(160deg, #333333 0%, #1f1f1f 55%, #111111 100%); }
     .card-theme-claret { background: linear-gradient(160deg, #621c34 0%, #411122 55%, #280914 100%); }
     .card-theme-navy { background: linear-gradient(160deg, #1e2d4a 0%, #121c30 55%, #0a101d 100%); }
-    .card-theme-green { background: linear-gradient(160deg, #23472d 0%, #162e1d 55%, #0c1b10 100%); }
-    .card-theme-amber { background: linear-gradient(160deg, #8a5b14 0%, #5e3c0b 55%, #382305 100%); }
+    .card-theme-amber { background: linear-gradient(160deg, #9a6511 0%, #6b4509 55%, #3e2704 100%); }
+    .card-theme-green { background: linear-gradient(160deg, #1d4a2b 0%, #13311d 55%, #0b1e12 100%); }
 
-    /* Folded Ribbon Banner for Single Season */
+    /* Folded Ribbon Banner for Season */
     .ribbon-banner {
       position: relative;
       display: inline-flex;
@@ -153,16 +140,16 @@
       justify-content: center;
       background: linear-gradient(180deg, #f3e5c3 0%, #e0c892 50%, #cba968 100%);
       color: var(--ink-dark);
-      padding: 4px 20px;
+      padding: 4px 18px;
       border-top: 1.5px solid #fff5db;
       border-bottom: 1.5px solid #7d5f2c;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
       font-family: 'Oswald', sans-serif;
       font-weight: 700;
-      letter-spacing: 0.1em;
-      font-size: 1rem;
+      letter-spacing: 0.09em;
+      font-size: 0.98rem;
       z-index: 3;
-      min-width: 120px;
+      min-width: 118px;
     }
 
     .ribbon-banner::before,
@@ -170,7 +157,7 @@
       content: '';
       position: absolute;
       top: 6px;
-      width: 18px;
+      width: 16px;
       height: 100%;
       background: linear-gradient(180deg, #c4a46a 0%, #9b7a42 100%);
       border-top: 1px solid #e8d5a8;
@@ -179,12 +166,12 @@
     }
 
     .ribbon-banner::before {
-      left: -13px;
+      left: -12px;
       clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%);
     }
 
     .ribbon-banner::after {
-      right: -13px;
+      right: -12px;
       clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%);
     }
 
@@ -221,8 +208,9 @@
     }
 
     .btn-retro:disabled {
-      opacity: 0.55;
+      opacity: 0.52;
       cursor: not-allowed;
+      filter: grayscale(0.25);
     }
 
     .btn-gold {
@@ -232,7 +220,7 @@
     }
 
     .btn-emerald {
-      background: linear-gradient(180deg, #2f7d49 0%, #1d5730 100%);
+      background: linear-gradient(180deg, #2d7a47 0%, #1c4e2d 100%);
       color: var(--parchment-light);
     }
 
@@ -251,17 +239,50 @@
       color: var(--parchment-light);
     }
 
+    /* 25-Second Timer Track */
+    .timer-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(12, 18, 14, 0.85);
+      border: 1.5px solid rgba(196, 164, 106, 0.6);
+      overflow: hidden;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #c4a46a 0%, #f3e5c3 100%);
+      transition: width 0.1s linear, background 0.3s ease;
+    }
+
+    .timer-fill.warning {
+      background: linear-gradient(90deg, #c97b1e 0%, #f0b956 100%);
+    }
+
+    .timer-fill.danger {
+      background: linear-gradient(90deg, #9e2a2b 0%, #e04f4f 100%);
+      animation: timerPulse 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes timerPulse {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.3); }
+    }
+
     /* Vintage Stamp Overlay */
     .result-stamp {
       position: absolute;
       top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%) rotate(-12deg) scale(2.1);
-      padding: 6px 18px;
+      transform: translate(-50%, -50%) rotate(-12deg) scale(2);
+      padding: 6px 14px;
       border: 4px solid currentColor;
       border-radius: 8px;
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.05rem;
+      font-size: 2rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       opacity: 0;
@@ -287,13 +308,19 @@
       60% { transform: scale(1.12) rotateY(0deg); opacity: 1; }
       100% { transform: scale(1) rotateY(0deg); opacity: 1; }
     }
-    .animate-reveal { animation: numberReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .animate-reveal {
+      animation: numberReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
     @keyframes cardDealIn {
-      0% { transform: translateX(36px) scale(0.95); opacity: 0; }
+      0% { transform: translateX(28px) scale(0.95); opacity: 0; }
       100% { transform: translateX(0) scale(1); opacity: 1; }
     }
-    .animate-deal { animation: cardDealIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .animate-deal {
+      animation: cardDealIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
     .modal-backdrop {
       background: rgba(10, 14, 11, 0.84);
@@ -304,123 +331,93 @@
       0%, 100% { opacity: 0.92; transform: scale(1); }
       50% { opacity: 1; transform: scale(1.04); }
     }
+
     .pulse-mystery {
       transform-origin: center;
       transform-box: fill-box;
       animation: gentlePulse 2.4s ease-in-out infinite;
     }
 
-    /* Progress bar pips for Daily Game */
-    .pip {
-      height: 8px;
-      flex: 1;
-      border-radius: 4px;
-      background: rgba(232, 213, 168, 0.16);
-      border: 1px solid rgba(196, 164, 106, 0.4);
-      transition: all 0.25s ease;
-    }
-    .pip.done {
-      background: linear-gradient(180deg, #4fa36b, #2b7544);
-      border-color: #c8ebd3;
-    }
-    .pip.active {
-      background: linear-gradient(180deg, #f3e5c3, #c4a46a);
-      border-color: #fff6de;
-      box-shadow: 0 0 8px rgba(243, 229, 195, 0.65);
-    }
-
-    /* 25-Second Retro Countdown Timer */
-    .timer-track {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(13, 28, 18, 0.85);
-      border: 1.5px solid rgba(196, 164, 106, 0.6);
-      overflow: hidden;
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
-    }
-    .timer-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #2f7d49 0%, #c4a46a 70%, #e5cc93 100%);
-      transition: width 0.2s linear, background 0.3s ease;
-    }
-    .timer-fill.warning {
-      background: linear-gradient(90deg, #b88a3a 0%, #e5b84b 100%);
-    }
-    .timer-fill.danger {
-      background: linear-gradient(90deg, #741f1f 0%, #d94141 100%);
-    }
-    @keyframes timerPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-    }
-    .timer-danger-text {
-      color: #fca5a5 !important;
-      animation: timerPulse 0.6s ease-in-out infinite;
+    /* Mobile One-Screen Compact Sizing (<640px) */
+    @media (max-width: 640px) {
+      .retro-card {
+        padding: 6px;
+        border-radius: 12px;
+        box-shadow:
+          0 12px 24px -8px rgba(0, 0, 0, 0.72),
+          0 0 0 1.5px #5e4722,
+          0 0 0 3.5px var(--parchment),
+          0 0 0 5px var(--gold-deep),
+          inset 0 0 18px rgba(0, 0, 0, 0.45);
+      }
+      .retro-card-inner {
+        padding: 8px 6px 10px;
+        border-radius: 8px;
+      }
+      .ribbon-banner {
+        min-width: 82px;
+        padding: 2px 10px;
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+      }
+      .ribbon-banner::before,
+      .ribbon-banner::after {
+        width: 11px;
+        top: 4px;
+      }
+      .ribbon-banner::before { left: -8px; }
+      .ribbon-banner::after { right: -8px; }
+      .result-stamp {
+        font-size: 1.25rem;
+        padding: 4px 10px;
+        border-width: 3px;
+      }
     }
   </style>
 </head>
-<body class="flex flex-col min-h-screen">
+<body class="flex flex-col min-h-screen min-h-[100dvh]">
   <div class="grain-overlay"></div>
 
   <!-- Top Navigation / Header -->
-  <header class="w-full max-w-5xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-2 relative z-10">
-    <button id="homeBtn" class="text-left group focus:outline-none">
-      <div class="flex items-center gap-2.5">
-        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border-2 border-[#e8d5a8] bg-[#194894] text-[#f3e5c3] font-display text-lg shadow">
+  <header class="w-full max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 sm:pt-4 pb-1 sm:pb-2 flex items-center justify-between gap-2 relative z-10">
+    <button id="homeBtn" type="button" class="text-left group focus:outline-none">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border-2 border-[#e8d5a8] bg-[#1a4a7a] text-[#f3e5c3] font-display text-lg shadow">
           10
         </span>
         <div>
-          <h1 class="font-display text-2xl sm:text-3xl leading-none tracking-wider text-[#f3e5c3] group-hover:text-[#e8d5a8] transition-colors">
+          <h1 class="font-display text-xl sm:text-3xl leading-none tracking-wider text-[#f3e5c3] group-hover:text-[#e8d5a8] transition-colors">
             PLAY YOUR MARK BRIGHT
           </h1>
-          <p class="font-serif-vintage italic text-[11px] sm:text-xs text-[#c4a46a] leading-tight">
+          <p class="font-serif-vintage italic text-[10px] sm:text-xs text-[#c4a46a] leading-tight">
             Premier League Squad Numbers
           </p>
         </div>
       </div>
     </button>
 
-    <!-- In-Game Controls & Scoreboard -->
-    <div id="topBarGame" class="hidden flex items-center gap-2 sm:gap-2.5">
-      <div class="px-2.5 sm:px-3 py-1 rounded-lg border border-[#c4a46a]/60 bg-[#1e2720]/90 text-center min-w-[58px] shadow-md">
-        <div id="statLabel1" class="text-[9px] sm:text-[10px] tracking-widest uppercase text-[#c4a46a]">LVL</div>
-        <div id="statValue1" class="font-display text-xl sm:text-2xl leading-none text-[#f3e5c3]">1/10</div>
+    <!-- In-Game Header Controls & Scoreboard -->
+    <div id="topBarGame" class="hidden flex items-center gap-2">
+      <div class="px-2.5 py-1 rounded-lg border border-[#c4a46a]/60 bg-[#1e2720]/90 text-center min-w-[58px] shadow">
+        <div class="text-[9px] tracking-widest uppercase text-[#c4a46a]">Score</div>
+        <div id="scoreEl" class="font-display text-xl sm:text-2xl leading-none text-[#f3e5c3]">0</div>
       </div>
-      <div id="worthBox" class="px-2.5 sm:px-3 py-1 rounded-lg border border-[#c4a46a]/60 bg-[#1e2720]/90 text-center min-w-[54px] shadow-md">
-        <div class="text-[9px] sm:text-[10px] tracking-widest uppercase text-[#c4a46a]">Worth</div>
-        <div id="worthEl" class="font-display text-xl sm:text-2xl leading-none text-[#6fd48e]">+1</div>
-      </div>
-      <div class="px-2.5 sm:px-3 py-1 rounded-lg border border-[#c4a46a]/60 bg-[#1e2720]/90 text-center min-w-[66px] shadow-md">
-        <div id="statLabel2" class="text-[9px] sm:text-[10px] tracking-widest uppercase text-[#c4a46a]">Score</div>
-        <div id="statValue2" class="font-display text-xl sm:text-2xl leading-none text-[#f3e5c3]">0/55</div>
-      </div>
-      <div class="px-2.5 sm:px-3 py-1 rounded-lg border border-[#c4a46a]/60 bg-[#1e2720]/90 text-center min-w-[58px] shadow-md">
-        <div class="text-[9px] sm:text-[10px] tracking-widest uppercase text-[#c4a46a]">Best</div>
+      <div class="px-2.5 py-1 rounded-lg border border-[#c4a46a]/60 bg-[#1e2720]/90 text-center min-w-[58px] shadow">
+        <div class="text-[9px] tracking-widest uppercase text-[#c4a46a]">Best</div>
         <div id="bestEl" class="font-display text-xl sm:text-2xl leading-none text-[#e8d5a8]">0</div>
       </div>
-      <button id="menuBtn" class="btn-retro btn-gold px-3 py-2 text-base sm:text-lg leading-none ml-1">
-        MENU
+      <button id="menuBtn" type="button" class="btn-retro btn-gold px-3 py-1.5 text-sm sm:text-base">
+        <span>MENU</span>
       </button>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-4 flex flex-col items-center justify-center relative z-10">
+  <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-4 py-2 sm:py-4 flex flex-col items-center justify-center relative z-10">
 
     <!-- ================= WELCOME / START VIEW ================= -->
-    <section id="startView" class="w-full max-w-4xl flex flex-col lg:flex-row items-center justify-center gap-8 py-2">
-      <!-- Featured Starter Card Preview -->
-      <div class="w-full max-w-[260px] sm:max-w-[280px] flex flex-col items-center shrink-0">
-        <div class="text-[11px] uppercase tracking-[0.22em] text-[#c4a46a] mb-2 font-semibold">
-          Opening Starter Card
-        </div>
-        <div id="starterPreviewSlot" class="w-full"></div>
-      </div>
-
-      <!-- Rules & Mode Selection Panel -->
-      <div class="retro-card card-theme-green w-full max-w-lg">
+    <section id="startView" class="w-full max-w-lg flex flex-col items-center justify-center py-2">
+      <div class="retro-card card-theme-green w-full">
         <div class="retro-card-inner p-5 sm:p-7 text-left items-stretch">
           <span class="corner-accent corner-tl"></span>
           <span class="corner-accent corner-tr"></span>
@@ -447,19 +444,23 @@
             </li>
             <li class="flex items-start gap-2.5">
               <span class="text-[#e8d5a8] font-bold">3.</span>
-              <span>Guess whether the next player's squad number is <strong>HIGHER</strong>, <strong>SAME</strong>, or <strong>LOWER</strong>.</span>
+              <span>Guess whether the next player's squad number is <strong>HIGHER</strong>, <strong>SAME</strong>, or <strong>LOWER</strong> within <strong>25 seconds</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-[#e8d5a8] font-bold">4.</span>
+              <span><strong>Daily Game:</strong> 10 levels (1–10 pts, max 55), once per day. <strong>Endless Shuffle:</strong> Unlimited streak!</span>
             </li>
           </ul>
 
           <!-- Mode Buttons -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-            <button id="dailyModeBtn" class="btn-retro btn-gold flex-col py-3.5 px-3 text-center">
-              <span class="text-2xl leading-none">DAILY GAME</span>
-              <span class="font-sans text-[11px] font-semibold opacity-90 tracking-wide mt-1 normal-case">
-                List 1 · 10 Levels · Max 55 pts
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2">
+            <button id="dailyModeBtn" type="button" class="btn-retro btn-gold flex-col py-3.5 px-3 text-center">
+              <span id="dailyModeBtnTitle" class="text-2xl leading-none">DAILY GAME</span>
+              <span id="dailyModeBtnSub" class="font-sans text-[11px] font-semibold opacity-90 tracking-wide mt-1 normal-case">
+                List 2 · 10 Levels · Max 55 pts
               </span>
             </button>
-            <button id="endlessModeBtn" class="btn-retro btn-emerald flex-col py-3.5 px-3 text-center">
+            <button id="endlessModeBtn" type="button" class="btn-retro btn-emerald flex-col py-3.5 px-3 text-center">
               <span class="text-2xl leading-none">ENDLESS SHUFFLE</span>
               <span class="font-sans text-[11px] font-semibold opacity-90 tracking-wide mt-1 normal-case">
                 All 100 Players · +1 pt Streak
@@ -467,8 +468,13 @@
             </button>
           </div>
 
+          <!-- Daily Reset Countdown (shown when locked today) -->
+          <div id="dailyResetCountdown" class="hidden text-center text-[11px] tracking-wider uppercase text-[#e8d5a8] bg-[#0d1c12]/70 border border-[#c4a46a]/40 rounded-md py-1.5 px-2 mb-3">
+            Next Daily Game in: <span id="dailyCountdownTime" class="font-bold text-[#f3e5c3]">00:00:00</span>
+          </div>
+
           <!-- Saved Best Scores -->
-          <div class="w-full grid grid-cols-2 gap-3">
+          <div class="w-full grid grid-cols-2 gap-3 mt-2">
             <div class="rounded-lg border border-[#c4a46a]/45 bg-[#0d1c12]/70 py-2 px-2 text-center">
               <div class="text-[10px] tracking-[0.18em] uppercase text-[#c4a46a]">Daily Best</div>
               <div class="font-display text-2xl leading-none text-[#e8d5a8] mt-0.5">
@@ -487,69 +493,69 @@
     </section>
 
     <!-- ================= GAME VIEW ================= -->
-    <section id="gameView" class="hidden w-full flex flex-col items-center">
-      <!-- Mode Badge & Progress Strip (Daily Game only shows 10 pips) -->
-      <div class="w-full max-w-2xl mb-4 px-1">
-        <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#c4a46a] mb-1.5">
+    <section id="gameView" class="hidden w-full flex flex-col items-center justify-center">
+      <!-- Mode Badge & Progress Strip -->
+      <div class="w-full max-w-2xl mb-2 sm:mb-3 px-1">
+        <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-[#c4a46a] mb-1">
           <span id="modeLabel">Daily Game · Level 1 of 10</span>
           <span id="nextPointsLabel">Next Correct: +1 pt</span>
         </div>
-        <div id="progressPips" class="flex items-center gap-1.5"></div>
+        <div id="progressPips" class="flex items-center gap-1 sm:gap-1.5"></div>
       </div>
 
-      <!-- 25-Second Countdown Timer -->
-      <div id="timerContainer" class="w-full max-w-2xl mb-4 px-1">
-        <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-[#e8d5a8] mb-1">
+      <!-- 25-Second Countdown Timer (Always directly above cards) -->
+      <div id="timerContainer" class="w-full max-w-2xl mb-2.5 sm:mb-4 px-1">
+        <div class="flex items-center justify-between text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#e8d5a8] mb-0.5 sm:mb-1">
           <span class="font-semibold">Time Remaining</span>
-          <span id="timerText" class="font-display text-2xl leading-none text-[#f3e5c3] tracking-wider">25s</span>
+          <span id="timerText" class="font-display text-xl sm:text-2xl leading-none text-[#f3e5c3] tracking-wider">25s</span>
         </div>
         <div class="timer-track">
           <div id="timerBar" class="timer-fill"></div>
         </div>
       </div>
 
-      <!-- Cards Arena -->
-      <div class="w-full grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center justify-items-center gap-5 md:gap-4 lg:gap-8 max-w-4xl">
-        <!-- Left / Current Card (Revealed) -->
-        <div class="w-full max-w-[265px] sm:max-w-[285px] flex flex-col items-center">
-          <div class="text-[11px] uppercase tracking-[0.2em] text-[#c4a46a] mb-2 font-semibold">
+      <!-- Cards Arena: Side-by-side on mobile AND desktop -->
+      <div class="w-full grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-start md:items-center justify-items-center gap-2.5 sm:gap-4 lg:gap-8 max-w-4xl">
+        <!-- Left / Current Player Card -->
+        <div class="w-full max-w-[185px] sm:max-w-[265px] md:max-w-[285px] flex flex-col items-center">
+          <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#c4a46a] mb-1 sm:mb-2 font-semibold">
             Current Player
           </div>
           <div id="leftCardSlot" class="w-full relative"></div>
         </div>
 
-        <!-- Center VS Badge -->
-        <div class="flex md:flex-col items-center justify-center gap-2 my-1 md:my-0">
-          <div class="hidden md:block w-[2px] h-10 bg-gradient-to-b from-transparent to-[#c4a46a]/60"></div>
+        <!-- Center VS Badge (Desktop only) -->
+        <div class="hidden md:flex flex-col items-center justify-center gap-2">
+          <div class="w-[2px] h-10 bg-gradient-to-b from-transparent to-[#c4a46a]/60"></div>
           <div class="w-12 h-12 rounded-full border-2 border-[#e8d5a8] bg-[#1e2720] flex items-center justify-center shadow-lg">
             <span class="font-display text-xl tracking-wider text-[#f3e5c3]">VS</span>
           </div>
-          <div class="hidden md:block w-[2px] h-10 bg-gradient-to-t from-transparent to-[#c4a46a]/60"></div>
+          <div class="w-[2px] h-10 bg-gradient-to-t from-transparent to-[#c4a46a]/60"></div>
         </div>
 
         <!-- Right / Next Player Card -->
-        <div class="w-full max-w-[265px] sm:max-w-[285px] flex flex-col items-center">
-          <div class="text-[11px] uppercase tracking-[0.2em] text-[#f3e5c3] mb-2 font-semibold">
+        <div class="w-full max-w-[185px] sm:max-w-[265px] md:max-w-[285px] flex flex-col items-center">
+          <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#f3e5c3] mb-1 sm:mb-2 font-semibold">
             Next Player
           </div>
           <div id="rightCardSlot" class="w-full relative"></div>
         </div>
       </div>
 
-      <!-- Prompt & Tactile Action Controls -->
-      <div class="w-full max-w-xl mt-5 sm:mt-7 flex flex-col items-center">
-        <p id="promptText" class="font-serif-vintage italic text-sm sm:text-base text-[#e8d5a8] text-center mb-4">
+      <!-- Prompt & Action Buttons -->
+      <div class="w-full max-w-xl mt-3 sm:mt-6 flex flex-col items-center">
+        <p id="promptText" class="font-serif-vintage italic text-xs sm:text-base text-[#e8d5a8] text-center mb-2.5 sm:mb-4 px-1">
           Is the next shirt number higher, lower, or the same?
         </p>
 
-        <div class="w-full grid grid-cols-3 gap-2.5 sm:gap-4">
-          <button id="btnHigher" class="btn-retro btn-higher py-3.5 px-2 text-xl sm:text-2xl">
+        <div class="w-full grid grid-cols-3 gap-2 sm:gap-4">
+          <button id="btnHigher" type="button" class="btn-retro btn-higher py-3 sm:py-3.5 px-1.5 sm:px-2 text-lg sm:text-2xl">
             <span>▲ HIGHER</span>
           </button>
-          <button id="btnSame" class="btn-retro btn-same py-3.5 px-2 text-xl sm:text-2xl">
+          <button id="btnSame" type="button" class="btn-retro btn-same py-3 sm:py-3.5 px-1.5 sm:px-2 text-lg sm:text-2xl">
             <span>= SAME</span>
           </button>
-          <button id="btnLower" class="btn-retro btn-lower py-3.5 px-2 text-xl sm:text-2xl">
+          <button id="btnLower" type="button" class="btn-retro btn-lower py-3 sm:py-3.5 px-1.5 sm:px-2 text-lg sm:text-2xl">
             <span>▼ LOWER</span>
           </button>
         </div>
@@ -557,9 +563,9 @@
     </section>
   </main>
 
-  <!-- ================= RESULT MODAL (GAME OVER OR VICTORY) ================= -->
+  <!-- ================= RESULT / GAME OVER MODAL ================= -->
   <div id="resultModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
-    <div id="modalCardFrame" class="retro-card w-full max-w-sm card-theme-red">
+    <div id="resultModalCard" class="retro-card w-full max-w-sm card-theme-red">
       <div class="retro-card-inner text-center px-5 py-6">
         <span class="corner-accent corner-tl"></span>
         <span class="corner-accent corner-tr"></span>
@@ -570,37 +576,31 @@
           Full Time Whistle
         </div>
 
-        <h2 id="modalTitle" class="font-display text-5xl tracking-wider text-[#f3e5c3] leading-none mb-2">
+        <h2 id="modalTitle" class="font-display text-5xl tracking-wider text-[#f3e5c3] leading-none mb-3">
           GAME OVER
         </h2>
 
-        <p id="modalSubtitle" class="font-serif-vintage italic text-sm text-[#e8d5a8] mb-4">
-          Unlucky! That ends your run.
-        </p>
-
-        <!-- Final Matchup Summary -->
         <div id="finalMatchupEl" class="w-full bg-[#1a1410]/70 border border-[#c4a46a]/50 rounded-lg p-3 mb-4 text-sm"></div>
 
-        <!-- Stats Row -->
         <div class="w-full grid grid-cols-2 gap-3 mb-5">
           <div class="rounded-lg border border-[#c4a46a]/60 bg-[#221911]/80 py-2.5 px-2">
-            <div class="text-[10px] tracking-widest uppercase text-[#c4a46a]">Final Score</div>
+            <div class="text-[10px] tracking-widest uppercase text-[#c4a46a]">Score</div>
             <div id="modalFinalScore" class="font-display text-4xl leading-none text-[#f3e5c3]">0</div>
           </div>
           <div class="rounded-lg border border-[#c4a46a]/60 bg-[#221911]/80 py-2.5 px-2">
-            <div class="text-[10px] tracking-widest uppercase text-[#c4a46a]">Best Score</div>
+            <div class="text-[10px] tracking-widest uppercase text-[#c4a46a]">Best</div>
             <div id="modalBestScore" class="font-display text-4xl leading-none text-[#e8d5a8]">0</div>
           </div>
         </div>
 
-        <div class="w-full flex flex-col gap-2.5">
-          <button id="playAgainBtn" class="btn-retro btn-gold w-full py-3 text-2xl">
+        <div class="flex flex-col gap-2.5 w-full">
+          <button id="playAgainBtn" type="button" class="btn-retro btn-gold w-full py-2.5 text-2xl">
             <span>PLAY AGAIN</span>
           </button>
-          <button id="switchModeBtn" class="btn-retro btn-emerald w-full py-2.5 text-xl">
+          <button id="switchModeBtn" type="button" class="btn-retro btn-emerald w-full py-2 text-lg">
             <span>SWITCH MODE</span>
           </button>
-          <button id="backToMenuBtn" class="text-xs uppercase tracking-[0.18em] text-[#e8d5a8] hover:text-white py-1">
+          <button id="backToMenuBtn" type="button" class="text-xs uppercase tracking-widest text-[#e8d5a8] hover:text-white mt-1 underline underline-offset-4">
             Back to Menu
           </button>
         </div>
@@ -608,249 +608,257 @@
     </div>
   </div>
 
-  <footer class="w-full text-center py-3 text-[11px] text-[#7f8f83] tracking-wider relative z-10">
-    Play your Mark Bright · Premier League Squad Numbers (1992–Present)
+  <footer class="w-full text-center py-2.5 text-[10px] sm:text-[11px] text-[#7f8f83] tracking-wider relative z-10">
+    Play your Mark Bright · Premier League Squad Numbers
   </footer>
 
   <script>
     // =========================================================================
-    // 1. DATA: STARTER CARD, DAILY_LIST_1, AND ALL_100_PLAYERS
+    // 1. STARTER CARD, DAILY GAME (LIST 1), AND 100-PLAYER ENDLESS DATABASE
     // =========================================================================
-    const STARTER_CARD = {
+    const MARK_BRIGHT = {
       id: 0,
       name: "Mark Bright",
+      shirtName: "BRIGHT",
       club: "Sheffield Wednesday",
       season: "1992/93",
-      number: 10,
-      difficulty: 0
+      number: 10
     };
 
-    const DAILY_LIST_1 = [
-      { id: 1,  name: "Erling Haaland",         club: "Manchester City",   season: "2023/24", number: 9,  difficulty: 1 },
-      { id: 11, name: "Thierry Henry",          club: "Arsenal",           season: "2003/04", number: 14, difficulty: 2 },
-      { id: 21, name: "Jamie Vardy",            club: "Leicester City",    season: "2015/16", number: 9,  difficulty: 3 },
-      { id: 31, name: "Paul Scholes",           club: "Manchester United", season: "2002/03", number: 18, difficulty: 4 },
-      { id: 41, name: "Eric Cantona",           club: "Manchester United", season: "1995/96", number: 7,  difficulty: 5 },
-      { id: 51, name: "Robbie Fowler",          club: "Liverpool",         season: "1994/95", number: 23, difficulty: 6 },
-      { id: 61, name: "Dwight Yorke",           club: "Manchester United", season: "1998/99", number: 19, difficulty: 7 },
-      { id: 71, name: "Paolo Di Canio",         club: "West Ham United",   season: "1999/00", number: 10, difficulty: 8 },
-      { id: 81, name: "Ainsley Maitland-Niles", club: "Arsenal",           season: "2018/19", number: 15, difficulty: 9 },
-      { id: 91, name: "Hidetoshi Nakata",       club: "Bolton Wanderers",  season: "2005/06", number: 16, difficulty: 10 }
+    const DAILY_LIST_2 = [
+      { id: 2,  name: "Mohamed Salah",           shirtName: "SALAH",          club: "Liverpool",         season: "2023/24", number: 11, difficulty: 1 },
+      { id: 12, name: "Alan Shearer",            shirtName: "SHEARER",        club: "Newcastle United",  season: "1996/97", number: 9,  difficulty: 2 },
+      { id: 22, name: "N'Golo Kanté",            shirtName: "KANTÉ",          club: "Chelsea",           season: "2016/17", number: 7,  difficulty: 3 },
+      { id: 32, name: "Rio Ferdinand",           shirtName: "FERDINAND",      club: "Manchester United", season: "2007/08", number: 5,  difficulty: 4 },
+      { id: 42, name: "Peter Schmeichel",        shirtName: "SCHMEICHEL",     club: "Manchester United", season: "1998/99", number: 1,  difficulty: 5 },
+      { id: 52, name: "Cesc Fàbregas",           shirtName: "FÀBREGAS",       club: "Arsenal",           season: "2006/07", number: 4,  difficulty: 6 },
+      { id: 62, name: "Andy Cole",               shirtName: "COLE",           club: "Manchester United", season: "1998/99", number: 9,  difficulty: 7 },
+      { id: 72, name: "Fabrizio Ravanelli",      shirtName: "RAVANELLI",      club: "Middlesbrough",     season: "1996/97", number: 11, difficulty: 8 },
+      { id: 82, name: "Sead Kolašinac",          shirtName: "KOLAŠINAC",      club: "Arsenal",           season: "2017/18", number: 31, difficulty: 9 },
+      { id: 92, name: "Stelios Giannakopoulos",  shirtName: "STELIOS",        club: "Bolton Wanderers",  season: "2004/05", number: 7,  difficulty: 10 }
     ];
 
     const ALL_100_PLAYERS = [
-      {"id":1,"name":"Erling Haaland","club":"Manchester City","season":"2023/24","number":9,"difficulty":1},
-      {"id":2,"name":"Mohamed Salah","club":"Liverpool","season":"2023/24","number":11,"difficulty":1},
-      {"id":3,"name":"Bukayo Saka","club":"Arsenal","season":"2023/24","number":7,"difficulty":1},
-      {"id":4,"name":"Kevin De Bruyne","club":"Manchester City","season":"2022/23","number":17,"difficulty":1},
-      {"id":5,"name":"Son Heung-min","club":"Tottenham Hotspur","season":"2023/24","number":7,"difficulty":1},
-      {"id":6,"name":"Bruno Fernandes","club":"Manchester United","season":"2023/24","number":8,"difficulty":1},
-      {"id":7,"name":"Virgil van Dijk","club":"Liverpool","season":"2023/24","number":4,"difficulty":1},
-      {"id":8,"name":"Cole Palmer","club":"Chelsea","season":"2023/24","number":20,"difficulty":1},
-      {"id":9,"name":"Marcus Rashford","club":"Manchester United","season":"2022/23","number":10,"difficulty":1},
-      {"id":10,"name":"Declan Rice","club":"Arsenal","season":"2023/24","number":41,"difficulty":1},
-      {"id":11,"name":"Thierry Henry","club":"Arsenal","season":"2003/04","number":14,"difficulty":2},
-      {"id":12,"name":"Alan Shearer","club":"Newcastle United","season":"1996/97","number":9,"difficulty":2},
-      {"id":13,"name":"Steven Gerrard","club":"Liverpool","season":"2008/09","number":8,"difficulty":2},
-      {"id":14,"name":"Frank Lampard","club":"Chelsea","season":"2009/10","number":8,"difficulty":2},
-      {"id":15,"name":"Wayne Rooney","club":"Manchester United","season":"2011/12","number":10,"difficulty":2},
-      {"id":16,"name":"Cristiano Ronaldo","club":"Manchester United","season":"2007/08","number":7,"difficulty":2},
-      {"id":17,"name":"David Beckham","club":"Manchester United","season":"1998/99","number":7,"difficulty":2},
-      {"id":18,"name":"Didier Drogba","club":"Chelsea","season":"2009/10","number":11,"difficulty":2},
-      {"id":19,"name":"John Terry","club":"Chelsea","season":"2004/05","number":26,"difficulty":2},
-      {"id":20,"name":"Sergio Agüero","club":"Manchester City","season":"2017/18","number":10,"difficulty":2},
-      {"id":21,"name":"Jamie Vardy","club":"Leicester City","season":"2015/16","number":9,"difficulty":3},
-      {"id":22,"name":"N'Golo Kanté","club":"Chelsea","season":"2016/17","number":7,"difficulty":3},
-      {"id":23,"name":"Harry Kane","club":"Tottenham Hotspur","season":"2022/23","number":10,"difficulty":3},
-      {"id":24,"name":"Sadio Mané","club":"Liverpool","season":"2019/20","number":10,"difficulty":3},
-      {"id":25,"name":"Trent Alexander-Arnold","club":"Liverpool","season":"2023/24","number":66,"difficulty":3},
-      {"id":26,"name":"Phil Foden","club":"Manchester City","season":"2023/24","number":47,"difficulty":3},
-      {"id":27,"name":"Eden Hazard","club":"Chelsea","season":"2014/15","number":10,"difficulty":3},
-      {"id":28,"name":"Roy Keane","club":"Manchester United","season":"1999/00","number":16,"difficulty":3},
-      {"id":29,"name":"Patrick Vieira","club":"Arsenal","season":"2003/04","number":4,"difficulty":3},
-      {"id":30,"name":"Dennis Bergkamp","club":"Arsenal","season":"1997/98","number":10,"difficulty":3},
-      {"id":31,"name":"Paul Scholes","club":"Manchester United","season":"2002/03","number":18,"difficulty":4},
-      {"id":32,"name":"Rio Ferdinand","club":"Manchester United","season":"2007/08","number":5,"difficulty":4},
-      {"id":33,"name":"Nemanja Vidić","club":"Manchester United","season":"2008/09","number":15,"difficulty":4},
-      {"id":34,"name":"David Silva","club":"Manchester City","season":"2011/12","number":21,"difficulty":4},
-      {"id":35,"name":"Yaya Touré","club":"Manchester City","season":"2013/14","number":42,"difficulty":4},
-      {"id":36,"name":"Vincent Kompany","club":"Manchester City","season":"2011/12","number":4,"difficulty":4},
-      {"id":37,"name":"Robin van Persie","club":"Manchester United","season":"2012/13","number":20,"difficulty":4},
-      {"id":38,"name":"Fernando Torres","club":"Liverpool","season":"2007/08","number":9,"difficulty":4},
-      {"id":39,"name":"Luis Suárez","club":"Liverpool","season":"2013/14","number":7,"difficulty":4},
-      {"id":40,"name":"Gareth Bale","club":"Tottenham Hotspur","season":"2012/13","number":11,"difficulty":4},
-      {"id":41,"name":"Eric Cantona","club":"Manchester United","season":"1995/96","number":7,"difficulty":5},
-      {"id":42,"name":"Peter Schmeichel","club":"Manchester United","season":"1998/99","number":1,"difficulty":5},
-      {"id":43,"name":"Ryan Giggs","club":"Manchester United","season":"1998/99","number":11,"difficulty":5},
-      {"id":44,"name":"Gary Neville","club":"Manchester United","season":"1998/99","number":2,"difficulty":5},
-      {"id":45,"name":"Gianfranco Zola","club":"Chelsea","season":"1997/98","number":25,"difficulty":5},
-      {"id":46,"name":"Ian Wright","club":"Arsenal","season":"1993/94","number":8,"difficulty":5},
-      {"id":47,"name":"Tony Adams","club":"Arsenal","season":"1997/98","number":6,"difficulty":5},
-      {"id":48,"name":"Matt Le Tissier","club":"Southampton","season":"1994/95","number":7,"difficulty":5},
-      {"id":49,"name":"Ashley Cole","club":"Chelsea","season":"2009/10","number":3,"difficulty":5},
-      {"id":50,"name":"Mesut Özil","club":"Arsenal","season":"2015/16","number":11,"difficulty":5},
-      {"id":51,"name":"Robbie Fowler","club":"Liverpool","season":"1994/95","number":23,"difficulty":6},
-      {"id":52,"name":"Cesc Fàbregas","club":"Arsenal","season":"2006/07","number":4,"difficulty":6},
-      {"id":53,"name":"Petr Čech","club":"Arsenal","season":"2015/16","number":33,"difficulty":6},
-      {"id":54,"name":"Olivier Giroud","club":"Arsenal","season":"2015/16","number":12,"difficulty":6},
-      {"id":55,"name":"Luka Modrić","club":"Tottenham Hotspur","season":"2010/11","number":14,"difficulty":6},
-      {"id":56,"name":"Dimitar Berbatov","club":"Manchester United","season":"2010/11","number":9,"difficulty":6},
-      {"id":57,"name":"Riyad Mahrez","club":"Leicester City","season":"2015/16","number":26,"difficulty":6},
-      {"id":58,"name":"Carlos Tevez","club":"Manchester City","season":"2009/10","number":32,"difficulty":6},
-      {"id":59,"name":"Nicolas Anelka","club":"Chelsea","season":"2008/09","number":39,"difficulty":6},
-      {"id":60,"name":"Alexis Sánchez","club":"Arsenal","season":"2014/15","number":17,"difficulty":6},
-      {"id":61,"name":"Dwight Yorke","club":"Manchester United","season":"1998/99","number":19,"difficulty":7},
-      {"id":62,"name":"Andy Cole","club":"Manchester United","season":"1998/99","number":9,"difficulty":7},
-      {"id":63,"name":"Jimmy Floyd Hasselbaink","club":"Chelsea","season":"2000/01","number":9,"difficulty":7},
-      {"id":64,"name":"Juninho","club":"Middlesbrough","season":"1996/97","number":25,"difficulty":7},
-      {"id":65,"name":"Jay-Jay Okocha","club":"Bolton Wanderers","season":"2003/04","number":10,"difficulty":7},
-      {"id":66,"name":"Dimitri Payet","club":"West Ham United","season":"2015/16","number":27,"difficulty":7},
-      {"id":67,"name":"Raheem Sterling","club":"Liverpool","season":"2013/14","number":31,"difficulty":7},
-      {"id":68,"name":"Mario Balotelli","club":"Manchester City","season":"2011/12","number":45,"difficulty":7},
-      {"id":69,"name":"Tim Cahill","club":"Everton","season":"2009/10","number":17,"difficulty":7},
-      {"id":70,"name":"Mikel Arteta","club":"Everton","season":"2007/08","number":6,"difficulty":7},
-      {"id":71,"name":"Paolo Di Canio","club":"West Ham United","season":"1999/00","number":10,"difficulty":8},
-      {"id":72,"name":"Fabrizio Ravanelli","club":"Middlesbrough","season":"1996/97","number":11,"difficulty":8},
-      {"id":73,"name":"William Gallas","club":"Chelsea","season":"2004/05","number":13,"difficulty":8},
-      {"id":74,"name":"Marouane Fellaini","club":"Everton","season":"2009/10","number":25,"difficulty":8},
-      {"id":75,"name":"Michu","club":"Swansea City","season":"2012/13","number":9,"difficulty":8},
-      {"id":76,"name":"Morten Gamst Pedersen","club":"Blackburn Rovers","season":"2005/06","number":12,"difficulty":8},
-      {"id":77,"name":"Shay Given","club":"Newcastle United","season":"2001/02","number":1,"difficulty":8},
-      {"id":78,"name":"Brad Friedel","club":"Blackburn Rovers","season":"2002/03","number":1,"difficulty":8},
-      {"id":79,"name":"Jussi Jääskeläinen","club":"Bolton Wanderers","season":"2006/07","number":22,"difficulty":8},
-      {"id":80,"name":"Granit Xhaka","club":"Arsenal","season":"2017/18","number":29,"difficulty":8},
-      {"id":81,"name":"Ainsley Maitland-Niles","club":"Arsenal","season":"2018/19","number":15,"difficulty":9},
-      {"id":82,"name":"Sead Kolašinac","club":"Arsenal","season":"2017/18","number":31,"difficulty":9},
-      {"id":83,"name":"Francis Coquelin","club":"Arsenal","season":"2015/16","number":34,"difficulty":9},
-      {"id":84,"name":"Mohamed Elneny","club":"Arsenal","season":"2016/17","number":35,"difficulty":9},
-      {"id":85,"name":"Scott Arfield","club":"Burnley","season":"2015/16","number":37,"difficulty":9},
-      {"id":86,"name":"Charlie Adam","club":"Stoke City","season":"2012/13","number":16,"difficulty":9},
-      {"id":87,"name":"Rory Delap","club":"Stoke City","season":"2008/09","number":24,"difficulty":9},
-      {"id":88,"name":"Tugay Kerimoğlu","club":"Blackburn Rovers","season":"2003/04","number":5,"difficulty":9},
-      {"id":89,"name":"Ivan Campo","club":"Bolton Wanderers","season":"2005/06","number":8,"difficulty":9},
-      {"id":90,"name":"Geovanni","club":"Hull City","season":"2008/09","number":10,"difficulty":9},
-      {"id":91,"name":"Hidetoshi Nakata","club":"Bolton Wanderers","season":"2005/06","number":16,"difficulty":10},
-      {"id":92,"name":"Stelios Giannakopoulos","club":"Bolton Wanderers","season":"2004/05","number":7,"difficulty":10},
-      {"id":93,"name":"Papa Bouba Diop","club":"Fulham","season":"2004/05","number":14,"difficulty":10},
-      {"id":94,"name":"Benni McCarthy","club":"Blackburn Rovers","season":"2006/07","number":10,"difficulty":10},
-      {"id":95,"name":"Roque Santa Cruz","club":"Blackburn Rovers","season":"2007/08","number":9,"difficulty":10},
-      {"id":96,"name":"Nolberto Solano","club":"Newcastle United","season":"2000/01","number":4,"difficulty":10},
-      {"id":97,"name":"Temuri Ketsbaia","club":"Newcastle United","season":"1997/98","number":14,"difficulty":10},
-      {"id":98,"name":"Faustino Asprilla","club":"Newcastle United","season":"1996/97","number":11,"difficulty":10},
-      {"id":99,"name":"Philippe Albert","club":"Newcastle United","season":"1996/97","number":27,"difficulty":10},
-      {"id":100,"name":"Jordan Holmes","club":"Bournemouth","season":"2016/17","number":45,"difficulty":10}
+      // Level 1
+      { id: 1,  name: "Erling Haaland",          shirtName: "HAALAND",        club: "Manchester City",     season: "2023/24", number: 9 },
+      { id: 2,  name: "Mohamed Salah",           shirtName: "SALAH",          club: "Liverpool",           season: "2023/24", number: 11 },
+      { id: 3,  name: "Bukayo Saka",             shirtName: "SAKA",           club: "Arsenal",             season: "2023/24", number: 7 },
+      { id: 4,  name: "Kevin De Bruyne",         shirtName: "DE BRUYNE",      club: "Manchester City",     season: "2022/23", number: 17 },
+      { id: 5,  name: "Son Heung-min",           shirtName: "SON",            club: "Tottenham Hotspur",   season: "2023/24", number: 7 },
+      { id: 6,  name: "Bruno Fernandes",         shirtName: "FERNANDES",      club: "Manchester United",   season: "2023/24", number: 8 },
+      { id: 7,  name: "Virgil van Dijk",         shirtName: "VAN DIJK",       club: "Liverpool",           season: "2023/24", number: 4 },
+      { id: 8,  name: "Cole Palmer",             shirtName: "PALMER",         club: "Chelsea",             season: "2023/24", number: 20 },
+      { id: 9,  name: "Marcus Rashford",         shirtName: "RASHFORD",       club: "Manchester United",   season: "2022/23", number: 10 },
+      { id: 10, name: "Declan Rice",             shirtName: "RICE",           club: "Arsenal",             season: "2023/24", number: 41 },
+      // Level 2
+      { id: 11, name: "Thierry Henry",           shirtName: "HENRY",          club: "Arsenal",             season: "2003/04", number: 14 },
+      { id: 12, name: "Alan Shearer",            shirtName: "SHEARER",        club: "Newcastle United",    season: "1996/97", number: 9 },
+      { id: 13, name: "Steven Gerrard",          shirtName: "GERRARD",        club: "Liverpool",           season: "2008/09", number: 8 },
+      { id: 14, name: "Frank Lampard",           shirtName: "LAMPARD",        club: "Chelsea",             season: "2009/10", number: 8 },
+      { id: 15, name: "Wayne Rooney",            shirtName: "ROONEY",         club: "Manchester United",   season: "2011/12", number: 10 },
+      { id: 16, name: "Cristiano Ronaldo",       shirtName: "RONALDO",        club: "Manchester United",   season: "2007/08", number: 7 },
+      { id: 17, name: "David Beckham",           shirtName: "BECKHAM",        club: "Manchester United",   season: "1998/99", number: 7 },
+      { id: 18, name: "Didier Drogba",           shirtName: "DROGBA",         club: "Chelsea",             season: "2009/10", number: 11 },
+      { id: 19, name: "John Terry",              shirtName: "TERRY",          club: "Chelsea",             season: "2004/05", number: 26 },
+      { id: 20, name: "Sergio Agüero",           shirtName: "AGÜERO",         club: "Manchester City",     season: "2017/18", number: 10 },
+      // Level 3
+      { id: 21, name: "Jamie Vardy",             shirtName: "VARDY",          club: "Leicester City",      season: "2015/16", number: 9 },
+      { id: 22, name: "N'Golo Kanté",            shirtName: "KANTÉ",          club: "Chelsea",             season: "2016/17", number: 7 },
+      { id: 23, name: "Harry Kane",              shirtName: "KANE",           club: "Tottenham Hotspur",   season: "2022/23", number: 10 },
+      { id: 24, name: "Sadio Mané",              shirtName: "MANÉ",           club: "Liverpool",           season: "2019/20", number: 10 },
+      { id: 25, name: "Trent Alexander-Arnold",  shirtName: "ALEXANDER-ARNOLD", club: "Liverpool",         season: "2023/24", number: 66 },
+      { id: 26, name: "Phil Foden",              shirtName: "FODEN",          club: "Manchester City",     season: "2023/24", number: 47 },
+      { id: 27, name: "Eden Hazard",             shirtName: "HAZARD",         club: "Chelsea",             season: "2014/15", number: 10 },
+      { id: 28, name: "Roy Keane",               shirtName: "KEANE",          club: "Manchester United",   season: "1999/00", number: 16 },
+      { id: 29, name: "Patrick Vieira",          shirtName: "VIEIRA",         club: "Arsenal",             season: "2003/04", number: 4 },
+      { id: 30, name: "Dennis Bergkamp",         shirtName: "BERGKAMP",       club: "Arsenal",             season: "1997/98", number: 10 },
+      // Level 4
+      { id: 31, name: "Paul Scholes",            shirtName: "SCHOLES",        club: "Manchester United",   season: "2002/03", number: 18 },
+      { id: 32, name: "Rio Ferdinand",           shirtName: "FERDINAND",      club: "Manchester United",   season: "2007/08", number: 5 },
+      { id: 33, name: "Nemanja Vidić",           shirtName: "VIDIĆ",          club: "Manchester United",   season: "2008/09", number: 15 },
+      { id: 34, name: "David Silva",             shirtName: "SILVA",          club: "Manchester City",     season: "2011/12", number: 21 },
+      { id: 35, name: "Yaya Touré",              shirtName: "TOURÉ",          club: "Manchester City",     season: "2013/14", number: 42 },
+      { id: 36, name: "Vincent Kompany",         shirtName: "KOMPANY",        club: "Manchester City",     season: "2011/12", number: 4 },
+      { id: 37, name: "Robin van Persie",        shirtName: "VAN PERSIE",     club: "Manchester United",   season: "2012/13", number: 20 },
+      { id: 38, name: "Fernando Torres",         shirtName: "TORRES",         club: "Liverpool",           season: "2007/08", number: 9 },
+      { id: 39, name: "Luis Suárez",             shirtName: "SUÁREZ",         club: "Liverpool",           season: "2013/14", number: 7 },
+      { id: 40, name: "Gareth Bale",             shirtName: "BALE",           club: "Tottenham Hotspur",   season: "2012/13", number: 11 },
+      // Level 5
+      { id: 41, name: "Eric Cantona",            shirtName: "CANTONA",        club: "Manchester United",   season: "1995/96", number: 7 },
+      { id: 42, name: "Peter Schmeichel",        shirtName: "SCHMEICHEL",     club: "Manchester United",   season: "1998/99", number: 1 },
+      { id: 43, name: "Ryan Giggs",              shirtName: "GIGGS",          club: "Manchester United",   season: "1998/99", number: 11 },
+      { id: 44, name: "Gary Neville",            shirtName: "NEVILLE",        club: "Manchester United",   season: "1998/99", number: 2 },
+      { id: 45, name: "Gianfranco Zola",         shirtName: "ZOLA",           club: "Chelsea",             season: "1997/98", number: 25 },
+      { id: 46, name: "Ian Wright",              shirtName: "WRIGHT",         club: "Arsenal",             season: "1993/94", number: 8 },
+      { id: 47, name: "Tony Adams",              shirtName: "ADAMS",          club: "Arsenal",             season: "1997/98", number: 6 },
+      { id: 48, name: "Matt Le Tissier",         shirtName: "LE TISSIER",     club: "Southampton",         season: "1994/95", number: 7 },
+      { id: 49, name: "Ashley Cole",             shirtName: "COLE",           club: "Chelsea",             season: "2009/10", number: 3 },
+      { id: 50, name: "Mesut Özil",              shirtName: "ÖZIL",           club: "Arsenal",             season: "2015/16", number: 11 },
+      // Level 6
+      { id: 51, name: "Robbie Fowler",           shirtName: "FOWLER",         club: "Liverpool",           season: "1994/95", number: 23 },
+      { id: 52, name: "Cesc Fàbregas",           shirtName: "FÀBREGAS",       club: "Arsenal",             season: "2006/07", number: 4 },
+      { id: 53, name: "Petr Čech",               shirtName: "ČECH",           club: "Arsenal",             season: "2015/16", number: 33 },
+      { id: 54, name: "Olivier Giroud",          shirtName: "GIROUD",         club: "Arsenal",             season: "2015/16", number: 12 },
+      { id: 55, name: "Luka Modrić",             shirtName: "MODRIĆ",         club: "Tottenham Hotspur",   season: "2010/11", number: 14 },
+      { id: 56, name: "Dimitar Berbatov",        shirtName: "BERBATOV",       club: "Manchester United",   season: "2010/11", number: 9 },
+      { id: 57, name: "Riyad Mahrez",            shirtName: "MAHREZ",         club: "Leicester City",      season: "2015/16", number: 26 },
+      { id: 58, name: "Carlos Tevez",            shirtName: "TEVEZ",          club: "Manchester City",     season: "2009/10", number: 32 },
+      { id: 59, name: "Nicolas Anelka",          shirtName: "ANELKA",         club: "Chelsea",             season: "2008/09", number: 39 },
+      { id: 60, name: "Alexis Sánchez",          shirtName: "SÁNCHEZ",        club: "Arsenal",             season: "2014/15", number: 17 },
+      // Level 7
+      { id: 61, name: "Dwight Yorke",            shirtName: "YORKE",          club: "Manchester United",   season: "1998/99", number: 19 },
+      { id: 62, name: "Andy Cole",               shirtName: "COLE",           club: "Manchester United",   season: "1998/99", number: 9 },
+      { id: 63, name: "Jimmy Floyd Hasselbaink", shirtName: "HASSELBAINK",    club: "Chelsea",             season: "2000/01", number: 9 },
+      { id: 64, name: "Juninho",                 shirtName: "JUNINHO",        club: "Middlesbrough",       season: "1996/97", number: 25 },
+      { id: 65, name: "Jay-Jay Okocha",          shirtName: "OKOCHA",         club: "Bolton Wanderers",    season: "2003/04", number: 10 },
+      { id: 66, name: "Dimitri Payet",           shirtName: "PAYET",          club: "West Ham United",     season: "2015/16", number: 27 },
+      { id: 67, name: "Raheem Sterling",         shirtName: "STERLING",       club: "Liverpool",           season: "2013/14", number: 31 },
+      { id: 68, name: "Mario Balotelli",         shirtName: "BALOTELLI",      club: "Manchester City",     season: "2011/12", number: 45 },
+      { id: 69, name: "Tim Cahill",              shirtName: "CAHILL",         club: "Everton",             season: "2009/10", number: 17 },
+      { id: 70, name: "Mikel Arteta",            shirtName: "ARTETA",         club: "Everton",             season: "2007/08", number: 6 },
+      // Level 8
+      { id: 71, name: "Paolo Di Canio",          shirtName: "DI CANIO",       club: "West Ham United",     season: "1999/00", number: 10 },
+      { id: 72, name: "Fabrizio Ravanelli",      shirtName: "RAVANELLI",      club: "Middlesbrough",       season: "1996/97", number: 11 },
+      { id: 73, name: "William Gallas",          shirtName: "GALLAS",         club: "Chelsea",             season: "2004/05", number: 13 },
+      { id: 74, name: "Marouane Fellaini",       shirtName: "FELLAINI",       club: "Everton",             season: "2009/10", number: 25 },
+      { id: 75, name: "Michu",                   shirtName: "MICHU",          club: "Swansea City",        season: "2012/13", number: 9 },
+      { id: 76, name: "Morten Gamst Pedersen",   shirtName: "PEDERSEN",       club: "Blackburn Rovers",    season: "2005/06", number: 12 },
+      { id: 77, name: "Shay Given",              shirtName: "GIVEN",          club: "Newcastle United",    season: "2001/02", number: 1 },
+      { id: 78, name: "Brad Friedel",            shirtName: "FRIEDEL",        club: "Blackburn Rovers",    season: "2002/03", number: 1 },
+      { id: 79, name: "Jussi Jääskeläinen",      shirtName: "JÄÄSKELÄINEN",   club: "Bolton Wanderers",    season: "2006/07", number: 22 },
+      { id: 80, name: "Granit Xhaka",            shirtName: "XHAKA",          club: "Arsenal",             season: "2017/18", number: 29 },
+      // Level 9
+      { id: 81, name: "Ainsley Maitland-Niles",  shirtName: "MAITLAND-NILES", club: "Arsenal",             season: "2018/19", number: 15 },
+      { id: 82, name: "Sead Kolašinac",          shirtName: "KOLAŠINAC",      club: "Arsenal",             season: "2017/18", number: 31 },
+      { id: 83, name: "Francis Coquelin",        shirtName: "COQUELIN",       club: "Arsenal",             season: "2015/16", number: 34 },
+      { id: 84, name: "Mohamed Elneny",          shirtName: "ELNENY",         club: "Arsenal",             season: "2016/17", number: 35 },
+      { id: 85, name: "Scott Arfield",           shirtName: "ARFIELD",        club: "Burnley",             season: "2015/16", number: 37 },
+      { id: 86, name: "Charlie Adam",            shirtName: "ADAM",           club: "Stoke City",          season: "2012/13", number: 16 },
+      { id: 87, name: "Rory Delap",              shirtName: "DELAP",          club: "Stoke City",          season: "2008/09", number: 24 },
+      { id: 88, name: "Tugay Kerimoğlu",         shirtName: "TUGAY",          club: "Blackburn Rovers",    season: "2003/04", number: 5 },
+      { id: 89, name: "Ivan Campo",              shirtName: "CAMPO",          club: "Bolton Wanderers",    season: "2005/06", number: 8 },
+      { id: 90, name: "Geovanni",                shirtName: "GEOVANNI",       club: "Hull City",           season: "2008/09", number: 10 },
+      // Level 10
+      { id: 91, name: "Hidetoshi Nakata",        shirtName: "NAKATA",         club: "Bolton Wanderers",    season: "2005/06", number: 16 },
+      { id: 92, name: "Stelios Giannakopoulos",  shirtName: "STELIOS",        club: "Bolton Wanderers",    season: "2004/05", number: 7 },
+      { id: 93, name: "Papa Bouba Diop",         shirtName: "DIOP",           club: "Fulham",              season: "2004/05", number: 14 },
+      { id: 94, name: "Benni McCarthy",          shirtName: "McCARTHY",       club: "Blackburn Rovers",    season: "2006/07", number: 10 },
+      { id: 95, name: "Roque Santa Cruz",        shirtName: "SANTA CRUZ",     club: "Blackburn Rovers",    season: "2007/08", number: 9 },
+      { id: 96, name: "Nolberto Solano",         shirtName: "SOLANO",         club: "Newcastle United",    season: "2000/01", number: 4 },
+      { id: 97, name: "Temuri Ketsbaia",         shirtName: "KETSBAIA",       club: "Newcastle United",    season: "1997/98", number: 14 },
+      { id: 98, name: "Faustino Asprilla",       shirtName: "ASPRILLA",       club: "Newcastle United",    season: "1996/97", number: 11 },
+      { id: 99, name: "Philippe Albert",         shirtName: "ALBERT",         club: "Newcastle United",    season: "1996/97", number: 27 },
+      { id: 100, name: "Jordan Holmes",          shirtName: "HOLMES",         club: "Bournemouth",         season: "2016/17", number: 45 }
     ];
 
-    // Helper to derive surname for the back of the shirt
-    function getShirtName(fullName) {
-      const special = {
-        "Son Heung-min": "SON",
-        "Virgil van Dijk": "VAN DIJK",
-        "Robin van Persie": "VAN PERSIE",
-        "Trent Alexander-Arnold": "ALEXANDER-ARNOLD",
-        "Matt Le Tissier": "LE TISSIER",
-        "Paolo Di Canio": "DI CANIO",
-        "Jimmy Floyd Hasselbaink": "HASSELBAINK",
-        "Morten Gamst Pedersen": "PEDERSEN",
-        "Papa Bouba Diop": "DIOP",
-        "Roque Santa Cruz": "SANTA CRUZ",
-        "Ainsley Maitland-Niles": "MAITLAND-NILES",
-        "Stelios Giannakopoulos": "STELIOS",
-        "Tugay Kerimoğlu": "TUGAY",
-        "Jay-Jay Okocha": "OKOCHA"
-      };
-      if (special[fullName]) return special[fullName];
-      const parts = fullName.trim().split(" ");
-      return parts[parts.length - 1].toUpperCase();
-    }
-
     // =========================================================================
-    // 2. AUTHENTIC CLUB KIT PALETTES (ALL 21 CLUBS)
+    // 2. ALL 21 CUSTOM CLUB KITS
     // =========================================================================
     const CLUB_KITS = {
+      "Sheffield Wednesday": {
+        theme: "card-theme-blue", body: "#154ea3", sleeves: "#154ea3",
+        collar: "#111111", trim: "#efe9d8", text: "#111111", textStroke: "#f4ebd4",
+        pattern: "stripes", stripeColor: "#efe9d8"
+      },
       "Arsenal": {
-        theme: "card-theme-red", body: "#bd2424", sleeves: "#efe9d8", collar: "#efe9d8", trim: "#9e1c1c",
-        text: "#f4ebd4", textStroke: "#4d0b0b", pattern: "solid"
-      },
-      "Blackburn Rovers": {
-        theme: "card-theme-blue", body: "#19529c", sleeves: "#19529c", collar: "#efe9d8", trim: "#efe9d8",
-        text: "#f4ebd4", textStroke: "#0c234a", pattern: "halved", stripeColor: "#efe9d8", sleevesRight: "#efe9d8"
-      },
-      "Bolton Wanderers": {
-        theme: "card-theme-navy", body: "#f0ece1", sleeves: "#f0ece1", collar: "#1b335c", trim: "#1b335c",
-        text: "#1b335c", textStroke: "#f0ece1", pattern: "solid"
-      },
-      "Bournemouth": {
-        theme: "card-theme-red", body: "#b31e22", sleeves: "#1c1c1c", collar: "#1c1c1c", trim: "#1c1c1c",
-        text: "#f4ebd4", textStroke: "#111111", pattern: "stripes", stripeColor: "#1c1c1c"
-      },
-      "Burnley": {
-        theme: "card-theme-claret", body: "#6c1d38", sleeves: "#79b2d6", collar: "#79b2d6", trim: "#79b2d6",
-        text: "#f4ebd4", textStroke: "#360d1b", pattern: "solid"
-      },
-      "Chelsea": {
-        theme: "card-theme-blue", body: "#194894", sleeves: "#194894", collar: "#efe9d8", trim: "#e5e0d0",
-        text: "#f4ebd4", textStroke: "#0c234a", pattern: "solid"
-      },
-      "Everton": {
-        theme: "card-theme-blue", body: "#1a4e9a", sleeves: "#1a4e9a", collar: "#efe9d8", trim: "#efe9d8",
-        text: "#f4ebd4", textStroke: "#0b2447", pattern: "solid"
-      },
-      "Fulham": {
-        theme: "card-theme-black", body: "#f2efe6", sleeves: "#f2efe6", collar: "#1a1a1a", trim: "#1a1a1a",
-        text: "#1a1a1a", textStroke: "#f2efe6", pattern: "solid"
-      },
-      "Hull City": {
-        theme: "card-theme-amber", body: "#e08e1b", sleeves: "#e08e1b", collar: "#1a1a1a", trim: "#1a1a1a",
-        text: "#f4ebd4", textStroke: "#111111", pattern: "stripes", stripeColor: "#1c1c1c"
-      },
-      "Leicester City": {
-        theme: "card-theme-blue", body: "#174691", sleeves: "#174691", collar: "#d8b468", trim: "#d8b468",
-        text: "#f4ebd4", textStroke: "#0b2247", pattern: "solid"
-      },
-      "Liverpool": {
-        theme: "card-theme-red", body: "#b31922", sleeves: "#b31922", collar: "#efe9d8", trim: "#d8b468",
-        text: "#f4ebd4", textStroke: "#4a090d", pattern: "solid"
-      },
-      "Manchester City": {
-        theme: "card-theme-skyblue", body: "#6ca6cd", sleeves: "#6ca6cd", collar: "#efe9d8", trim: "#efe9d8",
-        text: "#18334a", textStroke: "#e8eef2", pattern: "solid"
+        theme: "card-theme-red", body: "#bd2424", sleeves: "#efe9d8",
+        collar: "#efe9d8", trim: "#9e1c1c", text: "#f4ebd4", textStroke: "#4d0b0b",
+        pattern: "solid"
       },
       "Manchester United": {
-        theme: "card-theme-red", body: "#b81d24", sleeves: "#b81d24", collar: "#1c1c1c", trim: "#efe9d8",
-        text: "#f4ebd4", textStroke: "#1c1c1c", pattern: "solid"
+        theme: "card-theme-red", body: "#b81d24", sleeves: "#b81d24",
+        collar: "#1c1c1c", trim: "#efe9d8", text: "#f4ebd4", textStroke: "#1c1c1c",
+        pattern: "solid"
       },
-      "Middlesbrough": {
-        theme: "card-theme-red", body: "#b81f24", sleeves: "#b81f24", collar: "#efe9d8", trim: "#efe9d8",
-        text: "#f4ebd4", textStroke: "#470a0c", pattern: "band", stripeColor: "#efe9d8"
+      "Manchester City": {
+        theme: "card-theme-skyblue", body: "#6ca6cd", sleeves: "#6ca6cd",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#18334a", textStroke: "#e8eef2",
+        pattern: "solid"
       },
-      "Newcastle United": {
-        theme: "card-theme-black", body: "#1c1c1c", sleeves: "#1c1c1c", collar: "#efe9d8", trim: "#efe9d8",
-        text: "#d4b06a", textStroke: "#111111", pattern: "stripes", stripeColor: "#efe9d8"
+      "Liverpool": {
+        theme: "card-theme-red", body: "#b31922", sleeves: "#b31922",
+        collar: "#efe9d8", trim: "#d8b468", text: "#f4ebd4", textStroke: "#4a090d",
+        pattern: "solid"
       },
-      "Sheffield Wednesday": {
-        theme: "card-theme-blue", body: "#1b4e9b", sleeves: "#1b4e9b", collar: "#efe9d8", trim: "#efe9d8",
-        text: "#f4ebd4", textStroke: "#0c2247", pattern: "stripes", stripeColor: "#efe9d8"
-      },
-      "Southampton": {
-        theme: "card-theme-red", body: "#b82222", sleeves: "#b82222", collar: "#1a1a1a", trim: "#efe9d8",
-        text: "#f4ebd4", textStroke: "#1a1a1a", pattern: "stripes", stripeColor: "#efe9d8"
-      },
-      "Stoke City": {
-        theme: "card-theme-red", body: "#bd2222", sleeves: "#bd2222", collar: "#efe9d8", trim: "#efe9d8",
-        text: "#f4ebd4", textStroke: "#470a0a", pattern: "stripes", stripeColor: "#efe9d8"
-      },
-      "Swansea City": {
-        theme: "card-theme-black", body: "#f2efe6", sleeves: "#f2efe6", collar: "#1a1a1a", trim: "#1a1a1a",
-        text: "#1a1a1a", textStroke: "#f2efe6", pattern: "solid"
+      "Chelsea": {
+        theme: "card-theme-blue", body: "#194894", sleeves: "#194894",
+        collar: "#efe9d8", trim: "#e5e0d0", text: "#f4ebd4", textStroke: "#0c234a",
+        pattern: "solid"
       },
       "Tottenham Hotspur": {
-        theme: "card-theme-navy", body: "#f0ece1", sleeves: "#f0ece1", collar: "#182848", trim: "#182848",
-        text: "#182848", textStroke: "#f0ece1", pattern: "solid"
+        theme: "card-theme-navy", body: "#f0ece1", sleeves: "#f0ece1",
+        collar: "#182848", trim: "#182848", text: "#182848", textStroke: "#f0ece1",
+        pattern: "solid"
+      },
+      "Newcastle United": {
+        theme: "card-theme-black", body: "#1c1c1c", sleeves: "#1c1c1c",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#d4b06a", textStroke: "#111111",
+        pattern: "stripes", stripeColor: "#efe9d8"
+      },
+      "Southampton": {
+        theme: "card-theme-red", body: "#b82222", sleeves: "#b82222",
+        collar: "#1a1a1a", trim: "#efe9d8", text: "#1a1a1a", textStroke: "#f4ebd4",
+        pattern: "stripes", stripeColor: "#efe9d8"
+      },
+      "Blackburn Rovers": {
+        theme: "card-theme-blue", body: "#1a529c", sleeves: "#efe9d8",
+        collar: "#efe9d8", trim: "#1a529c", text: "#14243e", textStroke: "#f4ebd4",
+        pattern: "halves", stripeColor: "#efe9d8"
+      },
+      "Bolton Wanderers": {
+        theme: "card-theme-navy", body: "#f0ece1", sleeves: "#f0ece1",
+        collar: "#1b335c", trim: "#1b335c", text: "#1b335c", textStroke: "#f0ece1",
+        pattern: "solid"
+      },
+      "Middlesbrough": {
+        theme: "card-theme-red", body: "#b81d24", sleeves: "#b81d24",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#b81d24", textStroke: "#efe9d8",
+        pattern: "band", stripeColor: "#efe9d8"
       },
       "West Ham United": {
-        theme: "card-theme-claret", body: "#6e1f3a", sleeves: "#78b1d4", collar: "#78b1d4", trim: "#78b1d4",
-        text: "#f4ebd4", textStroke: "#360d1b", pattern: "solid"
+        theme: "card-theme-claret", body: "#6e1d36", sleeves: "#79b2d6",
+        collar: "#79b2d6", trim: "#79b2d6", text: "#f4ebd4", textStroke: "#360d1b",
+        pattern: "solid"
+      },
+      "Everton": {
+        theme: "card-theme-blue", body: "#164694", sleeves: "#164694",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#f4ebd4", textStroke: "#0a2045",
+        pattern: "solid"
+      },
+      "Leicester City": {
+        theme: "card-theme-blue", body: "#174691", sleeves: "#174691",
+        collar: "#d8b468", trim: "#efe9d8", text: "#f4ebd4", textStroke: "#0b2247",
+        pattern: "solid"
+      },
+      "Burnley": {
+        theme: "card-theme-claret", body: "#6c1d38", sleeves: "#79b2d6",
+        collar: "#79b2d6", trim: "#79b2d6", text: "#f4ebd4", textStroke: "#360d1b",
+        pattern: "solid"
+      },
+      "Stoke City": {
+        theme: "card-theme-red", body: "#b82222", sleeves: "#b82222",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#1c1c1c", textStroke: "#f4ebd4",
+        pattern: "stripes", stripeColor: "#efe9d8"
+      },
+      "Swansea City": {
+        theme: "card-theme-black", body: "#f0ece1", sleeves: "#f0ece1",
+        collar: "#1c1c1c", trim: "#1c1c1c", text: "#1c1c1c", textStroke: "#f0ece1",
+        pattern: "solid"
+      },
+      "Hull City": {
+        theme: "card-theme-amber", body: "#d98218", sleeves: "#d98218",
+        collar: "#1a1a1a", trim: "#1a1a1a", text: "#f4ebd4", textStroke: "#111111",
+        pattern: "stripes", stripeColor: "#1a1a1a"
+      },
+      "Fulham": {
+        theme: "card-theme-black", body: "#f0ece1", sleeves: "#f0ece1",
+        collar: "#1c1c1c", trim: "#b81d24", text: "#1c1c1c", textStroke: "#f0ece1",
+        pattern: "solid"
+      },
+      "Bournemouth": {
+        theme: "card-theme-red", body: "#b31e22", sleeves: "#1c1c1c",
+        collar: "#1c1c1c", trim: "#1c1c1c", text: "#f4ebd4", textStroke: "#111111",
+        pattern: "stripes", stripeColor: "#1c1c1c"
       }
     };
 
@@ -862,16 +870,48 @@
     const ENDLESS_BEST_KEY = "pymb_endless_best_v1";
     const QUESTION_TIME_LIMIT = 25;
 
-    let mode = "daily"; // "daily" | "endless"
+    function getTodayDateKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function getDailyCompletedKey() {
+      return `pymb_daily_completed_${getTodayDateKey()}`;
+    }
+
+    function getDailyCompletion() {
+      try {
+        const raw = localStorage.getItem(getDailyCompletedKey());
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveDailyCompletion(finalScore, correctCount) {
+      try {
+        localStorage.setItem(getDailyCompletedKey(), JSON.stringify({
+          date: getTodayDateKey(),
+          score: finalScore,
+          correct: correctCount
+        }));
+      } catch (e) {}
+    }
+
+    let mode = "daily";
     let deck = [];
     let currentPlayer = null;
     let nextPlayer = null;
-    let stepIndex = 1; // 1..10 for daily, 1..infinity for endless
+    let stepIndex = 1;
     let score = 0;
     let dailyBest = 0;
     let endlessBest = 0;
     let isResolving = false;
     let timerInterval = null;
+    let dailyResetInterval = null;
     let timeRemaining = QUESTION_TIME_LIMIT;
 
     try {
@@ -882,64 +922,21 @@
       endlessBest = 0;
     }
 
-    // DOM References
-    const startView = document.getElementById("startView");
-    const gameView = document.getElementById("gameView");
-    const topBarGame = document.getElementById("topBarGame");
-    const starterPreviewSlot = document.getElementById("starterPreviewSlot");
-    const welcomeDailyBest = document.getElementById("welcomeDailyBest");
-    const welcomeEndlessBest = document.getElementById("welcomeEndlessBest");
-
-    const statLabel1 = document.getElementById("statLabel1");
-    const statValue1 = document.getElementById("statValue1");
-    const worthBox = document.getElementById("worthBox");
-    const worthEl = document.getElementById("worthEl");
-    const statLabel2 = document.getElementById("statLabel2");
-    const statValue2 = document.getElementById("statValue2");
-    const bestEl = document.getElementById("bestEl");
-
-    const modeLabel = document.getElementById("modeLabel");
-    const nextPointsLabel = document.getElementById("nextPointsLabel");
-    const progressPips = document.getElementById("progressPips");
-
-    const leftCardSlot = document.getElementById("leftCardSlot");
-    const rightCardSlot = document.getElementById("rightCardSlot");
-    const promptText = document.getElementById("promptText");
-    const timerText = document.getElementById("timerText");
-    const timerBar = document.getElementById("timerBar");
-
-    const resultModal = document.getElementById("resultModal");
-    const modalCardFrame = document.getElementById("modalCardFrame");
-    const modalBadge = document.getElementById("modalBadge");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalSubtitle = document.getElementById("modalSubtitle");
-    const finalMatchupEl = document.getElementById("finalMatchupEl");
-    const modalFinalScore = document.getElementById("modalFinalScore");
-    const modalBestScore = document.getElementById("modalBestScore");
-
-    const homeBtn = document.getElementById("homeBtn");
-    const menuBtn = document.getElementById("menuBtn");
-    const dailyModeBtn = document.getElementById("dailyModeBtn");
-    const endlessModeBtn = document.getElementById("endlessModeBtn");
-    const playAgainBtn = document.getElementById("playAgainBtn");
-    const switchModeBtn = document.getElementById("switchModeBtn");
-    const backToMenuBtn = document.getElementById("backToMenuBtn");
-
-    const btnHigher = document.getElementById("btnHigher");
-    const btnSame = document.getElementById("btnSame");
-    const btnLower = document.getElementById("btnLower");
-
     // =========================================================================
     // 4. SVG SHIRT & RETRO TRADING CARD RENDERER
     // =========================================================================
     let svgUid = 0;
 
-    function createCardHTML(player, { revealed = true, slotId = "card", animateDeal = false, showLevel = false } = {}) {
+    function createCardHTML(player, options) {
+      const opts = options || {};
+      const revealed = opts.revealed !== false;
+      const slotId = opts.slotId || "card";
+      const animateDeal = !!opts.animateDeal;
+
       const kit = CLUB_KITS[player.club] || CLUB_KITS["Arsenal"];
       const uid = `${slotId}-${++svgUid}`;
-      const shirtName = getShirtName(player.name);
 
-      const nameLen = shirtName.length;
+      const nameLen = player.shirtName.length;
       let nameFontSize = 18;
       if (nameLen >= 13) nameFontSize = 11.5;
       else if (nameLen >= 10) nameFontSize = 13.5;
@@ -957,44 +954,37 @@
           </pattern>
         `;
         bodyFill = `url(#pat-${uid})`;
-      } else if (kit.pattern === "halved") {
-        extraBodySvg = `<path d="M 110 20 L 168 28 L 172 84 L 168 210 Q 139 216 110 215 Z" fill="${kit.stripeColor}" />`;
+      } else if (kit.pattern === "halves") {
+        extraBodySvg = `<rect x="110" y="12" width="70" height="210" fill="${kit.stripeColor}" clip-path="url(#clip-${uid})" />`;
       } else if (kit.pattern === "band") {
-        extraBodySvg = `<rect x="49" y="88" width="122" height="32" fill="${kit.stripeColor}" opacity="0.92" />`;
+        extraBodySvg = `<rect x="44" y="102" width="132" height="44" fill="${kit.stripeColor}" clip-path="url(#clip-${uid})" />`;
       }
 
-      const needsNamePlate = kit.pattern === "stripes" || kit.pattern === "halved" || kit.pattern === "band";
+      const needsNamePlate = kit.pattern === "stripes" || kit.pattern === "halves";
       const namePlateSvg = needsNamePlate
-        ? `<rect x="52" y="106" width="116" height="86" rx="10" fill="${kit.body}" opacity="0.92" stroke="${kit.trim}" stroke-width="1.5" />`
+        ? `<rect x="52" y="106" width="116" height="86" rx="10" fill="${kit.body}" opacity="0.88" stroke="${kit.trim}" stroke-width="1.5" />`
         : "";
 
-      const rightSleeveFill = kit.sleevesRight || kit.sleeves;
       const displayValue = revealed ? player.number : "?";
       const numberFontSize = revealed ? (String(player.number).length >= 2 ? 78 : 88) : 96;
       const numberClass = revealed ? "card-number-val" : "card-number-val pulse-mystery";
 
-      const levelBadgeHTML = showLevel && player.difficulty > 0
-        ? `<span class="px-2 py-0.5 rounded bg-[#141b16]/80 border border-[#e8d5a8]/60 text-[10px] tracking-[0.18em] uppercase text-[#e8d5a8]">LVL ${player.difficulty}</span>`
-        : `<span class="text-[10px] tracking-[0.2em] uppercase text-[#e8d5a8] opacity-85">${player.difficulty === 0 ? "STARTER" : player.club}</span>`;
-
       return `
-        <div id="card-frame-${slotId}" class="retro-card ${kit.theme} ${animateDeal ? 'animate-deal' : ''}">
+        <div class="retro-card ${kit.theme} ${animateDeal ? 'animate-deal' : ''}">
           <div class="retro-card-inner">
             <span class="corner-accent corner-tl"></span>
             <span class="corner-accent corner-tr"></span>
             <span class="corner-accent corner-bl"></span>
             <span class="corner-accent corner-br"></span>
 
-            <!-- Top Label / Level Badge -->
-            <div class="w-full flex items-center justify-center mb-1 relative z-10 min-h-[20px]">
-              ${levelBadgeHTML}
-            </div>
-
             <!-- Custom SVG Mocked-Up Shirt (Back View) -->
-            <div class="w-full max-w-[215px] mx-auto relative z-10 my-1">
+            <div class="w-full max-w-[215px] mx-auto relative z-10 my-0.5 sm:my-1">
               <svg viewBox="0 0 220 230" class="w-full h-auto drop-shadow-[0_10px_14px_rgba(0,0,0,0.55)]" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   ${patternDef}
+                  <clipPath id="clip-${uid}">
+                    <path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z" />
+                  </clipPath>
                   <linearGradient id="shade-${uid}" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stop-color="#000000" stop-opacity="0.28" />
                     <stop offset="22%" stop-color="#ffffff" stop-opacity="0.06" />
@@ -1005,78 +995,45 @@
                   <path id="arch-${uid}" d="M 48 80 Q 110 56 172 80" fill="none" />
                 </defs>
 
-                <!-- Left Sleeve -->
-                <path d="M 52 28 L 12 66 L 34 108 L 58 92 Z"
-                      fill="${kit.sleeves}" stroke="#261c12" stroke-width="2.5" stroke-linejoin="round" />
+                <!-- Sleeves -->
+                <path d="M 52 28 L 12 66 L 34 108 L 58 92 Z" fill="${kit.sleeves}" stroke="#261c12" stroke-width="2.5" stroke-linejoin="round" />
                 <path d="M 14 68 L 34 106" stroke="${kit.trim}" stroke-width="5" stroke-linecap="round" />
-
-                <!-- Right Sleeve -->
-                <path d="M 168 28 L 208 66 L 186 108 L 162 92 Z"
-                      fill="${rightSleeveFill}" stroke="#261c12" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M 168 28 L 208 66 L 186 108 L 162 92 Z" fill="${kit.sleeves}" stroke="#261c12" stroke-width="2.5" stroke-linejoin="round" />
                 <path d="M 206 68 L 186 106" stroke="${kit.trim}" stroke-width="5" stroke-linecap="round" />
 
                 <!-- Main Shirt Body -->
-                <path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z"
-                      fill="${bodyFill}" stroke="#261c12" stroke-width="2.5" stroke-linejoin="round" />
-
-                <!-- Optional halved / chest band layer -->
+                <path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z" fill="${bodyFill}" stroke="#261c12" stroke-width="2.5" stroke-linejoin="round" />
                 ${extraBodySvg}
+                <path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z" fill="url(#shade-${uid})" />
 
-                <!-- Vintage Shading -->
-                <path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z"
-                      fill="url(#shade-${uid})" />
-
-                <!-- Stitched Shoulder Seams & Fabric Folds -->
+                <!-- Seams & Folds -->
                 <path d="M 56 32 Q 58 68 56 92" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1.2" stroke-dasharray="3 2" />
                 <path d="M 164 32 Q 162 68 164 92" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1.2" stroke-dasharray="3 2" />
                 <path d="M 76 130 Q 72 175 78 206" fill="none" stroke="rgba(0,0,0,0.14)" stroke-width="2" />
                 <path d="M 144 130 Q 148 175 142 206" fill="none" stroke="rgba(0,0,0,0.14)" stroke-width="2" />
 
                 <!-- Collar -->
-                <path d="M 78 23 Q 110 42 142 23 Q 110 14 78 23 Z"
-                      fill="${kit.collar}" stroke="#261c12" stroke-width="2" />
+                <path d="M 78 23 Q 110 42 142 23 Q 110 14 78 23 Z" fill="${kit.collar}" stroke="#261c12" stroke-width="2" />
                 <path d="M 86 24 Q 110 35 134 24" fill="none" stroke="${kit.trim}" stroke-width="1.5" opacity="0.8" />
 
-                <!-- Backing plate for patterned shirts -->
                 ${namePlateSvg}
 
                 <!-- Curved Player Surname -->
-                <text font-family="'Bebas Neue', 'Oswald', sans-serif"
-                      font-size="${nameFontSize}"
-                      font-weight="700"
-                      letter-spacing="1.8"
-                      fill="${kit.text}"
-                      stroke="${kit.textStroke}"
-                      stroke-width="${nameLen >= 13 ? 0.4 : 0.7}"
-                      paint-order="stroke">
-                  <textPath href="#arch-${uid}" startOffset="50%" text-anchor="middle">
-                    ${shirtName}
-                  </textPath>
+                <text font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${nameFontSize}" font-weight="700" letter-spacing="1.8" fill="${kit.text}" stroke="${kit.textStroke}" stroke-width="${nameLen >= 13 ? 0.4 : 0.7}" paint-order="stroke">
+                  <textPath href="#arch-${uid}" startOffset="50%" text-anchor="middle">${player.shirtName}</textPath>
                 </text>
 
-                <!-- Squad Number OR Mystery "?" -->
+                <!-- Squad Number or Mystery "?" -->
                 <g class="${numberClass}" id="num-group-${slotId}">
-                  <text x="110" y="176"
-                        text-anchor="middle"
-                        font-family="'Bebas Neue', 'Oswald', sans-serif"
-                        font-size="${numberFontSize}"
-                        font-weight="700"
-                        letter-spacing="-1"
-                        fill="${revealed ? kit.text : '#f3e5c3'}"
-                        stroke="${revealed ? kit.textStroke : '#472f10'}"
-                        stroke-width="3.2"
-                        paint-order="stroke">
-                    ${displayValue}
-                  </text>
+                  <text x="110" y="176" text-anchor="middle" font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${numberFontSize}" font-weight="700" letter-spacing="-1" fill="${revealed ? kit.text : '#f3e5c3'}" stroke="${revealed ? kit.textStroke : '#472f10'}" stroke-width="3.2" paint-order="stroke">${displayValue}</text>
                 </g>
 
-                <!-- Bottom Hem Trim -->
                 <path d="M 55 204 Q 110 213 165 204" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" stroke-dasharray="4 3" />
               </svg>
             </div>
 
-            <!-- Folded Ribbon Banner for Single Season -->
-            <div class="mt-2 mb-1 flex justify-center w-full">
+            <!-- Folded Season Ribbon Only -->
+            <div class="mt-1 sm:mt-1.5 flex justify-center w-full">
               <div class="ribbon-banner">${player.season}</div>
             </div>
           </div>
@@ -1087,368 +1044,428 @@
     }
 
     // =========================================================================
-    // 5. DECK, UI & GAME LOGIC
+    // 5. INITIALIZATION & GAME LOGIC
     // =========================================================================
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
+    document.addEventListener("DOMContentLoaded", () => {
+      const startView = document.getElementById("startView");
+      const gameView = document.getElementById("gameView");
+      const topBarGame = document.getElementById("topBarGame");
+      const scoreEl = document.getElementById("scoreEl");
+      const bestEl = document.getElementById("bestEl");
+      const welcomeDailyBest = document.getElementById("welcomeDailyBest");
+      const welcomeEndlessBest = document.getElementById("welcomeEndlessBest");
+      const dailyModeBtn = document.getElementById("dailyModeBtn");
+      const endlessModeBtn = document.getElementById("endlessModeBtn");
+      const dailyModeBtnTitle = document.getElementById("dailyModeBtnTitle");
+      const dailyModeBtnSub = document.getElementById("dailyModeBtnSub");
+      const dailyResetCountdown = document.getElementById("dailyResetCountdown");
+      const dailyCountdownTime = document.getElementById("dailyCountdownTime");
 
-    function updateWelcomeScores() {
-      welcomeDailyBest.textContent = dailyBest;
-      welcomeEndlessBest.textContent = endlessBest;
-    }
+      const modeLabel = document.getElementById("modeLabel");
+      const nextPointsLabel = document.getElementById("nextPointsLabel");
+      const progressPips = document.getElementById("progressPips");
+      const leftCardSlot = document.getElementById("leftCardSlot");
+      const rightCardSlot = document.getElementById("rightCardSlot");
+      const promptText = document.getElementById("promptText");
 
-    function updateHUD() {
-      if (mode === "daily") {
-        statLabel1.textContent = "LVL";
-        statValue1.textContent = `${stepIndex}/10`;
-        worthBox.classList.remove("hidden");
-        worthEl.textContent = `+${stepIndex}`;
-        statLabel2.textContent = "Score";
-        statValue2.textContent = `${score}/${DAILY_MAX_SCORE}`;
-        bestEl.textContent = dailyBest;
+      const timerText = document.getElementById("timerText");
+      const timerBar = document.getElementById("timerBar");
 
-        modeLabel.textContent = `Daily Game · Level ${stepIndex} of 10`;
-        nextPointsLabel.textContent = `Next Correct: +${stepIndex} pt${stepIndex === 1 ? "" : "s"}`;
+      const resultModal = document.getElementById("resultModal");
+      const resultModalCard = document.getElementById("resultModalCard");
+      const modalBadge = document.getElementById("modalBadge");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalFinalScore = document.getElementById("modalFinalScore");
+      const modalBestScore = document.getElementById("modalBestScore");
+      const finalMatchupEl = document.getElementById("finalMatchupEl");
 
-        let pipsHTML = "";
-        for (let i = 1; i <= 10; i++) {
-          let cls = "pip";
-          if (i < stepIndex) cls += " done";
-          else if (i === stepIndex) cls += " active";
-          pipsHTML += `<div class="${cls}" title="LVL ${i}: +${i} pts"></div>`;
+      const btnHigher = document.getElementById("btnHigher");
+      const btnSame = document.getElementById("btnSame");
+      const btnLower = document.getElementById("btnLower");
+      const playAgainBtn = document.getElementById("playAgainBtn");
+      const switchModeBtn = document.getElementById("switchModeBtn");
+      const backToMenuBtn = document.getElementById("backToMenuBtn");
+      const menuBtn = document.getElementById("menuBtn");
+      const homeBtn = document.getElementById("homeBtn");
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
         }
-        progressPips.innerHTML = pipsHTML;
-      } else {
-        statLabel1.textContent = "Streak";
-        statValue1.textContent = `${score}`;
-        worthBox.classList.add("hidden");
-        statLabel2.textContent = "Card";
-        statValue2.textContent = `${stepIndex}`;
-        bestEl.textContent = endlessBest;
-
-        modeLabel.textContent = `Endless Shuffle · 100 Players`;
-        nextPointsLabel.textContent = `Next Correct: +1 pt`;
-        progressPips.innerHTML = "";
-      }
-    }
-
-    function setButtonsDisabled(disabled) {
-      btnHigher.disabled = disabled;
-      btnSame.disabled = disabled;
-      btnLower.disabled = disabled;
-    }
-
-    function stopTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-    }
-
-    function updateTimerUI() {
-      const clamped = Math.max(0, timeRemaining);
-      const pct = (clamped / QUESTION_TIME_LIMIT) * 100;
-      timerText.textContent = `${clamped}s`;
-      timerBar.style.width = `${pct}%`;
-
-      timerBar.classList.remove("warning", "danger");
-      timerText.classList.remove("timer-danger-text");
-
-      if (clamped <= 5) {
-        timerBar.classList.add("danger");
-        timerText.classList.add("timer-danger-text");
-      } else if (clamped <= 10) {
-        timerBar.classList.add("warning");
-      }
-    }
-
-    function startTimer() {
-      stopTimer();
-      timeRemaining = QUESTION_TIME_LIMIT;
-      updateTimerUI();
-      timerInterval = setInterval(() => {
-        if (isResolving) {
-          stopTimer();
-          return;
-        }
-        timeRemaining--;
-        updateTimerUI();
-        if (timeRemaining <= 0) {
-          stopTimer();
-          handleTimeUp();
-        }
-      }, 1000);
-    }
-
-    function handleTimeUp() {
-      if (isResolving) return;
-      isResolving = true;
-      setButtonsDisabled(true);
-
-      revealRightNumber();
-
-      const stampEl = document.getElementById("stamp-right");
-      const cardFrame = document.getElementById("card-frame-right");
-
-      setTimeout(() => {
-        if (stampEl) {
-          stampEl.textContent = "TIME'S UP!";
-          stampEl.className = "result-stamp stamp-wrong show";
-        }
-        if (cardFrame) {
-          cardFrame.classList.add("glow-wrong");
-        }
-      }, 180);
-
-      saveBestScore();
-      updateHUD();
-      setTimeout(() => {
-        showResultModal(false, true);
-        isResolving = false;
-      }, 1150);
-    }
-
-    function showMenu() {
-      stopTimer();
-      resultModal.classList.add("hidden");
-      gameView.classList.add("hidden");
-      topBarGame.classList.add("hidden");
-      startView.classList.remove("hidden");
-      updateWelcomeScores();
-    }
-
-    function startGame(selectedMode) {
-      stopTimer();
-      mode = selectedMode;
-      score = 0;
-      stepIndex = 1;
-      isResolving = false;
-
-      currentPlayer = STARTER_CARD;
-      if (mode === "daily") {
-        deck = [...DAILY_LIST_1];
-        nextPlayer = deck[0];
-      } else {
-        deck = shuffle(ALL_100_PLAYERS);
-        nextPlayer = deck.pop();
+        return copy;
       }
 
-      resultModal.classList.add("hidden");
-      startView.classList.add("hidden");
-      gameView.classList.remove("hidden");
-      topBarGame.classList.remove("hidden");
-
-      updateHUD();
-      renderArena(false);
-      setButtonsDisabled(false);
-      promptText.textContent = `Is ${nextPlayer.name}'s squad number higher, lower, or the same as ${currentPlayer.number}?`;
-      startTimer();
-    }
-
-    function renderArena(animateNewRight = true) {
-      const showLevel = mode === "daily";
-      leftCardSlot.innerHTML = createCardHTML(currentPlayer, {
-        revealed: true,
-        slotId: "left",
-        animateDeal: false,
-        showLevel
-      });
-      rightCardSlot.innerHTML = createCardHTML(nextPlayer, {
-        revealed: false,
-        slotId: "right",
-        animateDeal: animateNewRight,
-        showLevel
-      });
-    }
-
-    function revealRightNumber() {
-      const numGroup = document.getElementById("num-group-right");
-      if (!numGroup) return;
-      const kit = CLUB_KITS[nextPlayer.club] || CLUB_KITS["Arsenal"];
-      const fontSize = String(nextPlayer.number).length >= 2 ? 78 : 88;
-      numGroup.classList.remove("pulse-mystery");
-      numGroup.innerHTML = `
-        <text x="110" y="176"
-              text-anchor="middle"
-              font-family="'Bebas Neue', 'Oswald', sans-serif"
-              font-size="${fontSize}"
-              font-weight="700"
-              letter-spacing="-1"
-              fill="${kit.text}"
-              stroke="${kit.textStroke}"
-              stroke-width="3.2"
-              paint-order="stroke">
-          ${nextPlayer.number}
-        </text>
-      `;
-      numGroup.style.transformOrigin = "110px 148px";
-      numGroup.classList.add("animate-reveal");
-    }
-
-    function saveBestScore() {
-      if (mode === "daily") {
-        if (score > dailyBest) {
-          dailyBest = score;
-          try { localStorage.setItem(DAILY_BEST_KEY, String(dailyBest)); } catch (e) {}
-        }
-      } else {
-        if (score > endlessBest) {
-          endlessBest = score;
-          try { localStorage.setItem(ENDLESS_BEST_KEY, String(endlessBest)); } catch (e) {}
+      function stopDailyResetTimer() {
+        if (dailyResetInterval) {
+          clearInterval(dailyResetInterval);
+          dailyResetInterval = null;
         }
       }
-    }
 
-    function handleGuess(choice) {
-      if (isResolving) return;
-      stopTimer();
-      isResolving = true;
-      setButtonsDisabled(true);
-
-      revealRightNumber();
-
-      const currNum = currentPlayer.number;
-      const nextNum = nextPlayer.number;
-      const stampEl = document.getElementById("stamp-right");
-      const cardFrame = document.getElementById("card-frame-right");
-
-      const pointsAwarded = mode === "daily" ? stepIndex : 1;
-      let isCorrect = false;
-      let stampText = "WRONG!";
-      let stampClass = "stamp-wrong";
-
-      if (choice === "higher" && nextNum > currNum) {
-        isCorrect = true;
-        stampText = `+${pointsAwarded} PT${pointsAwarded === 1 ? "" : "S"}!`;
-        stampClass = "stamp-correct";
-      } else if (choice === "lower" && nextNum < currNum) {
-        isCorrect = true;
-        stampText = `+${pointsAwarded} PT${pointsAwarded === 1 ? "" : "S"}!`;
-        stampClass = "stamp-correct";
-      } else if (choice === "same" && nextNum === currNum) {
-        isCorrect = true;
-        stampText = `TIE! +${pointsAwarded}`;
-        stampClass = "stamp-tie";
+      function formatTimeUntilMidnight() {
+        const now = new Date();
+        const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+        const diffMs = Math.max(0, nextMidnight.getTime() - now.getTime());
+        const hrs = Math.floor(diffMs / 3600000);
+        const mins = Math.floor((diffMs % 3600000) / 60000);
+        const secs = Math.floor((diffMs % 60000) / 1000);
+        return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
       }
 
-      setTimeout(() => {
-        if (stampEl) {
-          stampEl.textContent = stampText;
-          stampEl.className = `result-stamp ${stampClass} show`;
-        }
-        if (cardFrame) {
-          cardFrame.classList.add(isCorrect ? "glow-correct" : "glow-wrong");
-        }
-      }, 180);
-
-      if (isCorrect) {
-        score += pointsAwarded;
-        saveBestScore();
-
-        if (mode === "daily" && stepIndex >= 10) {
-          updateHUD();
-          setTimeout(() => {
-            showResultModal(true);
-            isResolving = false;
-          }, 1150);
-        } else {
-          stepIndex++;
-          updateHUD();
-          setTimeout(() => {
-            currentPlayer = nextPlayer;
-            if (mode === "daily") {
-              nextPlayer = deck[stepIndex - 1];
-            } else {
-              if (deck.length === 0) {
-                deck = shuffle(ALL_100_PLAYERS.filter(p => p.id !== currentPlayer.id));
-              }
-              nextPlayer = deck.pop();
+      function updateDailyLockUI() {
+        stopDailyResetTimer();
+        const completed = getDailyCompletion();
+        if (completed) {
+          dailyModeBtn.disabled = true;
+          dailyModeBtnTitle.textContent = `PLAYED TODAY (${completed.score}/55)`;
+          dailyModeBtnSub.textContent = `${completed.correct}/10 correct · Come back tomorrow`;
+          dailyResetCountdown.classList.remove("hidden");
+          dailyCountdownTime.textContent = formatTimeUntilMidnight();
+          dailyResetInterval = setInterval(() => {
+            dailyCountdownTime.textContent = formatTimeUntilMidnight();
+            if (!getDailyCompletion()) {
+              updateDailyLockUI();
             }
-            renderArena(true);
-            promptText.textContent = `Is ${nextPlayer.name}'s squad number higher, lower, or the same as ${currentPlayer.number}?`;
-            setButtonsDisabled(false);
-            isResolving = false;
-            startTimer();
-          }, 1150);
+          }, 1000);
+        } else {
+          dailyModeBtn.disabled = false;
+          dailyModeBtnTitle.textContent = "DAILY GAME";
+          dailyModeBtnSub.textContent = "List 2 · 10 Levels · Max 55 pts";
+          dailyResetCountdown.classList.add("hidden");
         }
-      } else {
+      }
+
+      function updateWelcomeScores() {
+        welcomeDailyBest.textContent = dailyBest;
+        welcomeEndlessBest.textContent = endlessBest;
+        updateDailyLockUI();
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function updateTimerDisplay() {
+        const displaySec = Math.max(0, Math.ceil(timeRemaining));
+        timerText.textContent = `${displaySec}s`;
+        const pct = Math.max(0, Math.min(100, (timeRemaining / QUESTION_TIME_LIMIT) * 100));
+        timerBar.style.width = `${pct}%`;
+
+        timerBar.classList.remove("warning", "danger");
+        timerText.classList.remove("text-[#f0b956]", "text-[#e04f4f]");
+        if (timeRemaining <= 5) {
+          timerBar.classList.add("danger");
+          timerText.classList.add("text-[#e04f4f]");
+        } else if (timeRemaining <= 10) {
+          timerBar.classList.add("warning");
+          timerText.classList.add("text-[#f0b956]");
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        timeRemaining = QUESTION_TIME_LIMIT;
+        updateTimerDisplay();
+
+        const startTime = Date.now();
+        timerInterval = setInterval(() => {
+          const elapsed = (Date.now() - startTime) / 1000;
+          timeRemaining = Math.max(0, QUESTION_TIME_LIMIT - elapsed);
+          updateTimerDisplay();
+          if (timeRemaining <= 0) {
+            stopTimer();
+            handleTimeout();
+          }
+        }, 100);
+      }
+
+      function handleTimeout() {
+        if (isResolving) return;
+        isResolving = true;
+        setButtonsDisabled(true);
+        revealRightNumber();
+
+        const stampEl = document.getElementById("stamp-right");
+        setTimeout(() => {
+          if (stampEl) {
+            stampEl.textContent = "TIME'S UP!";
+            stampEl.className = "result-stamp stamp-wrong show";
+          }
+        }, 180);
+
         saveBestScore();
+        if (mode === "daily") {
+          saveDailyCompletion(score, stepIndex - 1);
+        }
         updateHUD();
         setTimeout(() => {
-          showResultModal(false, false);
+          showResultModal(false, true);
           isResolving = false;
         }, 1150);
       }
-    }
 
-    function showResultModal(isVictory, timedOut = false) {
-      stopTimer();
-      if (mode === "daily") {
-        modalFinalScore.textContent = `${score}/${DAILY_MAX_SCORE}`;
-        modalBestScore.textContent = `${dailyBest}/${DAILY_MAX_SCORE}`;
-        switchModeBtn.querySelector("span").textContent = "PLAY ENDLESS SHUFFLE";
-      } else {
-        modalFinalScore.textContent = `${score}`;
-        modalBestScore.textContent = `${endlessBest}`;
-        switchModeBtn.querySelector("span").textContent = "PLAY DAILY GAME";
+      function showMenu() {
+        stopTimer();
+        resultModal.classList.add("hidden");
+        gameView.classList.add("hidden");
+        topBarGame.classList.add("hidden");
+        startView.classList.remove("hidden");
+        updateWelcomeScores();
       }
 
-      if (isVictory) {
-        modalCardFrame.className = "retro-card w-full max-w-sm card-theme-green";
-        modalBadge.textContent = "10 out of 10 · Perfect Run";
-        modalTitle.textContent = "FULL HOUSE! 55/55";
-        modalSubtitle.textContent = "Unbelievable knowledge! You cleared all 10 levels.";
-      } else if (timedOut) {
-        modalCardFrame.className = "retro-card w-full max-w-sm card-theme-red";
-        modalBadge.textContent = mode === "daily" ? `Timed Out on Level ${stepIndex}` : "Time Expired";
-        modalTitle.textContent = "TIME'S UP!";
-        modalSubtitle.textContent = mode === "daily"
-          ? `You ran out of time and finished with ${score} out of 55 points.`
-          : `You ran out of time with a streak of ${score}.`;
-      } else {
-        modalCardFrame.className = "retro-card w-full max-w-sm card-theme-red";
-        modalBadge.textContent = mode === "daily" ? `Out on Level ${stepIndex}` : `Streak Ended`;
-        modalTitle.textContent = "GAME OVER";
-        modalSubtitle.textContent = mode === "daily"
-          ? `You finished with ${score} out of 55 points.`
-          : `You scored a streak of ${score} in Endless Shuffle.`;
+      function setButtonsDisabled(disabled) {
+        btnHigher.disabled = disabled;
+        btnSame.disabled = disabled;
+        btnLower.disabled = disabled;
       }
 
-      finalMatchupEl.innerHTML = `
-        <div class="flex items-center justify-between gap-2 text-[#f3e5c3]">
-          <div class="text-left flex-1">
-            <div class="text-[10px] uppercase tracking-wider text-[#c4a46a]">${currentPlayer.club} · ${currentPlayer.season}</div>
-            <div class="font-semibold leading-tight">${currentPlayer.name}</div>
-          </div>
-          <div class="font-display text-2xl text-[#e8d5a8] px-2">#${currentPlayer.number}</div>
-        </div>
-        <div class="my-1.5 border-t border-[#c4a46a]/30"></div>
-        <div class="flex items-center justify-between gap-2 text-[#f3e5c3]">
-          <div class="text-left flex-1">
-            <div class="text-[10px] uppercase tracking-wider text-[#c4a46a]">${nextPlayer.club} · ${nextPlayer.season}</div>
-            <div class="font-semibold leading-tight">${nextPlayer.name}</div>
-          </div>
-          <div class="font-display text-2xl text-[#f3e5c3] px-2">#${nextPlayer.number}</div>
-        </div>
-      `;
+      function updateHUD() {
+        scoreEl.textContent = score;
+        if (mode === "daily") {
+          bestEl.textContent = `${dailyBest}/55`;
+          modeLabel.textContent = `Daily Game · Level ${stepIndex} of 10`;
+          nextPointsLabel.textContent = `Next Correct: +${stepIndex} pt${stepIndex > 1 ? "s" : ""}`;
+          progressPips.innerHTML = "";
+          for (let i = 1; i <= 10; i++) {
+            const pip = document.createElement("div");
+            pip.className = "flex-1 h-2 rounded-full border border-[#c4a46a]/50 transition-all duration-300";
+            if (i < stepIndex) {
+              pip.className += " bg-[#2d7a47] border-[#e8d5a8]";
+            } else if (i === stepIndex) {
+              pip.className += " bg-[#e8d5a8] border-[#fff4d4]";
+            } else {
+              pip.className += " bg-[#1c241e]";
+            }
+            progressPips.appendChild(pip);
+          }
+        } else {
+          bestEl.textContent = endlessBest;
+          modeLabel.textContent = `Endless Shuffle · Question ${stepIndex}`;
+          nextPointsLabel.textContent = "Next Correct: +1 pt";
+          progressPips.innerHTML = `<div class="w-full h-1.5 rounded-full bg-[#2d7a47]/50 border border-[#c4a46a]/40"></div>`;
+        }
+      }
 
-      resultModal.classList.remove("hidden");
-    }
+      function saveBestScore() {
+        try {
+          if (mode === "daily" && score > dailyBest) {
+            dailyBest = score;
+            localStorage.setItem(DAILY_BEST_KEY, String(dailyBest));
+          } else if (mode === "endless" && score > endlessBest) {
+            endlessBest = score;
+            localStorage.setItem(ENDLESS_BEST_KEY, String(endlessBest));
+          }
+        } catch (e) {}
+      }
 
-    // =========================================================================
-    // 6. EVENT LISTENERS & INITIALIZATION
-    // =========================================================================
-    document.addEventListener("DOMContentLoaded", () => {
+      function renderArena(animateRight) {
+        leftCardSlot.innerHTML = createCardHTML(currentPlayer, {
+          revealed: true,
+          slotId: "left",
+          animateDeal: false
+        });
+        rightCardSlot.innerHTML = createCardHTML(nextPlayer, {
+          revealed: false,
+          slotId: "right",
+          animateDeal: animateRight
+        });
+      }
+
+      function revealRightNumber() {
+        const numGroup = document.getElementById("num-group-right");
+        if (!numGroup) return;
+        const kit = CLUB_KITS[nextPlayer.club] || CLUB_KITS["Arsenal"];
+        const fontSize = String(nextPlayer.number).length >= 2 ? 78 : 88;
+        numGroup.classList.remove("pulse-mystery");
+        numGroup.innerHTML = `<text x="110" y="176" text-anchor="middle" font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${fontSize}" font-weight="700" letter-spacing="-1" fill="${kit.text}" stroke="${kit.textStroke}" stroke-width="3.2" paint-order="stroke">${nextPlayer.number}</text>`;
+        numGroup.style.transformOrigin = "110px 148px";
+        numGroup.classList.add("animate-reveal");
+      }
+
+      function drawEndlessNext() {
+        if (deck.length === 0) {
+          deck = shuffle(ALL_100_PLAYERS.filter(p => !currentPlayer || p.id !== currentPlayer.id));
+        }
+        return deck.pop();
+      }
+
+      function startGame(selectedMode) {
+        if (selectedMode === "daily" && getDailyCompletion()) {
+          showMenu();
+          return;
+        }
+        stopTimer();
+        stopDailyResetTimer();
+        mode = selectedMode;
+        score = 0;
+        stepIndex = 1;
+        isResolving = false;
+        currentPlayer = MARK_BRIGHT;
+
+        if (mode === "daily") {
+          deck = DAILY_LIST_2.slice();
+          nextPlayer = deck.shift();
+        } else {
+          deck = shuffle(ALL_100_PLAYERS);
+          nextPlayer = drawEndlessNext();
+        }
+
+        startView.classList.add("hidden");
+        resultModal.classList.add("hidden");
+        topBarGame.classList.remove("hidden");
+        gameView.classList.remove("hidden");
+
+        updateHUD();
+        renderArena(false);
+        promptText.textContent = `Is ${nextPlayer.name}'s shirt number higher, lower, or the same as #${currentPlayer.number}?`;
+        setButtonsDisabled(false);
+        startTimer();
+      }
+
+      function handleGuess(choice) {
+        if (isResolving) return;
+        isResolving = true;
+        stopTimer();
+        setButtonsDisabled(true);
+        revealRightNumber();
+
+        const currNum = currentPlayer.number;
+        const nextNum = nextPlayer.number;
+        const stampEl = document.getElementById("stamp-right");
+
+        let isCorrect = false;
+        let stampText = "WRONG!";
+        let stampClass = "stamp-wrong";
+
+        if (choice === "higher" && nextNum > currNum) {
+          isCorrect = true;
+          stampText = "CORRECT!";
+          stampClass = "stamp-correct";
+        } else if (choice === "lower" && nextNum < currNum) {
+          isCorrect = true;
+          stampText = "CORRECT!";
+          stampClass = "stamp-correct";
+        } else if (choice === "same" && nextNum === currNum) {
+          isCorrect = true;
+          stampText = "EXACT TIE!";
+          stampClass = "stamp-tie";
+        }
+
+        setTimeout(() => {
+          if (stampEl) {
+            stampEl.textContent = stampText;
+            stampEl.className = `result-stamp ${stampClass} show`;
+          }
+        }, 180);
+
+        if (isCorrect) {
+          const pts = mode === "daily" ? stepIndex : 1;
+          score += pts;
+          saveBestScore();
+
+          if (mode === "daily" && stepIndex >= 10) {
+            saveDailyCompletion(score, 10);
+            updateHUD();
+            setTimeout(() => {
+              showResultModal(true, false);
+              isResolving = false;
+            }, 1150);
+          } else {
+            stepIndex++;
+            updateHUD();
+            setTimeout(() => {
+              currentPlayer = nextPlayer;
+              nextPlayer = mode === "daily" ? deck.shift() : drawEndlessNext();
+              renderArena(true);
+              promptText.textContent = `Is ${nextPlayer.name}'s shirt number higher, lower, or the same as #${currentPlayer.number}?`;
+              setButtonsDisabled(false);
+              isResolving = false;
+              startTimer();
+            }, 1150);
+          }
+        } else {
+          saveBestScore();
+          if (mode === "daily") {
+            saveDailyCompletion(score, stepIndex - 1);
+          }
+          updateHUD();
+          setTimeout(() => {
+            showResultModal(false, false);
+            isResolving = false;
+          }, 1150);
+        }
+      }
+
+      function showResultModal(isVictory, timedOut) {
+        stopTimer();
+        if (mode === "daily") {
+          modalFinalScore.textContent = `${score}/${DAILY_MAX_SCORE}`;
+          modalBestScore.textContent = `${dailyBest}/${DAILY_MAX_SCORE}`;
+          playAgainBtn.classList.add("hidden");
+          switchModeBtn.querySelector("span").textContent = "PLAY ENDLESS SHUFFLE";
+        } else {
+          modalFinalScore.textContent = `${score}`;
+          modalBestScore.textContent = `${endlessBest}`;
+          playAgainBtn.classList.remove("hidden");
+          switchModeBtn.querySelector("span").textContent = getDailyCompletion()
+            ? "DAILY COMPLETED (MENU)"
+            : "PLAY DAILY GAME";
+        }
+
+        if (isVictory) {
+          resultModalCard.className = "retro-card w-full max-w-sm card-theme-green";
+          modalBadge.textContent = "Perfect Daily Game · 10 / 10";
+          modalTitle.textContent = "FULL HOUSE!";
+        } else if (timedOut) {
+          resultModalCard.className = "retro-card w-full max-w-sm card-theme-red";
+          modalBadge.textContent = "Clock Expired (25s)";
+          modalTitle.textContent = "TIME'S UP!";
+        } else {
+          resultModalCard.className = "retro-card w-full max-w-sm card-theme-red";
+          modalBadge.textContent = mode === "daily" ? `Stopped at Level ${stepIndex}` : `Streak Ended at ${score}`;
+          modalTitle.textContent = "GAME OVER";
+        }
+
+        finalMatchupEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-[#f3e5c3]">
+            <div class="text-left flex-1">
+              <div class="text-[10px] uppercase tracking-wider text-[#c4a46a]">${currentPlayer.season}</div>
+              <div class="font-semibold leading-tight">${currentPlayer.name}</div>
+            </div>
+            <div class="font-display text-2xl text-[#e8d5a8] px-2">#${currentPlayer.number}</div>
+          </div>
+          <div class="my-1.5 border-t border-[#c4a46a]/30"></div>
+          <div class="flex items-center justify-between gap-2 text-[#f3e5c3]">
+            <div class="text-left flex-1">
+              <div class="text-[10px] uppercase tracking-wider text-[#c4a46a]">${nextPlayer.season}</div>
+              <div class="font-semibold leading-tight">${nextPlayer.name}</div>
+            </div>
+            <div class="font-display text-2xl text-[#f3e5c3] px-2">#${nextPlayer.number}</div>
+          </div>
+        `;
+        resultModal.classList.remove("hidden");
+      }
+
+      // Wire up event listeners
       dailyModeBtn.addEventListener("click", () => startGame("daily"));
       endlessModeBtn.addEventListener("click", () => startGame("endless"));
       playAgainBtn.addEventListener("click", () => startGame(mode));
-      switchModeBtn.addEventListener("click", () => startGame(mode === "daily" ? "endless" : "daily"));
+      switchModeBtn.addEventListener("click", () => {
+        if (mode === "daily") {
+          startGame("endless");
+        } else if (getDailyCompletion()) {
+          showMenu();
+        } else {
+          startGame("daily");
+        }
+      });
       backToMenuBtn.addEventListener("click", showMenu);
       menuBtn.addEventListener("click", showMenu);
       homeBtn.addEventListener("click", showMenu);
@@ -1457,13 +1474,7 @@
       btnSame.addEventListener("click", () => handleGuess("same"));
       btnLower.addEventListener("click", () => handleGuess("lower"));
 
-      // Render Mark Bright starter card preview on the welcome screen
-      starterPreviewSlot.innerHTML = createCardHTML(STARTER_CARD, {
-        revealed: true,
-        slotId: "preview",
-        animateDeal: false,
-        showLevel: false
-      });
+      // Initialize welcome screen
       updateWelcomeScores();
     });
   </script>
