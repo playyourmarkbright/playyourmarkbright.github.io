@@ -540,16 +540,16 @@
 
           <!-- Mode Buttons -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2">
-            <button id="dailyModeBtn" type="button" class="btn-retro btn-gold flex-col py-3.5 px-3 text-center">
+            <button id="dailyModeBtn" type="button" class="btn-retro btn-gold flex-col py-3.5 px-2 text-center">
               <span id="dailyModeBtnTitle" class="text-2xl leading-none">DAILY GAME</span>
-              <span id="dailyModeBtnSub" class="font-sans text-[11px] font-semibold opacity-90 tracking-wide mt-1 normal-case">
+              <span id="dailyModeBtnSub" class="font-sans text-[10px] sm:text-[10.5px] font-semibold opacity-90 tracking-tight mt-1 normal-case whitespace-nowrap">
                 10 Levels · Max 55 pts
               </span>
             </button>
-            <button id="endlessModeBtn" type="button" class="btn-retro btn-emerald flex-col py-3.5 px-3 text-center">
+            <button id="endlessModeBtn" type="button" class="btn-retro btn-emerald flex-col py-3.5 px-2 text-center">
               <span class="text-2xl leading-none">ENDLESS SHUFFLE</span>
-              <span class="font-sans text-[11px] font-semibold opacity-90 tracking-wide mt-1 normal-case">
-                All 194 Players · +1 pt Streak
+              <span class="font-sans text-[10px] sm:text-[10.5px] font-semibold opacity-90 tracking-tight mt-1 normal-case whitespace-nowrap">
+                All players, 1pt per correct answer
               </span>
             </button>
           </div>
@@ -1124,8 +1124,15 @@
       return `${y}-${m}-${day}`;
     }
 
-    function getDailyCompletedKey() {
-      return `pymb_daily_completed_${getTodayDateKey()}`;
+    function getFormattedTodayDate() {
+      const d = new Date();
+      const month = d.toLocaleString("en-GB", { month: "long" });
+      const day = d.getDate();
+      const suffix = (day % 10 === 1 && day !== 11) ? "st"
+        : (day % 10 === 2 && day !== 12) ? "nd"
+        : (day % 10 === 3 && day !== 13) ? "rd"
+        : "th";
+      return `${month} ${day}${suffix}`;
     }
 
     function hashString(str) {
@@ -1486,7 +1493,7 @@
         } else {
           dailyModeBtn.disabled = false;
           dailyModeBtnTitle.textContent = "DAILY GAME";
-          dailyModeBtnSub.textContent = `${getTodayDateKey()} · 10 Levels · Max 55 pts`;
+          dailyModeBtnSub.textContent = `${getFormattedTodayDate()} · 10 Levels · Max 55 pts`;
           dailyResetCountdown.classList.add("hidden");
         }
       }
