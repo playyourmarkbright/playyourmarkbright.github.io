@@ -580,59 +580,67 @@
 
     <!-- ================= GAME VIEW ================= -->
     <section id="gameView" class="hidden w-full flex flex-col items-center justify-center">
-      <!-- Top Row: Larger Borderless Current Player Shirt (Top-Left) + Progress, Lives & Timer (Right) -->
-      <div class="w-full max-w-2xl flex items-center gap-3 sm:gap-5 mb-2 sm:mb-4 px-1">
-        <!-- Larger Borderless Current Player Shirt tucked in top-left -->
-        <div class="w-[130px] sm:w-[168px] shrink-0 flex flex-col items-center mini-card-wrap">
-          <div class="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#c4a46a] mb-0.5 font-semibold">
-            Current Player
+      <!-- Full-Width HUD: Progress, Lives & Timer Bar -->
+      <div class="w-full max-w-2xl flex flex-col gap-2 sm:gap-2.5 mb-3 sm:mb-4 px-1">
+        <div class="w-full">
+          <div class="flex items-center justify-between gap-2 text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#c4a46a] mb-1">
+            <span id="modeLabel" class="truncate">Daily Game · Level 1 of 10</span>
+            <span id="nextPointsLabel" class="shrink-0 text-[#f3e5c3] font-semibold">Next: +1 pt</span>
           </div>
-          <div id="leftCardSlot" class="w-full relative"></div>
+          <div id="progressPips" class="flex items-center gap-1 sm:gap-1.5"></div>
         </div>
 
-        <!-- Level Progress, Lives, Timer Bar & Prompt -->
-        <div class="flex-1 min-w-0 flex flex-col justify-center gap-2 sm:gap-2.5">
-          <div>
-            <div class="flex items-center justify-between gap-2 text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#c4a46a] mb-1">
-              <span id="modeLabel" class="truncate">Daily Game · Level 1 of 10</span>
-              <span id="nextPointsLabel" class="shrink-0 text-[#f3e5c3] font-semibold">Next: +1 pt</span>
-            </div>
-            <div id="progressPips" class="flex items-center gap-1 sm:gap-1.5"></div>
-          </div>
-
-          <!-- Lives Display (3 Hearts) -->
-          <div class="flex items-center justify-between gap-2">
+        <!-- Lives & Timer Row (Full Width) -->
+        <div class="w-full flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2 shrink-0">
             <span class="text-[10px] sm:text-xs uppercase tracking-[0.15em] text-[#e8d5a8] font-semibold">Lives</span>
             <div id="livesDisplay" class="flex items-center gap-1.5" aria-label="Lives remaining"></div>
           </div>
 
           <!-- 25-Second Countdown Timer -->
-          <div id="timerContainer" class="w-full">
+          <div id="timerContainer" class="flex-1 min-w-0">
             <div class="flex items-center justify-between text-[10px] sm:text-xs uppercase tracking-[0.16em] text-[#e8d5a8] mb-0.5">
               <span class="font-semibold">Time</span>
-              <span id="timerText" class="font-display text-lg sm:text-2xl leading-none text-[#f3e5c3] tracking-wider">25s</span>
+              <span id="timerText" class="font-display text-lg sm:text-xl leading-none text-[#f3e5c3] tracking-wider">25 seconds</span>
             </div>
             <div class="timer-track">
               <div id="timerBar" class="timer-fill"></div>
             </div>
           </div>
-
-          <p id="promptText" class="text-xs sm:text-sm text-[#f3e5c3] font-medium leading-snug tracking-normal" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-            Is the next shirt number higher, lower, or the same?
-          </p>
         </div>
       </div>
 
-      <!-- Hero Centered Next Player Shirt (Borderless & Zoomed-In) -->
-      <div class="w-full flex flex-col items-center justify-center hero-card-wrap">
-        <div class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#f3e5c3] mb-1 font-semibold">
-          Next Player
+      <!-- Side-by-Side Equal-Sized Full Shirts with Right Arrow -->
+      <div class="w-full max-w-2xl grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-4 px-1 mb-2.5 sm:mb-4">
+        <div class="w-full flex flex-col items-center">
+          <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-[#c4a46a] mb-1 font-semibold">
+            Current Player
+          </div>
+          <div id="leftCardSlot" class="w-full max-w-[240px] relative"></div>
         </div>
-        <div id="rightCardSlot" class="w-full max-w-[275px] sm:max-w-[330px] relative"></div>
+
+        <div class="flex items-center justify-center text-[#e8d5a8] opacity-90 pt-4 sm:pt-5" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 sm:w-7 sm:h-7 drop-shadow" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <polyline points="14 6 20 12 14 18"></polyline>
+          </svg>
+        </div>
+
+        <div class="w-full flex flex-col items-center">
+          <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-[#f3e5c3] mb-1 font-semibold">
+            Next Player
+          </div>
+          <div id="rightCardSlot" class="w-full max-w-[240px] relative"></div>
+        </div>
       </div>
 
-      <!-- Tactile Action Buttons Directly Below Hero Card -->
-      <div class="w-full max-w-md mt-3.5 sm:mt-5 flex flex-col items-center">
+      <!-- Two-Line Plain Sans-Serif Prompt -->
+      <p id="promptText" class="text-center text-sm sm:text-base text-[#f3e5c3] font-medium leading-snug tracking-normal px-2" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+        Is the next shirt number<br>higher, lower, or the same?
+      </p>
+
+      <!-- Tactile Action Buttons Directly Below -->
+      <div class="w-full max-w-md mt-3 sm:mt-4 flex flex-col items-center">
         <div class="w-full grid grid-cols-3 gap-2 sm:gap-3.5">
           <button id="btnHigher" type="button" class="btn-retro btn-higher py-3 sm:py-3.5 px-1.5 sm:px-2 text-lg sm:text-2xl">
             <span>▲ HIGHER</span>
@@ -1246,25 +1254,29 @@
       }
 
       const needsBacking = kit.pattern === "stripes" || kit.pattern === "halves";
-      const namePlateSvg = needsBacking
-        ? `<rect x="52" y="104" width="116" height="86" rx="10" fill="${kit.body}" opacity="0.92" stroke="${kit.trim}" stroke-width="1.5" />`
-        : "";
-      // Tight arched backing strip directly behind the player surname on striped/halved shirts
-      const nameBackSvg = needsBacking
-        ? `<path d="M 48 80 Q 110 56 172 80" fill="none" stroke="${kit.body}" stroke-width="${nameFontSize + 9}" stroke-linecap="round" opacity="0.96" />`
-        : "";
+      const isDarkText = kit.text === "#111111" || kit.text === "#1a1a1a" || kit.text === "#1c1c1c" || kit.text === "#182b4d" || kit.text === "#14243e";
+
+      // Clean full-stripe style: no boxes or backing plates, crisp black or white text with contrasting outline
+      const nameFill = kit.pattern === "stripes" ? (isDarkText ? "#111111" : "#ffffff") : kit.text;
+      const nameStroke = kit.pattern === "stripes" ? (isDarkText ? "#ffffff" : "#111111") : kit.textStroke;
+      const numFill = revealed ? (kit.pattern === "stripes" ? (isDarkText ? "#111111" : "#ffffff") : kit.text) : "#f3e5c3";
+      const numStroke = revealed ? (kit.pattern === "stripes" ? (isDarkText ? "#ffffff" : "#111111") : kit.textStroke) : "#472f10";
 
       const displayValue = revealed ? player.number : "?";
       const numberFontSize = revealed ? (String(player.number).length >= 2 ? 78 : 88) : 96;
       const numberClass = revealed ? "card-number-val" : "card-number-val pulse-mystery";
-      // Medium zoom-out for Current Player (left), full shirt viewBox for Next Player (right)
-      const svgViewBox = slotId === "left" ? "20 18 180 198" : "0 0 220 220";
+      // Both Current Player and Next Player zoomed all the way out to show the full shirt
+      const svgViewBox = "0 0 220 220";
+      const numStrokeWidth = needsBacking ? 6 : 3.2;
+      const nameStrokeWidth = needsBacking ? (nameLen >= 13 ? 2.2 : 3.2) : (nameLen >= 13 ? 0.4 : 0.7);
 
       return `
         <div class="shirt-only-card ${animateDeal ? 'animate-deal' : ''}">
-          <!-- Borderless SVG Shirt with slot-specific viewBox -->
+          <!-- Borderless SVG Shirt with full shirt viewBox -->
           <div class="w-full relative z-10">
             <svg viewBox="${svgViewBox}" class="w-full h-auto drop-shadow-[0_12px_18px_rgba(0,0,0,0.65)]" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                ${patternDef}
                 <clipPath id="clip-${uid}">
                   <path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z" />
                 </clipPath>
@@ -1299,17 +1311,14 @@
               <path d="M 78 23 Q 110 42 142 23 Q 110 14 78 23 Z" fill="${kit.collar}" stroke="#261c12" stroke-width="2" />
               <path d="M 86 24 Q 110 35 134 24" fill="none" stroke="${kit.trim}" stroke-width="1.5" opacity="0.8" />
 
-              ${namePlateSvg}
-              ${nameBackSvg}
-
               <!-- Curved Player Surname -->
-              <text font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${nameFontSize}" font-weight="700" letter-spacing="1.8" fill="${kit.text}" stroke="${kit.textStroke}" stroke-width="${nameLen >= 13 ? 0.4 : 0.7}" paint-order="stroke">
+              <text font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${nameFontSize}" font-weight="700" letter-spacing="1.8" fill="${nameFill}" stroke="${nameStroke}" stroke-width="${nameStrokeWidth}" paint-order="stroke fill">
                 <textPath href="#arch-${uid}" startOffset="50%" text-anchor="middle">${player.shirtName}</textPath>
               </text>
 
               <!-- Squad Number or Mystery "?" -->
               <g class="${numberClass}" id="num-group-${slotId}">
-                <text x="110" y="176" text-anchor="middle" font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${numberFontSize}" font-weight="700" letter-spacing="-1" fill="${revealed ? kit.text : '#f3e5c3'}" stroke="${revealed ? kit.textStroke : '#472f10'}" stroke-width="3.2" paint-order="stroke">${displayValue}</text>
+                <text x="110" y="176" text-anchor="middle" font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${numberFontSize}" font-weight="700" letter-spacing="-1" fill="${numFill}" stroke="${numStroke}" stroke-width="${numStrokeWidth}" paint-order="stroke fill">${displayValue}</text>
               </g>
             </svg>
           </div>
@@ -1426,7 +1435,7 @@
           currentPlayer = nextPlayer;
           nextPlayer = mode === "daily" ? deck.shift() : drawEndlessNext();
           renderArena(true);
-          promptText.textContent = `Is ${nextPlayer.name}'s shirt number higher, lower, or the same as #${currentPlayer.number}?`;
+          promptText.innerHTML = `Is ${nextPlayer.name}'s shirt number<br>higher, lower, or the same as #${currentPlayer.number}?`;
           setButtonsDisabled(false);
           isResolving = false;
           startTimer();
@@ -1508,7 +1517,7 @@
 
       function updateTimerDisplay() {
         const displaySec = Math.max(0, Math.ceil(timeRemaining));
-        timerText.textContent = `${displaySec}s`;
+        timerText.textContent = `${displaySec} ${displaySec === 1 ? "second" : "seconds"}`;
         const pct = Math.max(0, Math.min(100, (timeRemaining / QUESTION_TIME_LIMIT) * 100));
         timerBar.style.width = `${pct}%`;
 
@@ -1612,9 +1621,14 @@
         const numGroup = document.getElementById("num-group-right");
         if (!numGroup) return;
         const kit = CLUB_KITS[nextPlayer.club] || CLUB_KITS["Arsenal"];
+        const needsBacking = kit.pattern === "stripes" || kit.pattern === "halves";
+        const isDarkText = kit.text === "#111111" || kit.text === "#1a1a1a" || kit.text === "#1c1c1c" || kit.text === "#182b4d" || kit.text === "#14243e";
         const fontSize = String(nextPlayer.number).length >= 2 ? 78 : 88;
+        const numFill = kit.pattern === "stripes" ? (isDarkText ? "#111111" : "#ffffff") : kit.text;
+        const numStroke = kit.pattern === "stripes" ? (isDarkText ? "#ffffff" : "#111111") : kit.textStroke;
+        const numStrokeWidth = needsBacking ? 6 : 3.2;
         numGroup.classList.remove("pulse-mystery");
-        numGroup.innerHTML = `<text x="110" y="176" text-anchor="middle" font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${fontSize}" font-weight="700" letter-spacing="-1" fill="${kit.text}" stroke="${kit.textStroke}" stroke-width="3.2" paint-order="stroke">${nextPlayer.number}</text>`;
+        numGroup.innerHTML = `<text x="110" y="176" text-anchor="middle" font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${fontSize}" font-weight="700" letter-spacing="-1" fill="${numFill}" stroke="${numStroke}" stroke-width="${numStrokeWidth}" paint-order="stroke fill">${nextPlayer.number}</text>`;
         numGroup.style.transformOrigin = "110px 148px";
         numGroup.classList.add("animate-reveal");
       }
@@ -1657,7 +1671,7 @@
 
         updateHUD();
         renderArena(false);
-        promptText.textContent = `Is ${nextPlayer.name}'s shirt number higher, lower, or the same as #${currentPlayer.number}?`;
+        promptText.innerHTML = `Is ${nextPlayer.name}'s shirt number<br>higher, lower, or the same as #${currentPlayer.number}?`;
         setButtonsDisabled(false);
         startTimer();
       }
