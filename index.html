@@ -373,6 +373,54 @@
         border-width: 3px;
       }
     }
+
+    /* Compact Mini Card Styling for Top-Left Current Player */
+    .mini-card-wrap .retro-card {
+      padding: 5px;
+      border-radius: 11px;
+      box-shadow:
+        0 10px 20px -6px rgba(0, 0, 0, 0.68),
+        0 0 0 1.5px #5e4722,
+        0 0 0 3px var(--parchment),
+        0 0 0 4.5px var(--gold-deep),
+        inset 0 0 14px rgba(0, 0, 0, 0.45);
+    }
+    .mini-card-wrap .retro-card-inner {
+      padding: 6px 5px 8px;
+      border-radius: 7px;
+      border-width: 1.5px;
+    }
+    .mini-card-wrap .corner-accent {
+      width: 9px;
+      height: 9px;
+    }
+    .mini-card-wrap .ribbon-banner {
+      min-width: 68px;
+      padding: 1.5px 8px;
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+    }
+    .mini-card-wrap .ribbon-banner::before,
+    .mini-card-wrap .ribbon-banner::after {
+      width: 9px;
+      top: 3px;
+    }
+    .mini-card-wrap .ribbon-banner::before { left: -6px; }
+    .mini-card-wrap .ribbon-banner::after { right: -6px; }
+
+    /* Hero Card Sizing for Centered Next Player */
+    .hero-card-wrap .retro-card {
+      padding: 9px;
+      border-radius: 16px;
+    }
+    .hero-card-wrap .retro-card-inner {
+      padding: 12px 10px 14px;
+    }
+    .hero-card-wrap .ribbon-banner {
+      min-width: 118px;
+      padding: 4px 18px;
+      font-size: 0.95rem;
+    }
   </style>
 </head>
 <body class="flex flex-col min-h-screen min-h-[100dvh]">
@@ -457,13 +505,13 @@
             <button id="dailyModeBtn" type="button" class="btn-retro btn-gold flex-col py-3.5 px-3 text-center">
               <span id="dailyModeBtnTitle" class="text-2xl leading-none">DAILY GAME</span>
               <span id="dailyModeBtnSub" class="font-sans text-[11px] font-semibold opacity-90 tracking-wide mt-1 normal-case">
-                List 2 · 10 Levels · Max 55 pts
+                10 Levels · Max 55 pts
               </span>
             </button>
             <button id="endlessModeBtn" type="button" class="btn-retro btn-emerald flex-col py-3.5 px-3 text-center">
               <span class="text-2xl leading-none">ENDLESS SHUFFLE</span>
               <span class="font-sans text-[11px] font-semibold opacity-90 tracking-wide mt-1 normal-case">
-                All 100 Players · +1 pt Streak
+                All 203 Players · +1 pt Streak
               </span>
             </button>
           </div>
@@ -494,61 +542,54 @@
 
     <!-- ================= GAME VIEW ================= -->
     <section id="gameView" class="hidden w-full flex flex-col items-center justify-center">
-      <!-- Mode Badge & Progress Strip -->
-      <div class="w-full max-w-2xl mb-2 sm:mb-3 px-1">
-        <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-[#c4a46a] mb-1">
-          <span id="modeLabel">Daily Game · Level 1 of 10</span>
-          <span id="nextPointsLabel">Next Correct: +1 pt</span>
-        </div>
-        <div id="progressPips" class="flex items-center gap-1 sm:gap-1.5"></div>
-      </div>
-
-      <!-- 25-Second Countdown Timer (Always directly above cards) -->
-      <div id="timerContainer" class="w-full max-w-2xl mb-2.5 sm:mb-4 px-1">
-        <div class="flex items-center justify-between text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#e8d5a8] mb-0.5 sm:mb-1">
-          <span class="font-semibold">Time Remaining</span>
-          <span id="timerText" class="font-display text-xl sm:text-2xl leading-none text-[#f3e5c3] tracking-wider">25s</span>
-        </div>
-        <div class="timer-track">
-          <div id="timerBar" class="timer-fill"></div>
-        </div>
-      </div>
-
-      <!-- Cards Arena: Side-by-side on mobile AND desktop -->
-      <div class="w-full grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-start md:items-center justify-items-center gap-2.5 sm:gap-4 lg:gap-8 max-w-4xl">
-        <!-- Left / Current Player Card -->
-        <div class="w-full max-w-[185px] sm:max-w-[265px] md:max-w-[285px] flex flex-col items-center">
-          <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#c4a46a] mb-1 sm:mb-2 font-semibold">
+      <!-- Top Row: Compact Current Player Card (Top-Left) + Progress & Timer (Right) -->
+      <div class="w-full max-w-2xl flex items-center gap-3 sm:gap-5 mb-3 sm:mb-4 px-1">
+        <!-- Mini Current Player Card tucked in top-left -->
+        <div class="w-[104px] sm:w-[132px] shrink-0 flex flex-col items-center mini-card-wrap">
+          <div class="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#c4a46a] mb-1 font-semibold">
             Current Player
           </div>
           <div id="leftCardSlot" class="w-full relative"></div>
         </div>
 
-        <!-- Center VS Badge (Desktop only) -->
-        <div class="hidden md:flex flex-col items-center justify-center gap-2">
-          <div class="w-[2px] h-10 bg-gradient-to-b from-transparent to-[#c4a46a]/60"></div>
-          <div class="w-12 h-12 rounded-full border-2 border-[#e8d5a8] bg-[#1e2720] flex items-center justify-center shadow-lg">
-            <span class="font-display text-xl tracking-wider text-[#f3e5c3]">VS</span>
+        <!-- Level Progress, Timer Bar & VS Context -->
+        <div class="flex-1 min-w-0 flex flex-col justify-center gap-2 sm:gap-2.5">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[10px] sm:text-xs uppercase tracking-[0.15em] text-[#c4a46a] mb-1">
+              <span id="modeLabel" class="truncate">Daily Game · Level 1 of 10</span>
+              <span id="nextPointsLabel" class="shrink-0 text-[#f3e5c3] font-semibold">Next: +1 pt</span>
+            </div>
+            <div id="progressPips" class="flex items-center gap-1 sm:gap-1.5"></div>
           </div>
-          <div class="w-[2px] h-10 bg-gradient-to-t from-transparent to-[#c4a46a]/60"></div>
-        </div>
 
-        <!-- Right / Next Player Card -->
-        <div class="w-full max-w-[185px] sm:max-w-[265px] md:max-w-[285px] flex flex-col items-center">
-          <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#f3e5c3] mb-1 sm:mb-2 font-semibold">
-            Next Player
+          <!-- 25-Second Countdown Timer -->
+          <div id="timerContainer" class="w-full">
+            <div class="flex items-center justify-between text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#e8d5a8] mb-0.5 sm:mb-1">
+              <span class="font-semibold">Time Remaining</span>
+              <span id="timerText" class="font-display text-xl sm:text-2xl leading-none text-[#f3e5c3] tracking-wider">25s</span>
+            </div>
+            <div class="timer-track">
+              <div id="timerBar" class="timer-fill"></div>
+            </div>
           </div>
-          <div id="rightCardSlot" class="w-full relative"></div>
+
+          <p id="promptText" class="font-serif-vintage italic text-xs sm:text-sm text-[#e8d5a8] leading-snug">
+            Is the next shirt number higher, lower, or the same?
+          </p>
         </div>
       </div>
 
-      <!-- Prompt & Action Buttons -->
-      <div class="w-full max-w-xl mt-3 sm:mt-6 flex flex-col items-center">
-        <p id="promptText" class="font-serif-vintage italic text-xs sm:text-base text-[#e8d5a8] text-center mb-2.5 sm:mb-4 px-1">
-          Is the next shirt number higher, lower, or the same?
-        </p>
+      <!-- Hero Centered Next Player Card -->
+      <div class="w-full flex flex-col items-center justify-center hero-card-wrap">
+        <div class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#f3e5c3] mb-1.5 font-semibold">
+          Next Player
+        </div>
+        <div id="rightCardSlot" class="w-full max-w-[265px] sm:max-w-[300px] relative"></div>
+      </div>
 
-        <div class="w-full grid grid-cols-3 gap-2 sm:gap-4">
+      <!-- Tactile Action Buttons Directly Below Hero Card -->
+      <div class="w-full max-w-md mt-3.5 sm:mt-5 flex flex-col items-center">
+        <div class="w-full grid grid-cols-3 gap-2 sm:gap-3.5">
           <button id="btnHigher" type="button" class="btn-retro btn-higher py-3 sm:py-3.5 px-1.5 sm:px-2 text-lg sm:text-2xl">
             <span>▲ HIGHER</span>
           </button>
@@ -614,7 +655,9 @@
 
   <script>
     // =========================================================================
-    // 1. STARTER CARD, DAILY GAME (LIST 1), AND 100-PLAYER ENDLESS DATABASE
+    // 1. STARTER CARD & FULL 203-PLAYER PREMIER LEAGUE DATABASE (LEVELS 1–10)
+    //    Includes Steed Malbranque #14 (Fulham, 2003/04, L4)
+    //    and Steve McManaman #7 (Liverpool, 1996/97, L8).
     // =========================================================================
     const MARK_BRIGHT = {
       id: 0,
@@ -625,180 +668,249 @@
       number: 10
     };
 
-    const DAILY_LIST_2 = [
-      { id: 2,  name: "Mohamed Salah",           shirtName: "SALAH",          club: "Liverpool",         season: "2023/24", number: 11, difficulty: 1 },
-      { id: 12, name: "Alan Shearer",            shirtName: "SHEARER",        club: "Newcastle United",  season: "1996/97", number: 9,  difficulty: 2 },
-      { id: 22, name: "N'Golo Kanté",            shirtName: "KANTÉ",          club: "Chelsea",           season: "2016/17", number: 7,  difficulty: 3 },
-      { id: 32, name: "Rio Ferdinand",           shirtName: "FERDINAND",      club: "Manchester United", season: "2007/08", number: 5,  difficulty: 4 },
-      { id: 42, name: "Peter Schmeichel",        shirtName: "SCHMEICHEL",     club: "Manchester United", season: "1998/99", number: 1,  difficulty: 5 },
-      { id: 52, name: "Cesc Fàbregas",           shirtName: "FÀBREGAS",       club: "Arsenal",           season: "2006/07", number: 4,  difficulty: 6 },
-      { id: 62, name: "Andy Cole",               shirtName: "COLE",           club: "Manchester United", season: "1998/99", number: 9,  difficulty: 7 },
-      { id: 72, name: "Fabrizio Ravanelli",      shirtName: "RAVANELLI",      club: "Middlesbrough",     season: "1996/97", number: 11, difficulty: 8 },
-      { id: 82, name: "Sead Kolašinac",          shirtName: "KOLAŠINAC",      club: "Arsenal",           season: "2017/18", number: 31, difficulty: 9 },
-      { id: 92, name: "Stelios Giannakopoulos",  shirtName: "STELIOS",        club: "Bolton Wanderers",  season: "2004/05", number: 7,  difficulty: 10 }
-    ];
+    const ALL_PLAYERS = [
+      // Level 1 (19 players)
+      { id: 1,   name: "Ryan Giggs",             shirtName: "GIGGS",           club: "Manchester United",       season: "1996/97", number: 11, difficulty: 1 },
+      { id: 2,   name: "Gareth Barry",           shirtName: "BARRY",           club: "Everton",                 season: "2014/15", number: 18, difficulty: 1 },
+      { id: 3,   name: "Frank Lampard",          shirtName: "LAMPARD",         club: "Chelsea",                 season: "2001/02", number: 8,  difficulty: 1 },
+      { id: 4,   name: "David James",            shirtName: "JAMES",           club: "Liverpool",               season: "1994/95", number: 1,  difficulty: 1 },
+      { id: 5,   name: "Gary Speed",             shirtName: "SPEED",           club: "Newcastle United",        season: "1997/98", number: 11, difficulty: 1 },
+      { id: 6,   name: "Emile Heskey",           shirtName: "HESKEY",          club: "Liverpool",               season: "2000/01", number: 8,  difficulty: 1 },
+      { id: 7,   name: "Jamie Carragher",        shirtName: "CARRAGHER",       club: "Liverpool",               season: "1996/97", number: 23, difficulty: 1 },
+      { id: 8,   name: "Phil Neville",           shirtName: "NEVILLE",         club: "Everton",                 season: "2005/06", number: 18, difficulty: 1 },
+      { id: 9,   name: "Rio Ferdinand",          shirtName: "FERDINAND",       club: "Manchester United",       season: "2002/03", number: 5,  difficulty: 1 },
+      { id: 10,  name: "Steven Gerrard",         shirtName: "GERRARD",         club: "Liverpool",               season: "2004/05", number: 8,  difficulty: 1 },
+      { id: 11,  name: "Sol Campbell",           shirtName: "CAMPBELL",        club: "Arsenal",                 season: "2001/02", number: 23, difficulty: 1 },
+      { id: 12,  name: "Paul Scholes",           shirtName: "SCHOLES",         club: "Manchester United",       season: "1996/97", number: 18, difficulty: 1 },
+      { id: 13,  name: "John Terry",             shirtName: "TERRY",           club: "Chelsea",                 season: "1998/99", number: 26, difficulty: 1 },
+      { id: 14,  name: "Michael Carrick",        shirtName: "CARRICK",         club: "Manchester United",       season: "2006/07", number: 16, difficulty: 1 },
+      { id: 15,  name: "Sylvain Distin",         shirtName: "DISTIN",          club: "Manchester City",         season: "2006/07", number: 15, difficulty: 1 },
+      { id: 16,  name: "Jermain Defoe",          shirtName: "DEFOE",           club: "Tottenham Hotspur",       season: "2003/04", number: 18, difficulty: 1 },
+      { id: 17,  name: "Wayne Rooney",           shirtName: "ROONEY",          club: "Manchester United",       season: "2005/06", number: 10, difficulty: 1 },
+      { id: 18,  name: "Aaron Hughes",           shirtName: "HUGHES",          club: "Newcastle United",        season: "2000/01", number: 18, difficulty: 1 },
+      { id: 19,  name: "James Milner",           shirtName: "MILNER",          club: "Liverpool",               season: "2015/16", number: 7,  difficulty: 1 },
 
-    const ALL_100_PLAYERS = [
-      // Level 1
-      { id: 1,  name: "Erling Haaland",          shirtName: "HAALAND",        club: "Manchester City",     season: "2023/24", number: 9 },
-      { id: 2,  name: "Mohamed Salah",           shirtName: "SALAH",          club: "Liverpool",           season: "2023/24", number: 11 },
-      { id: 3,  name: "Bukayo Saka",             shirtName: "SAKA",           club: "Arsenal",             season: "2023/24", number: 7 },
-      { id: 4,  name: "Kevin De Bruyne",         shirtName: "DE BRUYNE",      club: "Manchester City",     season: "2022/23", number: 17 },
-      { id: 5,  name: "Son Heung-min",           shirtName: "SON",            club: "Tottenham Hotspur",   season: "2023/24", number: 7 },
-      { id: 6,  name: "Bruno Fernandes",         shirtName: "FERNANDES",      club: "Manchester United",   season: "2023/24", number: 8 },
-      { id: 7,  name: "Virgil van Dijk",         shirtName: "VAN DIJK",       club: "Liverpool",           season: "2023/24", number: 4 },
-      { id: 8,  name: "Cole Palmer",             shirtName: "PALMER",         club: "Chelsea",             season: "2023/24", number: 20 },
-      { id: 9,  name: "Marcus Rashford",         shirtName: "RASHFORD",       club: "Manchester United",   season: "2022/23", number: 10 },
-      { id: 10, name: "Declan Rice",             shirtName: "RICE",           club: "Arsenal",             season: "2023/24", number: 41 },
-      // Level 2
-      { id: 11, name: "Thierry Henry",           shirtName: "HENRY",          club: "Arsenal",             season: "2003/04", number: 14 },
-      { id: 12, name: "Alan Shearer",            shirtName: "SHEARER",        club: "Newcastle United",    season: "1996/97", number: 9 },
-      { id: 13, name: "Steven Gerrard",          shirtName: "GERRARD",        club: "Liverpool",           season: "2008/09", number: 8 },
-      { id: 14, name: "Frank Lampard",           shirtName: "LAMPARD",        club: "Chelsea",             season: "2009/10", number: 8 },
-      { id: 15, name: "Wayne Rooney",            shirtName: "ROONEY",         club: "Manchester United",   season: "2011/12", number: 10 },
-      { id: 16, name: "Cristiano Ronaldo",       shirtName: "RONALDO",        club: "Manchester United",   season: "2007/08", number: 7 },
-      { id: 17, name: "David Beckham",           shirtName: "BECKHAM",        club: "Manchester United",   season: "1998/99", number: 7 },
-      { id: 18, name: "Didier Drogba",           shirtName: "DROGBA",         club: "Chelsea",             season: "2009/10", number: 11 },
-      { id: 19, name: "John Terry",              shirtName: "TERRY",          club: "Chelsea",             season: "2004/05", number: 26 },
-      { id: 20, name: "Sergio Agüero",           shirtName: "AGÜERO",         club: "Manchester City",     season: "2017/18", number: 10 },
-      // Level 3
-      { id: 21, name: "Jamie Vardy",             shirtName: "VARDY",          club: "Leicester City",      season: "2015/16", number: 9 },
-      { id: 22, name: "N'Golo Kanté",            shirtName: "KANTÉ",          club: "Chelsea",             season: "2016/17", number: 7 },
-      { id: 23, name: "Harry Kane",              shirtName: "KANE",           club: "Tottenham Hotspur",   season: "2022/23", number: 10 },
-      { id: 24, name: "Sadio Mané",              shirtName: "MANÉ",           club: "Liverpool",           season: "2019/20", number: 10 },
-      { id: 25, name: "Trent Alexander-Arnold",  shirtName: "ALEXANDER-ARNOLD", club: "Liverpool",         season: "2023/24", number: 66 },
-      { id: 26, name: "Phil Foden",              shirtName: "FODEN",          club: "Manchester City",     season: "2023/24", number: 47 },
-      { id: 27, name: "Eden Hazard",             shirtName: "HAZARD",         club: "Chelsea",             season: "2014/15", number: 10 },
-      { id: 28, name: "Roy Keane",               shirtName: "KEANE",          club: "Manchester United",   season: "1999/00", number: 16 },
-      { id: 29, name: "Patrick Vieira",          shirtName: "VIEIRA",         club: "Arsenal",             season: "2003/04", number: 4 },
-      { id: 30, name: "Dennis Bergkamp",         shirtName: "BERGKAMP",       club: "Arsenal",             season: "1997/98", number: 10 },
-      // Level 4
-      { id: 31, name: "Paul Scholes",            shirtName: "SCHOLES",        club: "Manchester United",   season: "2002/03", number: 18 },
-      { id: 32, name: "Rio Ferdinand",           shirtName: "FERDINAND",      club: "Manchester United",   season: "2007/08", number: 5 },
-      { id: 33, name: "Nemanja Vidić",           shirtName: "VIDIĆ",          club: "Manchester United",   season: "2008/09", number: 15 },
-      { id: 34, name: "David Silva",             shirtName: "SILVA",          club: "Manchester City",     season: "2011/12", number: 21 },
-      { id: 35, name: "Yaya Touré",              shirtName: "TOURÉ",          club: "Manchester City",     season: "2013/14", number: 42 },
-      { id: 36, name: "Vincent Kompany",         shirtName: "KOMPANY",        club: "Manchester City",     season: "2011/12", number: 4 },
-      { id: 37, name: "Robin van Persie",        shirtName: "VAN PERSIE",     club: "Manchester United",   season: "2012/13", number: 20 },
-      { id: 38, name: "Fernando Torres",         shirtName: "TORRES",         club: "Liverpool",           season: "2007/08", number: 9 },
-      { id: 39, name: "Luis Suárez",             shirtName: "SUÁREZ",         club: "Liverpool",           season: "2013/14", number: 7 },
-      { id: 40, name: "Gareth Bale",             shirtName: "BALE",           club: "Tottenham Hotspur",   season: "2012/13", number: 11 },
-      // Level 5
-      { id: 41, name: "Eric Cantona",            shirtName: "CANTONA",        club: "Manchester United",   season: "1995/96", number: 7 },
-      { id: 42, name: "Peter Schmeichel",        shirtName: "SCHMEICHEL",     club: "Manchester United",   season: "1998/99", number: 1 },
-      { id: 43, name: "Ryan Giggs",              shirtName: "GIGGS",          club: "Manchester United",   season: "1998/99", number: 11 },
-      { id: 44, name: "Gary Neville",            shirtName: "NEVILLE",        club: "Manchester United",   season: "1998/99", number: 2 },
-      { id: 45, name: "Gianfranco Zola",         shirtName: "ZOLA",           club: "Chelsea",             season: "1997/98", number: 25 },
-      { id: 46, name: "Ian Wright",              shirtName: "WRIGHT",         club: "Arsenal",             season: "1993/94", number: 8 },
-      { id: 47, name: "Tony Adams",              shirtName: "ADAMS",          club: "Arsenal",             season: "1997/98", number: 6 },
-      { id: 48, name: "Matt Le Tissier",         shirtName: "LE TISSIER",     club: "Southampton",         season: "1994/95", number: 7 },
-      { id: 49, name: "Ashley Cole",             shirtName: "COLE",           club: "Chelsea",             season: "2009/10", number: 3 },
-      { id: 50, name: "Mesut Özil",              shirtName: "ÖZIL",           club: "Arsenal",             season: "2015/16", number: 11 },
-      // Level 6
-      { id: 51, name: "Robbie Fowler",           shirtName: "FOWLER",         club: "Liverpool",           season: "1994/95", number: 23 },
-      { id: 52, name: "Cesc Fàbregas",           shirtName: "FÀBREGAS",       club: "Arsenal",             season: "2006/07", number: 4 },
-      { id: 53, name: "Petr Čech",               shirtName: "ČECH",           club: "Arsenal",             season: "2015/16", number: 33 },
-      { id: 54, name: "Olivier Giroud",          shirtName: "GIROUD",         club: "Arsenal",             season: "2015/16", number: 12 },
-      { id: 55, name: "Luka Modrić",             shirtName: "MODRIĆ",         club: "Tottenham Hotspur",   season: "2010/11", number: 14 },
-      { id: 56, name: "Dimitar Berbatov",        shirtName: "BERBATOV",       club: "Manchester United",   season: "2010/11", number: 9 },
-      { id: 57, name: "Riyad Mahrez",            shirtName: "MAHREZ",         club: "Leicester City",      season: "2015/16", number: 26 },
-      { id: 58, name: "Carlos Tevez",            shirtName: "TEVEZ",          club: "Manchester City",     season: "2009/10", number: 32 },
-      { id: 59, name: "Nicolas Anelka",          shirtName: "ANELKA",         club: "Chelsea",             season: "2008/09", number: 39 },
-      { id: 60, name: "Alexis Sánchez",          shirtName: "SÁNCHEZ",        club: "Arsenal",             season: "2014/15", number: 17 },
-      // Level 7
-      { id: 61, name: "Dwight Yorke",            shirtName: "YORKE",          club: "Manchester United",   season: "1998/99", number: 19 },
-      { id: 62, name: "Andy Cole",               shirtName: "COLE",           club: "Manchester United",   season: "1998/99", number: 9 },
-      { id: 63, name: "Jimmy Floyd Hasselbaink", shirtName: "HASSELBAINK",    club: "Chelsea",             season: "2000/01", number: 9 },
-      { id: 64, name: "Juninho",                 shirtName: "JUNINHO",        club: "Middlesbrough",       season: "1996/97", number: 25 },
-      { id: 65, name: "Jay-Jay Okocha",          shirtName: "OKOCHA",         club: "Bolton Wanderers",    season: "2003/04", number: 10 },
-      { id: 66, name: "Dimitri Payet",           shirtName: "PAYET",          club: "West Ham United",     season: "2015/16", number: 27 },
-      { id: 67, name: "Raheem Sterling",         shirtName: "STERLING",       club: "Liverpool",           season: "2013/14", number: 31 },
-      { id: 68, name: "Mario Balotelli",         shirtName: "BALOTELLI",      club: "Manchester City",     season: "2011/12", number: 45 },
-      { id: 69, name: "Tim Cahill",              shirtName: "CAHILL",         club: "Everton",             season: "2009/10", number: 17 },
-      { id: 70, name: "Mikel Arteta",            shirtName: "ARTETA",         club: "Everton",             season: "2007/08", number: 6 },
-      // Level 8
-      { id: 71, name: "Paolo Di Canio",          shirtName: "DI CANIO",       club: "West Ham United",     season: "1999/00", number: 10 },
-      { id: 72, name: "Fabrizio Ravanelli",      shirtName: "RAVANELLI",      club: "Middlesbrough",       season: "1996/97", number: 11 },
-      { id: 73, name: "William Gallas",          shirtName: "GALLAS",         club: "Chelsea",             season: "2004/05", number: 13 },
-      { id: 74, name: "Marouane Fellaini",       shirtName: "FELLAINI",       club: "Everton",             season: "2009/10", number: 25 },
-      { id: 75, name: "Michu",                   shirtName: "MICHU",          club: "Swansea City",        season: "2012/13", number: 9 },
-      { id: 76, name: "Morten Gamst Pedersen",   shirtName: "PEDERSEN",       club: "Blackburn Rovers",    season: "2005/06", number: 12 },
-      { id: 77, name: "Shay Given",              shirtName: "GIVEN",          club: "Newcastle United",    season: "2001/02", number: 1 },
-      { id: 78, name: "Brad Friedel",            shirtName: "FRIEDEL",        club: "Blackburn Rovers",    season: "2002/03", number: 1 },
-      { id: 79, name: "Jussi Jääskeläinen",      shirtName: "JÄÄSKELÄINEN",   club: "Bolton Wanderers",    season: "2006/07", number: 22 },
-      { id: 80, name: "Granit Xhaka",            shirtName: "XHAKA",          club: "Arsenal",             season: "2017/18", number: 29 },
-      // Level 9
-      { id: 81, name: "Ainsley Maitland-Niles",  shirtName: "MAITLAND-NILES", club: "Arsenal",             season: "2018/19", number: 15 },
-      { id: 82, name: "Sead Kolašinac",          shirtName: "KOLAŠINAC",      club: "Arsenal",             season: "2017/18", number: 31 },
-      { id: 83, name: "Francis Coquelin",        shirtName: "COQUELIN",       club: "Arsenal",             season: "2015/16", number: 34 },
-      { id: 84, name: "Mohamed Elneny",          shirtName: "ELNENY",         club: "Arsenal",             season: "2016/17", number: 35 },
-      { id: 85, name: "Scott Arfield",           shirtName: "ARFIELD",        club: "Burnley",             season: "2015/16", number: 37 },
-      { id: 86, name: "Charlie Adam",            shirtName: "ADAM",           club: "Stoke City",          season: "2012/13", number: 16 },
-      { id: 87, name: "Rory Delap",              shirtName: "DELAP",          club: "Stoke City",          season: "2008/09", number: 24 },
-      { id: 88, name: "Tugay Kerimoğlu",         shirtName: "TUGAY",          club: "Blackburn Rovers",    season: "2003/04", number: 5 },
-      { id: 89, name: "Ivan Campo",              shirtName: "CAMPO",          club: "Bolton Wanderers",    season: "2005/06", number: 8 },
-      { id: 90, name: "Geovanni",                shirtName: "GEOVANNI",       club: "Hull City",           season: "2008/09", number: 10 },
-      // Level 10
-      { id: 91, name: "Hidetoshi Nakata",        shirtName: "NAKATA",         club: "Bolton Wanderers",    season: "2005/06", number: 16 },
-      { id: 92, name: "Stelios Giannakopoulos",  shirtName: "STELIOS",        club: "Bolton Wanderers",    season: "2004/05", number: 7 },
-      { id: 93, name: "Papa Bouba Diop",         shirtName: "DIOP",           club: "Fulham",              season: "2004/05", number: 14 },
-      { id: 94, name: "Benni McCarthy",          shirtName: "McCARTHY",       club: "Blackburn Rovers",    season: "2006/07", number: 10 },
-      { id: 95, name: "Roque Santa Cruz",        shirtName: "SANTA CRUZ",     club: "Blackburn Rovers",    season: "2007/08", number: 9 },
-      { id: 96, name: "Nolberto Solano",         shirtName: "SOLANO",         club: "Newcastle United",    season: "2000/01", number: 4 },
-      { id: 97, name: "Temuri Ketsbaia",         shirtName: "KETSBAIA",       club: "Newcastle United",    season: "1997/98", number: 14 },
-      { id: 98, name: "Faustino Asprilla",       shirtName: "ASPRILLA",       club: "Newcastle United",    season: "1996/97", number: 11 },
-      { id: 99, name: "Philippe Albert",         shirtName: "ALBERT",         club: "Newcastle United",    season: "1996/97", number: 27 },
-      { id: 100, name: "Jordan Holmes",          shirtName: "HOLMES",         club: "Bournemouth",         season: "2016/17", number: 45 }
+      // Level 2 (19 players)
+      { id: 20,  name: "Brad Friedel",           shirtName: "FRIEDEL",         club: "Blackburn Rovers",        season: "2001/02", number: 1,  difficulty: 2 },
+      { id: 21,  name: "John O'Shea",            shirtName: "O'SHEA",          club: "Manchester United",       season: "2002/03", number: 22, difficulty: 2 },
+      { id: 22,  name: "Kevin Davies",           shirtName: "DAVIES",          club: "Bolton Wanderers",        season: "2003/04", number: 14, difficulty: 2 },
+      { id: 23,  name: "Alan Shearer",           shirtName: "SHEARER",         club: "Blackburn Rovers",        season: "1993/94", number: 9,  difficulty: 2 },
+      { id: 24,  name: "Jussi Jääskeläinen",     shirtName: "JÄÄSKELÄINEN",    club: "Bolton Wanderers",        season: "2001/02", number: 22, difficulty: 2 },
+      { id: 25,  name: "Peter Crouch",           shirtName: "CROUCH",          club: "Stoke City",              season: "2011/12", number: 25, difficulty: 2 },
+      { id: 26,  name: "Richard Dunne",          shirtName: "DUNNE",           club: "Manchester City",         season: "2000/01", number: 22, difficulty: 2 },
+      { id: 27,  name: "Gareth Southgate",       shirtName: "SOUTHGATE",       club: "Aston Villa",             season: "1995/96", number: 4,  difficulty: 2 },
+      { id: 28,  name: "Teddy Sheringham",       shirtName: "SHERINGHAM",      club: "Tottenham Hotspur",       season: "1993/94", number: 10, difficulty: 2 },
+      { id: 29,  name: "Danny Murphy",           shirtName: "MURPHY",          club: "Liverpool",               season: "2000/01", number: 13, difficulty: 2 },
+      { id: 30,  name: "Andrew Cole",            shirtName: "COLE",            club: "Manchester United",       season: "1996/97", number: 9,  difficulty: 2 },
+      { id: 31,  name: "Nicky Butt",             shirtName: "BUTT",            club: "Manchester United",       season: "1996/97", number: 8,  difficulty: 2 },
+      { id: 32,  name: "Stewart Downing",        shirtName: "DOWNING",         club: "Middlesbrough",           season: "2004/05", number: 19, difficulty: 2 },
+      { id: 33,  name: "Petr Čech",              shirtName: "ČECH",            club: "Chelsea",                 season: "2004/05", number: 1,  difficulty: 2 },
+      { id: 34,  name: "Kevin Nolan",            shirtName: "NOLAN",           club: "Bolton Wanderers",        season: "2005/06", number: 4,  difficulty: 2 },
+      { id: 35,  name: "Gary Neville",           shirtName: "NEVILLE",         club: "Manchester United",       season: "1996/97", number: 2,  difficulty: 2 },
+      { id: 36,  name: "Tim Howard",             shirtName: "HOWARD",          club: "Everton",                 season: "2006/07", number: 24, difficulty: 2 },
+      { id: 37,  name: "Lee Bowyer",             shirtName: "BOWYER",          club: "Leeds United",            season: "1996/97", number: 11, difficulty: 2 },
+      { id: 38,  name: "Damien Duff",            shirtName: "DUFF",            club: "Blackburn Rovers",        season: "1997/98", number: 11, difficulty: 2 },
+
+      // Level 3 (20 players)
+      { id: 39,  name: "Ashley Cole",            shirtName: "COLE",            club: "Chelsea",                 season: "2006/07", number: 3,  difficulty: 3 },
+      { id: 40,  name: "Leighton Baines",        shirtName: "BAINES",          club: "Everton",                 season: "2007/08", number: 3,  difficulty: 3 },
+      { id: 41,  name: "George Boateng",         shirtName: "BOATENG",         club: "Middlesbrough",           season: "2002/03", number: 7,  difficulty: 3 },
+      { id: 42,  name: "Robbie Fowler",          shirtName: "FOWLER",          club: "Liverpool",               season: "1996/97", number: 9,  difficulty: 3 },
+      { id: 43,  name: "Ray Parlour",            shirtName: "PARLOUR",         club: "Arsenal",                 season: "1995/96", number: 15, difficulty: 3 },
+      { id: 44,  name: "Joe Cole",               shirtName: "COLE",            club: "Chelsea",                 season: "2003/04", number: 10, difficulty: 3 },
+      { id: 45,  name: "Luke Young",             shirtName: "YOUNG",           club: "Aston Villa",             season: "2008/09", number: 2,  difficulty: 3 },
+      { id: 46,  name: "Stephen Carr",           shirtName: "CARR",            club: "Tottenham Hotspur",       season: "1998/99", number: 2,  difficulty: 3 },
+      { id: 47,  name: "Dwight Yorke",           shirtName: "YORKE",           club: "Manchester United",       season: "1998/99", number: 19, difficulty: 3 },
+      { id: 48,  name: "Nigel Martyn",           shirtName: "MARTYN",          club: "Leeds United",            season: "1996/97", number: 1,  difficulty: 3 },
+      { id: 49,  name: "Scott Parker",           shirtName: "PARKER",          club: "West Ham United",         season: "2007/08", number: 8,  difficulty: 3 },
+      { id: 50,  name: "Roy Keane",              shirtName: "KEANE",           club: "Manchester United",       season: "1993/94", number: 16, difficulty: 3 },
+      { id: 51,  name: "Nicolas Anelka",         shirtName: "ANELKA",          club: "Chelsea",                 season: "2007/08", number: 39, difficulty: 3 },
+      { id: 52,  name: "David Unsworth",         shirtName: "UNSWORTH",        club: "Everton",                 season: "1998/99", number: 6,  difficulty: 3 },
+      { id: 53,  name: "Chris Perry",            shirtName: "PERRY",           club: "Tottenham Hotspur",       season: "1999/00", number: 6,  difficulty: 3 },
+      { id: 54,  name: "Trevor Sinclair",        shirtName: "SINCLAIR",        club: "West Ham United",         season: "1997/98", number: 8,  difficulty: 3 },
+      { id: 55,  name: "Rory Delap",             shirtName: "DELAP",           club: "Stoke City",              season: "2007/08", number: 24, difficulty: 3 },
+      { id: 56,  name: "Ugo Ehiogu",             shirtName: "EHIOGU",          club: "Middlesbrough",           season: "2002/03", number: 4,  difficulty: 3 },
+      { id: 57,  name: "Kolo Touré",             shirtName: "TOURÉ",           club: "Manchester City",         season: "2009/10", number: 28, difficulty: 3 },
+      { id: 58,  name: "Leon Osman",             shirtName: "OSMAN",           club: "Everton",                 season: "2004/05", number: 21, difficulty: 3 },
+
+      // Level 4 (19 players — Steed Malbranque corrected to Fulham 2003/04 #14)
+      { id: 59,  name: "Les Ferdinand",          shirtName: "FERDINAND",       club: "Tottenham Hotspur",       season: "1997/98", number: 9,  difficulty: 4 },
+      { id: 60,  name: "Steve Watson",           shirtName: "WATSON",          club: "Everton",                 season: "2000/01", number: 2,  difficulty: 4 },
+      { id: 61,  name: "Glen Johnson",           shirtName: "JOHNSON",         club: "Liverpool",               season: "2009/10", number: 2,  difficulty: 4 },
+      { id: 62,  name: "Robbie Keane",           shirtName: "KEANE",           club: "Tottenham Hotspur",       season: "2003/04", number: 10, difficulty: 4 },
+      { id: 63,  name: "Paul Konchesky",         shirtName: "KONCHESKY",       club: "Fulham",                  season: "2007/08", number: 3,  difficulty: 4 },
+      { id: 64,  name: "Robbie Savage",          shirtName: "SAVAGE",          club: "Leicester City",          season: "1998/99", number: 8,  difficulty: 4 },
+      { id: 65,  name: "David Seaman",           shirtName: "SEAMAN",          club: "Arsenal",                 season: "1993/94", number: 1,  difficulty: 4 },
+      { id: 66,  name: "Nick Barmby",            shirtName: "BARMBY",          club: "Everton",                 season: "1997/98", number: 8,  difficulty: 4 },
+      { id: 67,  name: "Tim Sherwood",           shirtName: "SHERWOOD",        club: "Blackburn Rovers",        season: "1993/94", number: 4,  difficulty: 4 },
+      { id: 68,  name: "Steed Malbranque",       shirtName: "MALBRANQUE",      club: "Fulham",                  season: "2003/04", number: 14, difficulty: 4 },
+      { id: 69,  name: "Kenny Cunningham",       shirtName: "CUNNINGHAM",      club: "Wimbledon",               season: "1994/95", number: 2,  difficulty: 4 },
+      { id: 70,  name: "Hermann Hreiðarsson",    shirtName: "HREIÐARSSON",     club: "Portsmouth",              season: "2007/08", number: 7,  difficulty: 4 },
+      { id: 71,  name: "James Beattie",          shirtName: "BEATTIE",         club: "Southampton",             season: "2001/02", number: 9,  difficulty: 4 },
+      { id: 72,  name: "Jason Dodd",             shirtName: "DODD",            club: "Southampton",             season: "1994/95", number: 2,  difficulty: 4 },
+      { id: 73,  name: "Denis Irwin",            shirtName: "IRWIN",           club: "Manchester United",       season: "1993/94", number: 3,  difficulty: 4 },
+      { id: 74,  name: "Phil Jagielka",          shirtName: "JAGIELKA",        club: "Everton",                 season: "2008/09", number: 6,  difficulty: 4 },
+      { id: 75,  name: "Graeme Le Saux",         shirtName: "LE SAUX",         club: "Chelsea",                 season: "1997/98", number: 14, difficulty: 4 },
+      { id: 76,  name: "Aaron Lennon",           shirtName: "LENNON",          club: "Leeds United",            season: "2003/04", number: 25, difficulty: 4 },
+      { id: 77,  name: "Michael Owen",           shirtName: "OWEN",            club: "Liverpool",               season: "1998/99", number: 10, difficulty: 4 },
+
+      // Level 5 (18 players)
+      { id: 78,  name: "Kevin Campbell",         shirtName: "CAMPBELL",        club: "Everton",                 season: "1998/99", number: 9,  difficulty: 5 },
+      { id: 79,  name: "Gaël Clichy",            shirtName: "CLICHY",          club: "Arsenal",                 season: "2003/04", number: 22, difficulty: 5 },
+      { id: 80,  name: "Gary Kelly",             shirtName: "KELLY",           club: "Leeds United",            season: "1994/95", number: 2,  difficulty: 5 },
+      { id: 81,  name: "Gary McAllister",        shirtName: "McALLISTER",      club: "Leeds United",            season: "1993/94", number: 10, difficulty: 5 },
+      { id: 82,  name: "Matthew Taylor",         shirtName: "TAYLOR",          club: "Portsmouth",              season: "2003/04", number: 14, difficulty: 5 },
+      { id: 83,  name: "Gabriel Agbonlahor",     shirtName: "AGBONLAHOR",      club: "Aston Villa",             season: "2007/08", number: 11, difficulty: 5 },
+      { id: 84,  name: "Robert Huth",            shirtName: "HUTH",            club: "Stoke City",              season: "2010/11", number: 4,  difficulty: 5 },
+      { id: 85,  name: "William Gallas",         shirtName: "GALLAS",          club: "Chelsea",                 season: "2001/02", number: 13, difficulty: 5 },
+      { id: 86,  name: "John Arne Riise",        shirtName: "RIISE",           club: "Liverpool",               season: "2004/05", number: 6,  difficulty: 5 },
+      { id: 87,  name: "Gary Cahill",            shirtName: "CAHILL",          club: "Chelsea",                 season: "2014/15", number: 24, difficulty: 5 },
+      { id: 88,  name: "Darren Anderton",        shirtName: "ANDERTON",        club: "Tottenham Hotspur",       season: "1998/99", number: 9,  difficulty: 5 },
+      { id: 89,  name: "Paul Telfer",            shirtName: "TELFER",          club: "Coventry City",           season: "1996/97", number: 12, difficulty: 5 },
+      { id: 90,  name: "Peter Atherton",         shirtName: "ATHERTON",        club: "Sheffield Wednesday",     season: "1996/97", number: 2,  difficulty: 5 },
+      { id: 91,  name: "Sami Hyypiä",            shirtName: "HYYPIÄ",          club: "Liverpool",               season: "2004/05", number: 4,  difficulty: 5 },
+      { id: 92,  name: "Wayne Bridge",           shirtName: "BRIDGE",          club: "Chelsea",                 season: "2004/05", number: 18, difficulty: 5 },
+      { id: 93,  name: "Shaun Wright-Phillips",  shirtName: "WRIGHT-PHILLIPS", club: "Manchester City",         season: "2003/04", number: 29, difficulty: 5 },
+      { id: 94,  name: "Dennis Bergkamp",        shirtName: "BERGKAMP",        club: "Arsenal",                 season: "1997/98", number: 10, difficulty: 5 },
+      { id: 95,  name: "Darren Fletcher",        shirtName: "FLETCHER",        club: "Manchester United",       season: "2009/10", number: 24, difficulty: 5 },
+
+      // Level 6 (20 players)
+      { id: 96,  name: "Dion Dublin",            shirtName: "DUBLIN",          club: "Aston Villa",             season: "2000/01", number: 9,  difficulty: 6 },
+      { id: 97,  name: "Cesc Fàbregas",          shirtName: "FÀBREGAS",        club: "Arsenal",                 season: "2006/07", number: 4,  difficulty: 6 },
+      { id: 98,  name: "Wes Brown",              shirtName: "BROWN",           club: "Manchester United",       season: "2003/04", number: 6,  difficulty: 6 },
+      { id: 99,  name: "James Morrison",         shirtName: "MORRISON",        club: "West Bromwich Albion",    season: "2010/11", number: 7,  difficulty: 6 },
+      { id: 100, name: "Patrick Vieira",         shirtName: "VIEIRA",          club: "Arsenal",                 season: "2003/04", number: 4,  difficulty: 6 },
+      { id: 101, name: "Paul Ince",              shirtName: "INCE",            club: "Manchester United",       season: "1994/95", number: 8,  difficulty: 6 },
+      { id: 102, name: "Lee Dixon",              shirtName: "DIXON",           club: "Arsenal",                 season: "1997/98", number: 2,  difficulty: 6 },
+      { id: 103, name: "Alan Wright",            shirtName: "WRIGHT",          club: "Aston Villa",             season: "1998/99", number: 3,  difficulty: 6 },
+      { id: 104, name: "Nolberto Solano",        shirtName: "SOLANO",          club: "Newcastle United",        season: "2002/03", number: 4,  difficulty: 6 },
+      { id: 105, name: "Garry Flitcroft",        shirtName: "FLITCROFT",       club: "Blackburn Rovers",        season: "1997/98", number: 7,  difficulty: 6 },
+      { id: 106, name: "Gavin McCann",           shirtName: "McCANN",          club: "Sunderland",              season: "2000/01", number: 8,  difficulty: 6 },
+      { id: 107, name: "Shola Ameobi",           shirtName: "AMEOBI",          club: "Newcastle United",        season: "2006/07", number: 23, difficulty: 6 },
+      { id: 108, name: "Ashley Young",           shirtName: "YOUNG",           club: "Manchester United",       season: "2011/12", number: 18, difficulty: 6 },
+      { id: 109, name: "Jamie Redknapp",         shirtName: "REDKNAPP",        club: "Liverpool",               season: "1998/99", number: 11, difficulty: 6 },
+      { id: 110, name: "Craig Bellamy",          shirtName: "BELLAMY",         club: "Cardiff City",            season: "2012/13", number: 39, difficulty: 6 },
+      { id: 111, name: "Graham Stuart",          shirtName: "STUART",          club: "Charlton Athletic",       season: "2000/01", number: 4,  difficulty: 6 },
+      { id: 112, name: "Titus Bramble",          shirtName: "BRAMBLE",         club: "Wigan Athletic",          season: "2008/09", number: 19, difficulty: 6 },
+      { id: 113, name: "Jeff Kenna",             shirtName: "KENNA",           club: "Blackburn Rovers",        season: "1998/99", number: 2,  difficulty: 6 },
+      { id: 114, name: "Claus Lundekvam",        shirtName: "LUNDEKVAM",       club: "Southampton",             season: "2002/03", number: 5,  difficulty: 6 },
+      { id: 115, name: "Ryan Shawcross",         shirtName: "SHAWCROSS",       club: "Stoke City",              season: "2011/12", number: 17, difficulty: 6 },
+
+      // Level 7 (20 players)
+      { id: 116, name: "Carlton Cole",           shirtName: "COLE",            club: "West Ham United",         season: "2009/10", number: 12, difficulty: 7 },
+      { id: 117, name: "Andy Impey",             shirtName: "IMPEY",           club: "Leicester City",          season: "1999/00", number: 24, difficulty: 7 },
+      { id: 118, name: "Mark Noble",             shirtName: "NOBLE",           club: "West Ham United",         season: "2010/11", number: 16, difficulty: 7 },
+      { id: 119, name: "Louis Saha",             shirtName: "SAHA",            club: "Manchester United",       season: "2005/06", number: 9,  difficulty: 7 },
+      { id: 120, name: "Matt Upson",             shirtName: "UPSON",           club: "Arsenal",                 season: "1999/00", number: 20, difficulty: 7 },
+      { id: 121, name: "Matthew Etherington",    shirtName: "ETHERINGTON",     club: "Stoke City",              season: "2009/10", number: 26, difficulty: 7 },
+      { id: 122, name: "Jimmy Floyd Hasselbaink", shirtName: "HASSELBAINK",    club: "Chelsea",                 season: "2001/02", number: 9,  difficulty: 7 },
+      { id: 123, name: "Joleon Lescott",         shirtName: "LESCOTT",         club: "Wolverhampton Wanderers", season: "2003/04", number: 5,  difficulty: 7 },
+      { id: 124, name: "Frank Sinclair",         shirtName: "SINCLAIR",        club: "Leicester City",          season: "2000/01", number: 3,  difficulty: 7 },
+      { id: 125, name: "Steve Staunton",         shirtName: "STAUNTON",        club: "Aston Villa",             season: "1996/97", number: 3,  difficulty: 7 },
+      { id: 126, name: "Antonio Valencia",       shirtName: "VALENCIA",        club: "Manchester United",       season: "2013/14", number: 25, difficulty: 7 },
+      { id: 127, name: "Michael Dawson",         shirtName: "DAWSON",          club: "Tottenham Hotspur",       season: "2011/12", number: 20, difficulty: 7 },
+      { id: 128, name: "Brian Deane",            shirtName: "DEANE",           club: "Middlesbrough",           season: "1998/99", number: 10, difficulty: 7 },
+      { id: 129, name: "José Reina",             shirtName: "REINA",           club: "Liverpool",               season: "2008/09", number: 25, difficulty: 7 },
+      { id: 130, name: "Mikel Arteta",           shirtName: "ARTETA",          club: "Arsenal",                 season: "2011/12", number: 8,  difficulty: 7 },
+      { id: 131, name: "Mario Melchiot",         shirtName: "MELCHIOT",        club: "Chelsea",                 season: "2002/03", number: 15, difficulty: 7 },
+      { id: 132, name: "Lee Carsley",            shirtName: "CARSLEY",         club: "Everton",                 season: "2004/05", number: 26, difficulty: 7 },
+      { id: 133, name: "Sebastian Larsson",      shirtName: "LARSSON",         club: "Sunderland",              season: "2012/13", number: 7,  difficulty: 7 },
+      { id: 134, name: "Wayne Routledge",        shirtName: "ROUTLEDGE",       club: "Swansea City",            season: "2013/14", number: 15, difficulty: 7 },
+      { id: 135, name: "Charles N'Zogbia",       shirtName: "N'ZOGBIA",        club: "Newcastle United",        season: "2007/08", number: 14, difficulty: 7 },
+
+      // Level 8 (20 players — Steve McManaman corrected to Liverpool 1996/97 #7)
+      { id: 136, name: "Steven Davis",           shirtName: "DAVIS",           club: "Southampton",             season: "2014/15", number: 8,  difficulty: 8 },
+      { id: 137, name: "Jermaine Jenas",         shirtName: "JENAS",           club: "Tottenham Hotspur",       season: "2008/09", number: 8,  difficulty: 8 },
+      { id: 138, name: "Robert Lee",             shirtName: "LEE",             club: "Newcastle United",        season: "1996/97", number: 7,  difficulty: 8 },
+      { id: 139, name: "Paul Merson",            shirtName: "MERSON",          club: "Aston Villa",             season: "1999/00", number: 10, difficulty: 8 },
+      { id: 140, name: "Andy O'Brien",           shirtName: "O'BRIEN",         club: "Newcastle United",        season: "2003/04", number: 5,  difficulty: 8 },
+      { id: 141, name: "Robin van Persie",       shirtName: "VAN PERSIE",      club: "Arsenal",                 season: "2011/12", number: 11, difficulty: 8 },
+      { id: 142, name: "Lucas Neill",            shirtName: "NEILL",           club: "Blackburn Rovers",        season: "2004/05", number: 2,  difficulty: 8 },
+      { id: 143, name: "Dennis Wise",            shirtName: "WISE",            club: "Chelsea",                 season: "1997/98", number: 11, difficulty: 8 },
+      { id: 144, name: "Warren Barton",          shirtName: "BARTON",          club: "Newcastle United",        season: "1997/98", number: 2,  difficulty: 8 },
+      { id: 145, name: "Glenn Whelan",           shirtName: "WHELAN",          club: "Stoke City",              season: "2011/12", number: 6,  difficulty: 8 },
+      { id: 146, name: "Darren Bent",            shirtName: "BENT",            club: "Ipswich Town",            season: "2004/05", number: 18, difficulty: 8 },
+      { id: 147, name: "Dominic Matteo",         shirtName: "MATTEO",          club: "Leeds United",            season: "2001/02", number: 21, difficulty: 8 },
+      { id: 148, name: "Henning Berg",           shirtName: "BERG",            club: "Manchester United",       season: "1998/99", number: 21, difficulty: 8 },
+      { id: 149, name: "Steve McManaman",        shirtName: "McMANAMAN",       club: "Liverpool",               season: "1996/97", number: 7,  difficulty: 8 },
+      { id: 150, name: "Mikaël Silvestre",       shirtName: "SILVESTRE",       club: "Manchester United",       season: "2004/05", number: 27, difficulty: 8 },
+      { id: 151, name: "Harry Kewell",           shirtName: "KEWELL",          club: "Liverpool",               season: "2003/04", number: 7,  difficulty: 8 },
+      { id: 152, name: "Chris Powell",           shirtName: "POWELL",          club: "Charlton Athletic",       season: "2002/03", number: 3,  difficulty: 8 },
+      { id: 153, name: "Patrice Evra",           shirtName: "EVRA",            club: "Manchester United",       season: "2008/09", number: 3,  difficulty: 8 },
+      { id: 154, name: "Kanu",                   shirtName: "KANU",            club: "Arsenal",                 season: "2001/02", number: 25, difficulty: 8 },
+      { id: 155, name: "Jason Wilcox",           shirtName: "WILCOX",          club: "Blackburn Rovers",        season: "1997/98", number: 11, difficulty: 8 },
+
+      // Level 9 (20 players)
+      { id: 156, name: "Lee Cattermole",         shirtName: "CATTERMOLE",      club: "Sunderland",              season: "2011/12", number: 6,  difficulty: 9 },
+      { id: 157, name: "Matthew Le Tissier",     shirtName: "LE TISSIER",      club: "Southampton",             season: "1994/95", number: 7,  difficulty: 9 },
+      { id: 158, name: "Joey Barton",            shirtName: "BARTON",          club: "Newcastle United",        season: "2008/09", number: 7,  difficulty: 9 },
+      { id: 159, name: "Duncan Ferguson",        shirtName: "FERGUSON",        club: "Everton",                 season: "1996/97", number: 9,  difficulty: 9 },
+      { id: 160, name: "Dietmar Hamann",         shirtName: "HAMANN",          club: "Liverpool",               season: "2002/03", number: 16, difficulty: 9 },
+      { id: 161, name: "Ledley King",            shirtName: "KING",            club: "Tottenham Hotspur",       season: "2005/06", number: 26, difficulty: 9 },
+      { id: 162, name: "Bacary Sagna",           shirtName: "SAGNA",           club: "Arsenal",                 season: "2011/12", number: 3,  difficulty: 9 },
+      { id: 163, name: "David Batty",            shirtName: "BATTY",           club: "Leeds United",            season: "1999/00", number: 23, difficulty: 9 },
+      { id: 164, name: "Colin Cooper",           shirtName: "COOPER",          club: "Nottingham Forest",       season: "1994/95", number: 4,  difficulty: 9 },
+      { id: 165, name: "David Beckham",          shirtName: "BECKHAM",         club: "Manchester United",       season: "1998/99", number: 7,  difficulty: 9 },
+      { id: 166, name: "Tony Hibbert",           shirtName: "HIBBERT",         club: "Everton",                 season: "2006/07", number: 2,  difficulty: 9 },
+      { id: 167, name: "Adam Johnson",           shirtName: "JOHNSON",         club: "Manchester City",         season: "2009/10", number: 11, difficulty: 9 },
+      { id: 168, name: "Kieran Richardson",      shirtName: "RICHARDSON",      club: "Manchester United",       season: "2005/06", number: 23, difficulty: 9 },
+      { id: 169, name: "Jason Euell",            shirtName: "EUELL",           club: "Charlton Athletic",       season: "2001/02", number: 9,  difficulty: 9 },
+      { id: 170, name: "Theo Walcott",           shirtName: "WALCOTT",         club: "Arsenal",                 season: "2006/07", number: 14, difficulty: 9 },
+      { id: 171, name: "Des Walker",             shirtName: "WALKER",          club: "Sheffield Wednesday",     season: "1993/94", number: 6,  difficulty: 9 },
+      { id: 172, name: "Kevin Phillips",         shirtName: "PHILLIPS",        club: "Sunderland",              season: "1999/00", number: 10, difficulty: 9 },
+      { id: 173, name: "Gary Pallister",         shirtName: "PALLISTER",       club: "Manchester United",       season: "1993/94", number: 6,  difficulty: 9 },
+      { id: 174, name: "Morten Gamst Pedersen",  shirtName: "PEDERSEN",        club: "Blackburn Rovers",        season: "2004/05", number: 12, difficulty: 9 },
+      { id: 175, name: "Thierry Henry",          shirtName: "HENRY",           club: "Arsenal",                 season: "1999/00", number: 14, difficulty: 9 },
+
+      // Level 10 (28 players)
+      { id: 176, name: "Liam Ridgewell",         shirtName: "RIDGEWELL",       club: "Birmingham City",         season: "2007/08", number: 6,  difficulty: 10 },
+      { id: 177, name: "David Wetherall",        shirtName: "WETHERALL",       club: "Bradford City",           season: "1999/00", number: 5,  difficulty: 10 },
+      { id: 178, name: "Chris Sutton",           shirtName: "SUTTON",          club: "Blackburn Rovers",        season: "1994/95", number: 9,  difficulty: 10 },
+      { id: 179, name: "Didier Drogba",          shirtName: "DROGBA",          club: "Chelsea",                 season: "2006/07", number: 11, difficulty: 10 },
+      { id: 180, name: "David Dunn",             shirtName: "DUNN",            club: "Blackburn Rovers",        season: "2000/01", number: 8,  difficulty: 10 },
+      { id: 181, name: "Jonathan Greening",      shirtName: "GREENING",        club: "West Bromwich Albion",    season: "2004/05", number: 8,  difficulty: 10 },
+      { id: 182, name: "Bobby Zamora",           shirtName: "ZAMORA",          club: "West Ham United",         season: "2003/04", number: 25, difficulty: 10 },
+      { id: 183, name: "Niall Quinn",            shirtName: "QUINN",           club: "Sunderland",              season: "1996/97", number: 9,  difficulty: 10 },
+      { id: 184, name: "John Obi Mikel",         shirtName: "MIKEL",           club: "Chelsea",                 season: "2006/07", number: 12, difficulty: 10 },
+      { id: 185, name: "Matt Oakley",            shirtName: "OAKLEY",          club: "Southampton",             season: "1997/98", number: 8,  difficulty: 10 },
+      { id: 186, name: "Brett Emerton",          shirtName: "EMERTON",         club: "Blackburn Rovers",        season: "2004/05", number: 7,  difficulty: 10 },
+      { id: 187, name: "Ian Taylor",             shirtName: "TAYLOR",          club: "Aston Villa",             season: "1994/95", number: 7,  difficulty: 10 },
+      { id: 188, name: "Phil Bardsley",          shirtName: "BARDSLEY",        club: "Sunderland",              season: "2008/09", number: 2,  difficulty: 10 },
+      { id: 189, name: "Lee Hendrie",            shirtName: "HENDRIE",         club: "Aston Villa",             season: "1996/97", number: 17, difficulty: 10 },
+      { id: 190, name: "Jonathan Woodgate",      shirtName: "WOODGATE",        club: "Middlesbrough",           season: "2007/08", number: 39, difficulty: 10 },
+      { id: 191, name: "Chris Brunt",            shirtName: "BRUNT",           club: "West Bromwich Albion",    season: "2007/08", number: 11, difficulty: 10 },
+      { id: 192, name: "El Hadji Diouf",         shirtName: "DIOUF",           club: "Bolton Wanderers",        season: "2004/05", number: 21, difficulty: 10 },
+      { id: 193, name: "Stéphane Henchoz",       shirtName: "HENCHOZ",         club: "Liverpool",               season: "1999/00", number: 2,  difficulty: 10 },
+      { id: 194, name: "Tom Huddlestone",        shirtName: "HUDDLESTONE",     club: "Tottenham Hotspur",       season: "2008/09", number: 6,  difficulty: 10 },
+      { id: 195, name: "Stephen Ireland",        shirtName: "IRELAND",         club: "Manchester City",         season: "2006/07", number: 7,  difficulty: 10 },
+      { id: 196, name: "Stuart Ripley",          shirtName: "RIPLEY",          club: "Blackburn Rovers",        season: "1993/94", number: 7,  difficulty: 10 },
+      { id: 197, name: "Michael Gray",           shirtName: "GRAY",            club: "Blackburn Rovers",        season: "2003/04", number: 33, difficulty: 10 },
+      { id: 198, name: "Steve Lomas",            shirtName: "LOMAS",           club: "West Ham United",         season: "1996/97", number: 11, difficulty: 10 },
+      { id: 199, name: "Ole Gunnar Solskjær",    shirtName: "SOLSKJÆR",        club: "Manchester United",       season: "1996/97", number: 20, difficulty: 10 },
+      { id: 200, name: "Steve Finnan",           shirtName: "FINNAN",          club: "Liverpool",               season: "2003/04", number: 3,  difficulty: 10 },
+      { id: 201, name: "Phil Babb",              shirtName: "BABB",            club: "Liverpool",               season: "1994/95", number: 6,  difficulty: 10 },
+      { id: 202, name: "Darren Peacock",         shirtName: "PEACOCK",         club: "Blackburn Rovers",        season: "1998/99", number: 5,  difficulty: 10 },
+      { id: 203, name: "Jonathan Walters",       shirtName: "WALTERS",         club: "Stoke City",              season: "2010/11", number: 19, difficulty: 10 }
     ];
 
     // =========================================================================
-    // 2. ALL 21 CUSTOM CLUB KITS
+    // 2. ALL 33 PREMIER LEAGUE CUSTOM CLUB KITS
     // =========================================================================
     const CLUB_KITS = {
-      "Sheffield Wednesday": {
-        theme: "card-theme-blue", body: "#154ea3", sleeves: "#154ea3",
-        collar: "#111111", trim: "#efe9d8", text: "#111111", textStroke: "#f4ebd4",
-        pattern: "stripes", stripeColor: "#efe9d8"
-      },
       "Arsenal": {
         theme: "card-theme-red", body: "#bd2424", sleeves: "#efe9d8",
         collar: "#efe9d8", trim: "#9e1c1c", text: "#f4ebd4", textStroke: "#4d0b0b",
         pattern: "solid"
       },
-      "Manchester United": {
-        theme: "card-theme-red", body: "#b81d24", sleeves: "#b81d24",
-        collar: "#1c1c1c", trim: "#efe9d8", text: "#f4ebd4", textStroke: "#1c1c1c",
+      "Aston Villa": {
+        theme: "card-theme-claret", body: "#6e1d36", sleeves: "#79b2d6",
+        collar: "#79b2d6", trim: "#79b2d6", text: "#f4ebd4", textStroke: "#360d1b",
         pattern: "solid"
       },
-      "Manchester City": {
-        theme: "card-theme-skyblue", body: "#6ca6cd", sleeves: "#6ca6cd",
-        collar: "#efe9d8", trim: "#efe9d8", text: "#18334a", textStroke: "#e8eef2",
+      "Birmingham City": {
+        theme: "card-theme-blue", body: "#164694", sleeves: "#164694",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#f4ebd4", textStroke: "#0a2045",
         pattern: "solid"
-      },
-      "Liverpool": {
-        theme: "card-theme-red", body: "#b31922", sleeves: "#b31922",
-        collar: "#efe9d8", trim: "#d8b468", text: "#f4ebd4", textStroke: "#4a090d",
-        pattern: "solid"
-      },
-      "Chelsea": {
-        theme: "card-theme-blue", body: "#194894", sleeves: "#194894",
-        collar: "#efe9d8", trim: "#e5e0d0", text: "#f4ebd4", textStroke: "#0c234a",
-        pattern: "solid"
-      },
-      "Tottenham Hotspur": {
-        theme: "card-theme-navy", body: "#f0ece1", sleeves: "#f0ece1",
-        collar: "#182848", trim: "#182848", text: "#182848", textStroke: "#f0ece1",
-        pattern: "solid"
-      },
-      "Newcastle United": {
-        theme: "card-theme-black", body: "#1c1c1c", sleeves: "#1c1c1c",
-        collar: "#efe9d8", trim: "#efe9d8", text: "#d4b06a", textStroke: "#111111",
-        pattern: "stripes", stripeColor: "#efe9d8"
-      },
-      "Southampton": {
-        theme: "card-theme-red", body: "#b82222", sleeves: "#b82222",
-        collar: "#1a1a1a", trim: "#efe9d8", text: "#1a1a1a", textStroke: "#f4ebd4",
-        pattern: "stripes", stripeColor: "#efe9d8"
       },
       "Blackburn Rovers": {
         theme: "card-theme-blue", body: "#1a529c", sleeves: "#efe9d8",
@@ -810,14 +922,29 @@
         collar: "#1b335c", trim: "#1b335c", text: "#1b335c", textStroke: "#f0ece1",
         pattern: "solid"
       },
-      "Middlesbrough": {
-        theme: "card-theme-red", body: "#b81d24", sleeves: "#b81d24",
-        collar: "#efe9d8", trim: "#efe9d8", text: "#b81d24", textStroke: "#efe9d8",
-        pattern: "band", stripeColor: "#efe9d8"
+      "Bradford City": {
+        theme: "card-theme-claret", body: "#6d1d2f", sleeves: "#6d1d2f",
+        collar: "#e09f2d", trim: "#e09f2d", text: "#f4ebd4", textStroke: "#1f090e",
+        pattern: "stripes", stripeColor: "#e09f2d"
       },
-      "West Ham United": {
-        theme: "card-theme-claret", body: "#6e1d36", sleeves: "#79b2d6",
-        collar: "#79b2d6", trim: "#79b2d6", text: "#f4ebd4", textStroke: "#360d1b",
+      "Cardiff City": {
+        theme: "card-theme-blue", body: "#19529e", sleeves: "#19529e",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#f4ebd4", textStroke: "#0a2244",
+        pattern: "solid"
+      },
+      "Charlton Athletic": {
+        theme: "card-theme-red", body: "#c02226", sleeves: "#c02226",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#f4ebd4", textStroke: "#4d0b0d",
+        pattern: "solid"
+      },
+      "Chelsea": {
+        theme: "card-theme-blue", body: "#194894", sleeves: "#194894",
+        collar: "#efe9d8", trim: "#e5e0d0", text: "#f4ebd4", textStroke: "#0c234a",
+        pattern: "solid"
+      },
+      "Coventry City": {
+        theme: "card-theme-skyblue", body: "#63a3cc", sleeves: "#63a3cc",
+        collar: "#182848", trim: "#182848", text: "#182848", textStroke: "#e8f2f7",
         pattern: "solid"
       },
       "Everton": {
@@ -825,19 +952,79 @@
         collar: "#efe9d8", trim: "#efe9d8", text: "#f4ebd4", textStroke: "#0a2045",
         pattern: "solid"
       },
+      "Fulham": {
+        theme: "card-theme-black", body: "#f0ece1", sleeves: "#f0ece1",
+        collar: "#1c1c1c", trim: "#1c1c1c", text: "#1c1c1c", textStroke: "#f0ece1",
+        pattern: "solid"
+      },
+      "Ipswich Town": {
+        theme: "card-theme-blue", body: "#1b4d9c", sleeves: "#1b4d9c",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#f4ebd4", textStroke: "#0c234a",
+        pattern: "solid"
+      },
+      "Leeds United": {
+        theme: "card-theme-navy", body: "#f0ece1", sleeves: "#f0ece1",
+        collar: "#1d428a", trim: "#e6b800", text: "#1d428a", textStroke: "#f0ece1",
+        pattern: "solid"
+      },
       "Leicester City": {
         theme: "card-theme-blue", body: "#174691", sleeves: "#174691",
         collar: "#d8b468", trim: "#efe9d8", text: "#f4ebd4", textStroke: "#0b2247",
         pattern: "solid"
       },
-      "Burnley": {
-        theme: "card-theme-claret", body: "#6c1d38", sleeves: "#79b2d6",
-        collar: "#79b2d6", trim: "#79b2d6", text: "#f4ebd4", textStroke: "#360d1b",
+      "Liverpool": {
+        theme: "card-theme-red", body: "#b31922", sleeves: "#b31922",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#f4ebd4", textStroke: "#4a090d",
         pattern: "solid"
+      },
+      "Manchester City": {
+        theme: "card-theme-skyblue", body: "#6ca6cd", sleeves: "#6ca6cd",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#18334a", textStroke: "#e8eef2",
+        pattern: "solid"
+      },
+      "Manchester United": {
+        theme: "card-theme-red", body: "#b81d24", sleeves: "#b81d24",
+        collar: "#1c1c1c", trim: "#efe9d8", text: "#f4ebd4", textStroke: "#1c1c1c",
+        pattern: "solid"
+      },
+      "Middlesbrough": {
+        theme: "card-theme-red", body: "#b81d24", sleeves: "#b81d24",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#b81d24", textStroke: "#efe9d8",
+        pattern: "band", stripeColor: "#efe9d8"
+      },
+      "Newcastle United": {
+        theme: "card-theme-black", body: "#1c1c1c", sleeves: "#1c1c1c",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#d4b06a", textStroke: "#111111",
+        pattern: "stripes", stripeColor: "#efe9d8"
+      },
+      "Nottingham Forest": {
+        theme: "card-theme-red", body: "#c41e26", sleeves: "#c41e26",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#f4ebd4", textStroke: "#4d0b0d",
+        pattern: "solid"
+      },
+      "Portsmouth": {
+        theme: "card-theme-blue", body: "#1a3e8c", sleeves: "#1a3e8c",
+        collar: "#d8b468", trim: "#d8b468", text: "#f4ebd4", textStroke: "#0a1c42",
+        pattern: "solid"
+      },
+      "Sheffield Wednesday": {
+        theme: "card-theme-blue", body: "#154ea3", sleeves: "#154ea3",
+        collar: "#111111", trim: "#efe9d8", text: "#111111", textStroke: "#f4ebd4",
+        pattern: "stripes", stripeColor: "#efe9d8"
+      },
+      "Southampton": {
+        theme: "card-theme-red", body: "#b82222", sleeves: "#b82222",
+        collar: "#1a1a1a", trim: "#efe9d8", text: "#1a1a1a", textStroke: "#f4ebd4",
+        pattern: "stripes", stripeColor: "#efe9d8"
       },
       "Stoke City": {
         theme: "card-theme-red", body: "#b82222", sleeves: "#b82222",
         collar: "#efe9d8", trim: "#efe9d8", text: "#1c1c1c", textStroke: "#f4ebd4",
+        pattern: "stripes", stripeColor: "#efe9d8"
+      },
+      "Sunderland": {
+        theme: "card-theme-red", body: "#bd2025", sleeves: "#bd2025",
+        collar: "#1a1a1a", trim: "#efe9d8", text: "#1a1a1a", textStroke: "#f4ebd4",
         pattern: "stripes", stripeColor: "#efe9d8"
       },
       "Swansea City": {
@@ -845,25 +1032,40 @@
         collar: "#1c1c1c", trim: "#1c1c1c", text: "#1c1c1c", textStroke: "#f0ece1",
         pattern: "solid"
       },
-      "Hull City": {
-        theme: "card-theme-amber", body: "#d98218", sleeves: "#d98218",
-        collar: "#1a1a1a", trim: "#1a1a1a", text: "#f4ebd4", textStroke: "#111111",
-        pattern: "stripes", stripeColor: "#1a1a1a"
-      },
-      "Fulham": {
-        theme: "card-theme-black", body: "#f0ece1", sleeves: "#f0ece1",
-        collar: "#1c1c1c", trim: "#b81d24", text: "#1c1c1c", textStroke: "#f0ece1",
+      "Tottenham Hotspur": {
+        theme: "card-theme-navy", body: "#f0ece1", sleeves: "#f0ece1",
+        collar: "#182848", trim: "#182848", text: "#182848", textStroke: "#f0ece1",
         pattern: "solid"
       },
-      "Bournemouth": {
-        theme: "card-theme-red", body: "#b31e22", sleeves: "#1c1c1c",
-        collar: "#1c1c1c", trim: "#1c1c1c", text: "#f4ebd4", textStroke: "#111111",
-        pattern: "stripes", stripeColor: "#1c1c1c"
+      "West Bromwich Albion": {
+        theme: "card-theme-navy", body: "#182b4d", sleeves: "#182b4d",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#182b4d", textStroke: "#f4ebd4",
+        pattern: "stripes", stripeColor: "#efe9d8"
+      },
+      "West Ham United": {
+        theme: "card-theme-claret", body: "#6e1d36", sleeves: "#79b2d6",
+        collar: "#79b2d6", trim: "#79b2d6", text: "#f4ebd4", textStroke: "#360d1b",
+        pattern: "solid"
+      },
+      "Wigan Athletic": {
+        theme: "card-theme-blue", body: "#1b4d9c", sleeves: "#1b4d9c",
+        collar: "#efe9d8", trim: "#efe9d8", text: "#14243e", textStroke: "#f4ebd4",
+        pattern: "stripes", stripeColor: "#efe9d8"
+      },
+      "Wimbledon": {
+        theme: "card-theme-blue", body: "#18428c", sleeves: "#18428c",
+        collar: "#e6c229", trim: "#e6c229", text: "#e6c229", textStroke: "#0a1c3d",
+        pattern: "solid"
+      },
+      "Wolverhampton Wanderers": {
+        theme: "card-theme-amber", body: "#e09f1f", sleeves: "#e09f1f",
+        collar: "#1a1a1a", trim: "#1a1a1a", text: "#1a1a1a", textStroke: "#f4ebd4",
+        pattern: "solid"
       }
     };
 
     // =========================================================================
-    // 3. GAME CONSTANTS & STATE
+    // 3. DATE-SEEDED PRNG FOR GLOBAL DAILY GAME (1 PLAYER PER LEVEL 1–10)
     // =========================================================================
     const DAILY_MAX_SCORE = 55; // 1+2+3+...+10
     const DAILY_BEST_KEY = "pymb_daily_best_v1";
@@ -880,6 +1082,39 @@
 
     function getDailyCompletedKey() {
       return `pymb_daily_completed_${getTodayDateKey()}`;
+    }
+
+    function hashString(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function getDailySequenceForDate(dateKey) {
+      const rng = mulberry32(hashString(`pymb-daily-${dateKey}`));
+      const seq = [];
+      for (let lvl = 1; lvl <= 10; lvl++) {
+        const pool = ALL_PLAYERS.filter(p => p.difficulty === lvl);
+        if (pool.length > 0) {
+          const idx = Math.floor(rng() * pool.length);
+          seq.push(pool[idx]);
+        }
+      }
+      return seq;
     }
 
     function getDailyCompletion() {
@@ -1134,7 +1369,7 @@
         } else {
           dailyModeBtn.disabled = false;
           dailyModeBtnTitle.textContent = "DAILY GAME";
-          dailyModeBtnSub.textContent = "List 2 · 10 Levels · Max 55 pts";
+          dailyModeBtnSub.textContent = `${getTodayDateKey()} · 10 Levels · Max 55 pts`;
           dailyResetCountdown.classList.add("hidden");
         }
       }
@@ -1247,7 +1482,7 @@
           }
         } else {
           bestEl.textContent = endlessBest;
-          modeLabel.textContent = `Endless Shuffle · Question ${stepIndex}`;
+          modeLabel.textContent = `Endless Shuffle · Streak: ${score}`;
           nextPointsLabel.textContent = "Next Correct: +1 pt";
           progressPips.innerHTML = `<div class="w-full h-1.5 rounded-full bg-[#2d7a47]/50 border border-[#c4a46a]/40"></div>`;
         }
@@ -1291,7 +1526,7 @@
 
       function drawEndlessNext() {
         if (deck.length === 0) {
-          deck = shuffle(ALL_100_PLAYERS.filter(p => !currentPlayer || p.id !== currentPlayer.id));
+          deck = shuffle(ALL_PLAYERS.filter(p => !currentPlayer || p.id !== currentPlayer.id));
         }
         return deck.pop();
       }
@@ -1310,10 +1545,10 @@
         currentPlayer = MARK_BRIGHT;
 
         if (mode === "daily") {
-          deck = DAILY_LIST_2.slice();
+          deck = getDailySequenceForDate(getTodayDateKey());
           nextPlayer = deck.shift();
         } else {
-          deck = shuffle(ALL_100_PLAYERS);
+          deck = shuffle(ALL_PLAYERS);
           nextPlayer = drawEndlessNext();
         }
 
@@ -1453,7 +1688,7 @@
         resultModal.classList.remove("hidden");
       }
 
-      // Wire up event listeners
+      // Wire up event listeners (no keyboard shortcuts)
       dailyModeBtn.addEventListener("click", () => startGame("daily"));
       endlessModeBtn.addEventListener("click", () => startGame("endless"));
       playAgainBtn.addEventListener("click", () => startGame(mode));
