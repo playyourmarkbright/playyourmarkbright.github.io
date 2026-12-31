@@ -1154,6 +1154,10 @@
       return `${y}-${m}-${day}`;
     }
 
+    function getDailyCompletedKey() {
+      return `pymb_daily_completed_${getTodayDateKey()}`;
+    }
+
     function getFormattedTodayDate() {
       const d = new Date();
       const month = d.toLocaleString("en-GB", { month: "long" });
