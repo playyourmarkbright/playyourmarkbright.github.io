@@ -582,12 +582,42 @@
     <section id="gameView" class="hidden w-full flex flex-col items-center justify-center">
       <!-- Full-Width HUD: Progress, Lives & Timer Bar -->
       <div class="w-full max-w-2xl flex flex-col gap-2 sm:gap-2.5 mb-3 sm:mb-4 px-1">
-        <div class="w-full">
-          <div class="flex items-center justify-between gap-2 text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#c4a46a] mb-1">
-            <span id="modeLabel" class="truncate">Daily Game · Level 1 of 10</span>
-            <span id="nextPointsLabel" class="shrink-0 text-[#f3e5c3] font-semibold">Next: +1 pt</span>
+        <!-- Top HUD Row: Mode/Question + Next Points (Left) & Stylised Star Score Widget (Right) -->
+        <div class="w-full flex items-center justify-between gap-3">
+          <div class="flex flex-col min-w-0">
+            <span id="modeLabel" class="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#c4a46a] font-semibold leading-tight truncate">
+              Daily Game · Level 1 of 10
+            </span>
+            <span id="nextPointsLabel" class="text-xs sm:text-sm uppercase tracking-[0.1em] text-[#f3e5c3] font-bold leading-tight mt-0.5">
+              Next Correct: +1 pt
+            </span>
           </div>
-          <div id="progressPips" class="flex items-center gap-1 sm:gap-1.5"></div>
+
+          <!-- Stylised Star Current Score Widget -->
+          <div class="relative shrink-0 w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center" title="Current Score" aria-label="Current Score">
+            <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)]" aria-hidden="true">
+              <defs>
+                <linearGradient id="starGoldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#f3e5c3" />
+                  <stop offset="50%" stop-color="#c4a46a" />
+                  <stop offset="100%" stop-color="#8f6f3b" />
+                </linearGradient>
+              </defs>
+              <polygon
+                points="50,4 63,34 96,37 71,59 78,92 50,75 22,92 29,59 4,37 37,34"
+                fill="url(#starGoldGrad)"
+                stroke="#fff2ce"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span id="starScoreEl" class="relative z-10 font-display text-2xl sm:text-3xl leading-none text-[#211a11] mt-1">
+              0
+            </span>
+          </div>
+        </div>
+
+        <div id="progressPips" class="flex items-center gap-1 sm:gap-1.5"></div>
         </div>
 
         <!-- Lives & Timer Row (Full Width) -->
@@ -1337,6 +1367,7 @@
       const gameView = document.getElementById("gameView");
       const topBarGame = document.getElementById("topBarGame");
       const scoreEl = document.getElementById("scoreEl");
+      const starScoreEl = document.getElementById("starScoreEl");
       const bestEl = document.getElementById("bestEl");
       const welcomeDailyBest = document.getElementById("welcomeDailyBest");
       const welcomeEndlessBest = document.getElementById("welcomeEndlessBest");
@@ -1562,6 +1593,7 @@
 
       function updateHUD() {
         scoreEl.textContent = score;
+        if (starScoreEl) starScoreEl.textContent = score;
         renderLives(false);
         if (mode === "daily") {
           bestEl.textContent = `${dailyBest}/55`;
