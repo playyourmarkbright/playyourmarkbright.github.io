@@ -421,6 +421,44 @@
       padding: 4px 18px;
       font-size: 0.95rem;
     }
+
+    /* Borderless Zoomed-In Shirt Display */
+    .shirt-only-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .mini-card-wrap .ribbon-banner {
+      min-width: 72px;
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Lives Hearts Animation */
+    .heart-icon {
+      display: inline-block;
+      transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+    }
+    .heart-lost {
+      opacity: 0.25;
+      filter: grayscale(1);
+      transform: scale(0.85);
+    }
+    @keyframes heartShake {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.25) rotate(-14deg); }
+      50% { transform: scale(0.9) rotate(14deg); }
+      75% { transform: scale(1.1) rotate(-8deg); }
+    }
+    .animate-heart-lost {
+      animation: heartShake 0.45s ease;
+    }
   </style>
 </head>
 <body class="flex flex-col min-h-screen min-h-[100dvh]">
@@ -542,49 +580,55 @@
 
     <!-- ================= GAME VIEW ================= -->
     <section id="gameView" class="hidden w-full flex flex-col items-center justify-center">
-      <!-- Top Row: Compact Current Player Card (Top-Left) + Progress & Timer (Right) -->
-      <div class="w-full max-w-2xl flex items-center gap-3 sm:gap-5 mb-3 sm:mb-4 px-1">
-        <!-- Mini Current Player Card tucked in top-left -->
-        <div class="w-[104px] sm:w-[132px] shrink-0 flex flex-col items-center mini-card-wrap">
-          <div class="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#c4a46a] mb-1 font-semibold">
+      <!-- Top Row: Larger Borderless Current Player Shirt (Top-Left) + Progress, Lives & Timer (Right) -->
+      <div class="w-full max-w-2xl flex items-center gap-3 sm:gap-5 mb-2 sm:mb-4 px-1">
+        <!-- Larger Borderless Current Player Shirt tucked in top-left -->
+        <div class="w-[130px] sm:w-[168px] shrink-0 flex flex-col items-center mini-card-wrap">
+          <div class="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#c4a46a] mb-0.5 font-semibold">
             Current Player
           </div>
           <div id="leftCardSlot" class="w-full relative"></div>
         </div>
 
-        <!-- Level Progress, Timer Bar & VS Context -->
+        <!-- Level Progress, Lives, Timer Bar & Prompt -->
         <div class="flex-1 min-w-0 flex flex-col justify-center gap-2 sm:gap-2.5">
           <div>
-            <div class="flex items-center justify-between gap-2 text-[10px] sm:text-xs uppercase tracking-[0.15em] text-[#c4a46a] mb-1">
+            <div class="flex items-center justify-between gap-2 text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#c4a46a] mb-1">
               <span id="modeLabel" class="truncate">Daily Game · Level 1 of 10</span>
               <span id="nextPointsLabel" class="shrink-0 text-[#f3e5c3] font-semibold">Next: +1 pt</span>
             </div>
             <div id="progressPips" class="flex items-center gap-1 sm:gap-1.5"></div>
           </div>
 
+          <!-- Lives Display (3 Hearts) -->
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.15em] text-[#e8d5a8] font-semibold">Lives</span>
+            <div id="livesDisplay" class="flex items-center gap-1.5" aria-label="Lives remaining"></div>
+          </div>
+
           <!-- 25-Second Countdown Timer -->
           <div id="timerContainer" class="w-full">
-            <div class="flex items-center justify-between text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#e8d5a8] mb-0.5 sm:mb-1">
-              <span class="font-semibold">Time Remaining</span>
-              <span id="timerText" class="font-display text-xl sm:text-2xl leading-none text-[#f3e5c3] tracking-wider">25s</span>
+            <div class="flex items-center justify-between text-[10px] sm:text-xs uppercase tracking-[0.16em] text-[#e8d5a8] mb-0.5">
+              <span class="font-semibold">Time</span>
+              <span id="timerText" class="font-display text-lg sm:text-2xl leading-none text-[#f3e5c3] tracking-wider">25s</span>
             </div>
             <div class="timer-track">
               <div id="timerBar" class="timer-fill"></div>
             </div>
           </div>
 
-          <p id="promptText" class="font-serif-vintage italic text-xs sm:text-sm text-[#e8d5a8] leading-snug">
+          <p id="promptText" class="text-xs sm:text-sm text-[#f3e5c3] font-medium leading-snug tracking-normal" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
             Is the next shirt number higher, lower, or the same?
           </p>
         </div>
       </div>
 
-      <!-- Hero Centered Next Player Card -->
+      <!-- Hero Centered Next Player Shirt (Borderless & Zoomed-In) -->
       <div class="w-full flex flex-col items-center justify-center hero-card-wrap">
-        <div class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#f3e5c3] mb-1.5 font-semibold">
+        <div class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#f3e5c3] mb-1 font-semibold">
           Next Player
         </div>
-        <div id="rightCardSlot" class="w-full max-w-[265px] sm:max-w-[300px] relative"></div>
+        <div id="rightCardSlot" class="w-full max-w-[275px] sm:max-w-[330px] relative"></div>
       </div>
 
       <!-- Tactile Action Buttons Directly Below Hero Card -->
@@ -635,6 +679,9 @@
         </div>
 
         <div class="flex flex-col gap-2.5 w-full">
+          <button id="shareScoreBtn" type="button" class="btn-retro btn-higher w-full py-2.5 text-xl">
+            <span>SHARE SCORE</span>
+          </button>
           <button id="playAgainBtn" type="button" class="btn-retro btn-gold w-full py-2.5 text-2xl">
             <span>PLAY AGAIN</span>
           </button>
@@ -1142,6 +1189,9 @@
     let nextPlayer = null;
     let stepIndex = 1;
     let score = 0;
+    let lives = 3;
+    let correctCount = 0;
+    let resultsHistory = [];
     let dailyBest = 0;
     let endlessBest = 0;
     let isResolving = false;
@@ -1195,82 +1245,78 @@
         extraBodySvg = `<rect x="44" y="102" width="132" height="44" fill="${kit.stripeColor}" clip-path="url(#clip-${uid})" />`;
       }
 
-      const needsNamePlate = kit.pattern === "stripes" || kit.pattern === "halves";
-      const namePlateSvg = needsNamePlate
-        ? `<rect x="52" y="106" width="116" height="86" rx="10" fill="${kit.body}" opacity="0.88" stroke="${kit.trim}" stroke-width="1.5" />`
+      const needsBacking = kit.pattern === "stripes" || kit.pattern === "halves";
+      const namePlateSvg = needsBacking
+        ? `<rect x="52" y="104" width="116" height="86" rx="10" fill="${kit.body}" opacity="0.92" stroke="${kit.trim}" stroke-width="1.5" />`
+        : "";
+      // Tight arched backing strip directly behind the player surname on striped/halved shirts
+      const nameBackSvg = needsBacking
+        ? `<path d="M 48 80 Q 110 56 172 80" fill="none" stroke="${kit.body}" stroke-width="${nameFontSize + 9}" stroke-linecap="round" opacity="0.96" />`
         : "";
 
       const displayValue = revealed ? player.number : "?";
       const numberFontSize = revealed ? (String(player.number).length >= 2 ? 78 : 88) : 96;
       const numberClass = revealed ? "card-number-val" : "card-number-val pulse-mystery";
+      // Medium zoom-out for Current Player (left), full shirt viewBox for Next Player (right)
+      const svgViewBox = slotId === "left" ? "20 18 180 198" : "0 0 220 220";
 
       return `
-        <div class="retro-card ${kit.theme} ${animateDeal ? 'animate-deal' : ''}">
-          <div class="retro-card-inner">
-            <span class="corner-accent corner-tl"></span>
-            <span class="corner-accent corner-tr"></span>
-            <span class="corner-accent corner-bl"></span>
-            <span class="corner-accent corner-br"></span>
+        <div class="shirt-only-card ${animateDeal ? 'animate-deal' : ''}">
+          <!-- Borderless SVG Shirt with slot-specific viewBox -->
+          <div class="w-full relative z-10">
+            <svg viewBox="${svgViewBox}" class="w-full h-auto drop-shadow-[0_12px_18px_rgba(0,0,0,0.65)]" xmlns="http://www.w3.org/2000/svg">
+                <clipPath id="clip-${uid}">
+                  <path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z" />
+                </clipPath>
+                <linearGradient id="shade-${uid}" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#000000" stop-opacity="0.28" />
+                  <stop offset="22%" stop-color="#ffffff" stop-opacity="0.06" />
+                  <stop offset="50%" stop-color="#ffffff" stop-opacity="0.09" />
+                  <stop offset="78%" stop-color="#000000" stop-opacity="0.05" />
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0.32" />
+                </linearGradient>
+                <path id="arch-${uid}" d="M 48 80 Q 110 56 172 80" fill="none" />
+              </defs>
 
-            <!-- Custom SVG Mocked-Up Shirt (Back View) -->
-            <div class="w-full max-w-[215px] mx-auto relative z-10 my-0.5 sm:my-1">
-              <svg viewBox="0 0 220 230" class="w-full h-auto drop-shadow-[0_10px_14px_rgba(0,0,0,0.55)]" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  ${patternDef}
-                  <clipPath id="clip-${uid}">
-                    <path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z" />
-                  </clipPath>
-                  <linearGradient id="shade-${uid}" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#000000" stop-opacity="0.28" />
-                    <stop offset="22%" stop-color="#ffffff" stop-opacity="0.06" />
-                    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.09" />
-                    <stop offset="78%" stop-color="#000000" stop-opacity="0.05" />
-                    <stop offset="100%" stop-color="#000000" stop-opacity="0.32" />
-                  </linearGradient>
-                  <path id="arch-${uid}" d="M 48 80 Q 110 56 172 80" fill="none" />
-                </defs>
+              <!-- Sleeves -->
+              <path d="M 52 28 L 12 66 L 34 108 L 58 92 Z" fill="${kit.sleeves}" stroke="#261c12" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M 14 68 L 34 106" stroke="${kit.trim}" stroke-width="5" stroke-linecap="round" />
+              <path d="M 168 28 L 208 66 L 186 108 L 162 92 Z" fill="${kit.sleeves}" stroke="#261c12" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M 206 68 L 186 106" stroke="${kit.trim}" stroke-width="5" stroke-linecap="round" />
 
-                <!-- Sleeves -->
-                <path d="M 52 28 L 12 66 L 34 108 L 58 92 Z" fill="${kit.sleeves}" stroke="#261c12" stroke-width="2.5" stroke-linejoin="round" />
-                <path d="M 14 68 L 34 106" stroke="${kit.trim}" stroke-width="5" stroke-linecap="round" />
-                <path d="M 168 28 L 208 66 L 186 108 L 162 92 Z" fill="${kit.sleeves}" stroke="#261c12" stroke-width="2.5" stroke-linejoin="round" />
-                <path d="M 206 68 L 186 106" stroke="${kit.trim}" stroke-width="5" stroke-linecap="round" />
+              <!-- Main Shirt Body -->
+              <path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z" fill="${bodyFill}" stroke="#261c12" stroke-width="2.5" stroke-linejoin="round" />
+              ${extraBodySvg}
+              <path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z" fill="url(#shade-${uid})" />
 
-                <!-- Main Shirt Body -->
-                <path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z" fill="${bodyFill}" stroke="#261c12" stroke-width="2.5" stroke-linejoin="round" />
-                ${extraBodySvg}
-                <path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z" fill="url(#shade-${uid})" />
+              <!-- Seams & Folds -->
+              <path d="M 56 32 Q 58 68 56 92" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1.2" stroke-dasharray="3 2" />
+              <path d="M 164 32 Q 162 68 164 92" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1.2" stroke-dasharray="3 2" />
+              <path d="M 76 130 Q 72 175 78 206" fill="none" stroke="rgba(0,0,0,0.14)" stroke-width="2" />
+              <path d="M 144 130 Q 148 175 142 206" fill="none" stroke="rgba(0,0,0,0.14)" stroke-width="2" />
 
-                <!-- Seams & Folds -->
-                <path d="M 56 32 Q 58 68 56 92" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1.2" stroke-dasharray="3 2" />
-                <path d="M 164 32 Q 162 68 164 92" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1.2" stroke-dasharray="3 2" />
-                <path d="M 76 130 Q 72 175 78 206" fill="none" stroke="rgba(0,0,0,0.14)" stroke-width="2" />
-                <path d="M 144 130 Q 148 175 142 206" fill="none" stroke="rgba(0,0,0,0.14)" stroke-width="2" />
+              <!-- Collar -->
+              <path d="M 78 23 Q 110 42 142 23 Q 110 14 78 23 Z" fill="${kit.collar}" stroke="#261c12" stroke-width="2" />
+              <path d="M 86 24 Q 110 35 134 24" fill="none" stroke="${kit.trim}" stroke-width="1.5" opacity="0.8" />
 
-                <!-- Collar -->
-                <path d="M 78 23 Q 110 42 142 23 Q 110 14 78 23 Z" fill="${kit.collar}" stroke="#261c12" stroke-width="2" />
-                <path d="M 86 24 Q 110 35 134 24" fill="none" stroke="${kit.trim}" stroke-width="1.5" opacity="0.8" />
+              ${namePlateSvg}
+              ${nameBackSvg}
 
-                ${namePlateSvg}
+              <!-- Curved Player Surname -->
+              <text font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${nameFontSize}" font-weight="700" letter-spacing="1.8" fill="${kit.text}" stroke="${kit.textStroke}" stroke-width="${nameLen >= 13 ? 0.4 : 0.7}" paint-order="stroke">
+                <textPath href="#arch-${uid}" startOffset="50%" text-anchor="middle">${player.shirtName}</textPath>
+              </text>
 
-                <!-- Curved Player Surname -->
-                <text font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${nameFontSize}" font-weight="700" letter-spacing="1.8" fill="${kit.text}" stroke="${kit.textStroke}" stroke-width="${nameLen >= 13 ? 0.4 : 0.7}" paint-order="stroke">
-                  <textPath href="#arch-${uid}" startOffset="50%" text-anchor="middle">${player.shirtName}</textPath>
-                </text>
+              <!-- Squad Number or Mystery "?" -->
+              <g class="${numberClass}" id="num-group-${slotId}">
+                <text x="110" y="176" text-anchor="middle" font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${numberFontSize}" font-weight="700" letter-spacing="-1" fill="${revealed ? kit.text : '#f3e5c3'}" stroke="${revealed ? kit.textStroke : '#472f10'}" stroke-width="3.2" paint-order="stroke">${displayValue}</text>
+              </g>
+            </svg>
+          </div>
 
-                <!-- Squad Number or Mystery "?" -->
-                <g class="${numberClass}" id="num-group-${slotId}">
-                  <text x="110" y="176" text-anchor="middle" font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${numberFontSize}" font-weight="700" letter-spacing="-1" fill="${revealed ? kit.text : '#f3e5c3'}" stroke="${revealed ? kit.textStroke : '#472f10'}" stroke-width="3.2" paint-order="stroke">${displayValue}</text>
-                </g>
-
-                <path d="M 55 204 Q 110 213 165 204" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" stroke-dasharray="4 3" />
-              </svg>
-            </div>
-
-            <!-- Folded Season Ribbon Only -->
-            <div class="mt-1 sm:mt-1.5 flex justify-center w-full">
-              <div class="ribbon-banner">${player.season}</div>
-            </div>
+          <!-- Folded Season Ribbon Only -->
+          <div class="mt-1 sm:mt-1.5 flex justify-center w-full">
+            <div class="ribbon-banner">${player.season}</div>
           </div>
 
           <div id="stamp-${slotId}" class="result-stamp"></div>
@@ -1299,24 +1345,25 @@
       const modeLabel = document.getElementById("modeLabel");
       const nextPointsLabel = document.getElementById("nextPointsLabel");
       const progressPips = document.getElementById("progressPips");
+      const livesDisplay = document.getElementById("livesDisplay");
       const leftCardSlot = document.getElementById("leftCardSlot");
       const rightCardSlot = document.getElementById("rightCardSlot");
       const promptText = document.getElementById("promptText");
-
       const timerText = document.getElementById("timerText");
       const timerBar = document.getElementById("timerBar");
+
+      const btnHigher = document.getElementById("btnHigher");
+      const btnSame = document.getElementById("btnSame");
+      const btnLower = document.getElementById("btnLower");
 
       const resultModal = document.getElementById("resultModal");
       const resultModalCard = document.getElementById("resultModalCard");
       const modalBadge = document.getElementById("modalBadge");
       const modalTitle = document.getElementById("modalTitle");
+      const finalMatchupEl = document.getElementById("finalMatchupEl");
       const modalFinalScore = document.getElementById("modalFinalScore");
       const modalBestScore = document.getElementById("modalBestScore");
-      const finalMatchupEl = document.getElementById("finalMatchupEl");
-
-      const btnHigher = document.getElementById("btnHigher");
-      const btnSame = document.getElementById("btnSame");
-      const btnLower = document.getElementById("btnLower");
+      const shareScoreBtn = document.getElementById("shareScoreBtn");
       const playAgainBtn = document.getElementById("playAgainBtn");
       const switchModeBtn = document.getElementById("switchModeBtn");
       const backToMenuBtn = document.getElementById("backToMenuBtn");
@@ -1327,11 +1374,83 @@
         const copy = arr.slice();
         for (let i = copy.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          const temp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = temp;
+          [copy[i], copy[j]] = [copy[j], copy[i]];
         }
         return copy;
+      }
+
+      function renderLives(lostAnim) {
+        if (!livesDisplay) return;
+        let html = "";
+        for (let i = 0; i < 3; i++) {
+          const isAlive = i < lives;
+          const animateClass = lostAnim && i === lives ? "animate-heart-lost" : "";
+          const lostClass = isAlive ? "" : "heart-lost";
+          html += `<span class="heart-icon ${lostClass} ${animateClass} inline-flex" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6 drop-shadow" fill="${isAlive ? '#e03e3e' : '#6c6c6c'}" stroke="${isAlive ? '#f3e5c3' : '#999'}" stroke-width="1.6">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </span>`;
+        }
+        livesDisplay.innerHTML = html;
+      }
+
+      function advanceOrEndGame(timedOut) {
+        if (lives <= 0) {
+          saveBestScore();
+          if (mode === "daily") {
+            saveDailyCompletion(score, correctCount);
+          }
+          updateHUD();
+          setTimeout(() => {
+            showResultModal(false, timedOut);
+            isResolving = false;
+          }, 1150);
+          return;
+        }
+
+        if (mode === "daily" && stepIndex >= 10) {
+          saveBestScore();
+          saveDailyCompletion(score, correctCount);
+          updateHUD();
+          setTimeout(() => {
+            showResultModal(true, false);
+            isResolving = false;
+          }, 1150);
+          return;
+        }
+
+        stepIndex++;
+        updateHUD();
+        setTimeout(() => {
+          currentPlayer = nextPlayer;
+          nextPlayer = mode === "daily" ? deck.shift() : drawEndlessNext();
+          renderArena(true);
+          promptText.textContent = `Is ${nextPlayer.name}'s shirt number higher, lower, or the same as #${currentPlayer.number}?`;
+          setButtonsDisabled(false);
+          isResolving = false;
+          startTimer();
+        }, 1150);
+      }
+
+      function handleTimeout() {
+        if (isResolving) return;
+        isResolving = true;
+        setButtonsDisabled(true);
+        revealRightNumber();
+        lives--;
+        resultsHistory.push("wrong");
+        renderLives(true);
+
+        const stampEl = document.getElementById("stamp-right");
+        setTimeout(() => {
+          if (stampEl) {
+            stampEl.textContent = "TIME'S UP!";
+            stampEl.className = "result-stamp stamp-wrong show";
+          }
+        }, 180);
+
+        advanceOrEndGame(true);
       }
 
       function stopDailyResetTimer() {
@@ -1421,31 +1540,6 @@
         }, 100);
       }
 
-      function handleTimeout() {
-        if (isResolving) return;
-        isResolving = true;
-        setButtonsDisabled(true);
-        revealRightNumber();
-
-        const stampEl = document.getElementById("stamp-right");
-        setTimeout(() => {
-          if (stampEl) {
-            stampEl.textContent = "TIME'S UP!";
-            stampEl.className = "result-stamp stamp-wrong show";
-          }
-        }, 180);
-
-        saveBestScore();
-        if (mode === "daily") {
-          saveDailyCompletion(score, stepIndex - 1);
-        }
-        updateHUD();
-        setTimeout(() => {
-          showResultModal(false, true);
-          isResolving = false;
-        }, 1150);
-      }
-
       function showMenu() {
         stopTimer();
         resultModal.classList.add("hidden");
@@ -1463,6 +1557,7 @@
 
       function updateHUD() {
         scoreEl.textContent = score;
+        renderLives(false);
         if (mode === "daily") {
           bestEl.textContent = `${dailyBest}/55`;
           modeLabel.textContent = `Daily Game · Level ${stepIndex} of 10`;
@@ -1482,7 +1577,7 @@
           }
         } else {
           bestEl.textContent = endlessBest;
-          modeLabel.textContent = `Endless Shuffle · Streak: ${score}`;
+          modeLabel.textContent = `Endless Shuffle · Question ${stepIndex}`;
           nextPointsLabel.textContent = "Next Correct: +1 pt";
           progressPips.innerHTML = `<div class="w-full h-1.5 rounded-full bg-[#2d7a47]/50 border border-[#c4a46a]/40"></div>`;
         }
@@ -1540,6 +1635,9 @@
         stopDailyResetTimer();
         mode = selectedMode;
         score = 0;
+        lives = 3;
+        correctCount = 0;
+        resultsHistory = [];
         stepIndex = 1;
         isResolving = false;
         currentPlayer = MARK_BRIGHT;
@@ -1603,38 +1701,88 @@
         if (isCorrect) {
           const pts = mode === "daily" ? stepIndex : 1;
           score += pts;
+          correctCount++;
+          resultsHistory.push("correct");
           saveBestScore();
-
-          if (mode === "daily" && stepIndex >= 10) {
-            saveDailyCompletion(score, 10);
-            updateHUD();
-            setTimeout(() => {
-              showResultModal(true, false);
-              isResolving = false;
-            }, 1150);
-          } else {
-            stepIndex++;
-            updateHUD();
-            setTimeout(() => {
-              currentPlayer = nextPlayer;
-              nextPlayer = mode === "daily" ? deck.shift() : drawEndlessNext();
-              renderArena(true);
-              promptText.textContent = `Is ${nextPlayer.name}'s shirt number higher, lower, or the same as #${currentPlayer.number}?`;
-              setButtonsDisabled(false);
-              isResolving = false;
-              startTimer();
-            }, 1150);
-          }
+          advanceOrEndGame(false);
         } else {
-          saveBestScore();
-          if (mode === "daily") {
-            saveDailyCompletion(score, stepIndex - 1);
-          }
-          updateHUD();
-          setTimeout(() => {
-            showResultModal(false, false);
-            isResolving = false;
-          }, 1150);
+          lives--;
+          resultsHistory.push("wrong");
+          renderLives(true);
+          advanceOrEndGame(false);
+        }
+      }
+
+      function buildShareText() {
+        const emojis = resultsHistory.map(r => (r === "correct" ? "✅" : "❌")).join("");
+        const livesUsed = 3 - Math.max(0, lives);
+        if (mode === "daily") {
+          return [
+            `Play your Mark Bright (${getTodayDateKey()})`,
+            emojis,
+            `Score: ${score}/${DAILY_MAX_SCORE}`,
+            `Lives used: ${livesUsed}/3`,
+            `playyourmarkbright.github.io`
+          ].join("\n");
+        }
+        return [
+          `Play your Mark Bright (Endless Shuffle)`,
+          emojis,
+          `Score: ${score}`,
+          `Lives used: ${livesUsed}/3`,
+          `playyourmarkbright.github.io`
+        ].join("\n");
+      }
+
+      function fallbackCopyText(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (e) {}
+      }
+
+      function showShareCopiedFeedback() {
+        if (!shareScoreBtn) return;
+        const label = shareScoreBtn.querySelector("span");
+        if (!label) return;
+        label.textContent = "✅ Copied!";
+        setTimeout(() => {
+          label.textContent = "SHARE SCORE";
+        }, 2000);
+      }
+
+      function handleShareScore() {
+        const text = buildShareText();
+        if (navigator.share) {
+          navigator.share({ text }).catch((err) => {
+            if (err && err.name === "AbortError") return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(showShareCopiedFeedback).catch(() => {
+                fallbackCopyText(text);
+                showShareCopiedFeedback();
+              });
+            } else {
+              fallbackCopyText(text);
+              showShareCopiedFeedback();
+            }
+          });
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showShareCopiedFeedback).catch(() => {
+            fallbackCopyText(text);
+            showShareCopiedFeedback();
+          });
+        } else {
+          fallbackCopyText(text);
+          showShareCopiedFeedback();
         }
       }
 
@@ -1656,15 +1804,17 @@
 
         if (isVictory) {
           resultModalCard.className = "retro-card w-full max-w-sm card-theme-green";
-          modalBadge.textContent = "Perfect Daily Game · 10 / 10";
-          modalTitle.textContent = "FULL HOUSE!";
+          modalBadge.textContent = `Daily Complete · ${correctCount}/10 Correct · ${lives} ❤️ Left`;
+          modalTitle.textContent = correctCount === 10 ? "FULL HOUSE!" : "DAILY COMPLETE!";
         } else if (timedOut) {
           resultModalCard.className = "retro-card w-full max-w-sm card-theme-red";
-          modalBadge.textContent = "Clock Expired (25s)";
+          modalBadge.textContent = `Out of Lives · ${correctCount} Correct`;
           modalTitle.textContent = "TIME'S UP!";
         } else {
           resultModalCard.className = "retro-card w-full max-w-sm card-theme-red";
-          modalBadge.textContent = mode === "daily" ? `Stopped at Level ${stepIndex}` : `Streak Ended at ${score}`;
+          modalBadge.textContent = mode === "daily"
+            ? `Out of Lives at Level ${stepIndex} · ${correctCount} Correct`
+            : `Out of Lives · ${correctCount} Correct`;
           modalTitle.textContent = "GAME OVER";
         }
 
@@ -1691,6 +1841,7 @@
       // Wire up event listeners (no keyboard shortcuts)
       dailyModeBtn.addEventListener("click", () => startGame("daily"));
       endlessModeBtn.addEventListener("click", () => startGame("endless"));
+      shareScoreBtn.addEventListener("click", handleShareScore);
       playAgainBtn.addEventListener("click", () => startGame(mode));
       switchModeBtn.addEventListener("click", () => {
         if (mode === "daily") {
