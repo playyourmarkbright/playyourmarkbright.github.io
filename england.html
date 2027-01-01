@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Your Mark Wright · England World Cup Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-navy: #0a1628;
+      --bg-slate: #10223d;
+      --eng-white: #f8fafc;
+      --eng-red: #c8102e;
+      --eng-red-dark: #8f0b20;
+      --eng-gold: #d4af37;
+      --eng-gold-light: #f3e09c;
+      --ink-dark: #0f172a;
+      --stamp-green: #166534;
+      --stamp-red: #991b1b;
+      --stamp-gold: #9a6d10;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-navy);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(200, 16, 46, 0.22) 0%, transparent 52%),
+        radial-gradient(ellipse at 50% 100%, rgba(29, 78, 216, 0.2) 0%, transparent 60%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 2px,
+          transparent 2px,
+          transparent 8px
+        );
+      color: var(--eng-white);
+      font-family: 'Oswald', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .font-serif-vintage { font-family: 'Playfair Display', Georgia, serif; }
+    .font-display { font-family: 'Bebas Neue', 'Oswald', sans-serif; }
+
+    /* Trading Card Frame (Welcome & Modals) */
+    .retro-card {
+      position: relative;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow:
+        0 20px 40px -12px rgba(0, 0, 0, 0.78),
+        0 0 0 2px #1e3a5f,
+        0 0 0 5px #f1f5f9,
+        0 0 0 7px var(--eng-gold),
+        inset 0 0 28px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .retro-card-inner {
+      position: relative;
+      border-radius: 10px;
+      border: 2px solid var(--eng-gold);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.28) 100%);
+      padding: 14px 12px 16px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-theme-navy { background: linear-gradient(160deg, #162e54 0%, #0d1d38 55%, #071122 100%); }
+    .card-theme-red { background: linear-gradient(160deg, #a81028 0%, #7a091b 55%, #4b0510 100%); }
+
+    .corner-accent {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--eng-gold-light);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+    .corner-tl { top: 6px; left: 6px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 3px; }
+    .corner-tr { top: 6px; right: 6px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 3px; }
+    .corner-bl { bottom: 6px; left: 6px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 3px; }
+    .corner-br { bottom: 6px; right: 6px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 3px; }
+
+    /* Tournament Ribbon Banner */
+    .ribbon-banner {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 55%, #cbd5e1 100%);
+      color: var(--ink-dark);
+      padding: 4px 18px;
+      border-top: 2px solid #ffffff;
+      border-bottom: 2px solid var(--eng-red);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.96rem;
+      z-index: 3;
+      min-width: 118px;
+    }
+    .ribbon-banner::before,
+    .ribbon-banner::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      width: 16px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--eng-red) 0%, var(--eng-red-dark) 100%);
+      z-index: -1;
+    }
+    .ribbon-banner::before { left: -12px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%); }
+    .ribbon-banner::after { right: -12px; clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%); }
+
+    /* Tactile Buttons */
+    .btn-retro {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: 'Bebas Neue', 'Oswald', sans-serif;
+      letter-spacing: 0.08em;
+      border-radius: 10px;
+      border: 2px solid #f1f5f9;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.55), 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .btn-retro:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-retro:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.55); }
+    .btn-retro:disabled { opacity: 0.52; cursor: not-allowed; filter: grayscale(0.25); }
+
+    .btn-gold { background: linear-gradient(180deg, #f3e09c 0%, #d4af37 55%, #a17f1a 100%); color: #0f172a; border-color: #fffbeb; }
+    .btn-navy { background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%); color: #f8fafc; }
+    .btn-share { background: linear-gradient(180deg, #c8102e 0%, #990c22 100%); color: #f8fafc; border-color: #fecaca; }
+    .btn-higher { background: linear-gradient(180deg, #15803d 0%, #166534 100%); color: #f8fafc; }
+    .btn-same { background: linear-gradient(180deg, #b45309 0%, #92400e 100%); color: #f8fafc; }
+    .btn-lower { background: linear-gradient(180deg, #c8102e 0%, #8f0b20 100%); color: #f8fafc; }
+
+    /* Timer */
+    .timer-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(5, 11, 22, 0.85);
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      overflow: hidden;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d4af37 0%, #ffffff 100%);
+      transition: width 0.1s linear, background 0.3s ease;
+    }
+    .timer-fill.warning { background: linear-gradient(90deg, #d97706 0%, #fbbf24 100%); }
+    .timer-fill.danger { background: linear-gradient(90deg, #c8102e 0%, #f87171 100%); animation: timerPulse 0.6s ease-in-out infinite alternate; }
+    @keyframes timerPulse { from { filter: brightness(1); } to { filter: brightness(1.3); } }
+
+    /* Stamp */
+    .result-stamp {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-12deg) scale(2);
+      padding: 6px 14px;
+      border: 4px solid currentColor;
+      border-radius: 8px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      transition: transform 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.18s ease;
+      white-space: nowrap;
+    }
+    .result-stamp.show { opacity: 1; transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
+    .stamp-correct { color: var(--stamp-green); }
+    .stamp-tie { color: var(--stamp-gold); }
+    .stamp-wrong { color: var(--stamp-red); }
+
+    @keyframes numberReveal {
+      0% { transform: scale(0.45) rotateY(90deg); opacity: 0; }
+      60% { transform: scale(1.12) rotateY(0deg); opacity: 1; }
+      100% { transform: scale(1) rotateY(0deg); opacity: 1; }
+    }
+    .animate-reveal { animation: numberReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes cardDealIn {
+      0% { transform: translateX(22px) scale(0.95); opacity: 0; }
+      100% { transform: translateX(0) scale(1); opacity: 1; }
+    }
+    .animate-deal { animation: cardDealIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .modal-backdrop { background: rgba(5, 11, 22, 0.86); backdrop-filter: blur(4px); }
+
+    @keyframes gentlePulse { 0%, 100% { opacity: 0.92; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+    .pulse-mystery { transform-origin: center; transform-box: fill-box; animation: gentlePulse 2.4s ease-in-out infinite; }
+
+    /* Lives */
+    .heart-icon { display: inline-flex; width: 22px; height: 22px; transition: transform 0.25s ease, opacity 0.25s ease; }
+    .heart-active { color: #ef4444; filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.6)); }
+    .heart-lost { color: #475569; opacity: 0.38; transform: scale(0.85); }
+    @keyframes heartShake { 0%, 100% { transform: translateX(0) scale(1); } 25% { transform: translateX(-3px) scale(1.15); } 50% { transform: translateX(3px) scale(0.95); } }
+    .heart-shake { animation: heartShake 0.42s ease; }
+
+    .shirt-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
+    .shirt-tilt-left { transform: rotate(-5deg); transform-origin: center center; }
+    .shirt-tilt-right { transform: rotate(5deg); transform-origin: center center; }
+
+    .score-star-badge { position: relative; width: 58px; height: 58px; display: inline-flex; align-items: center; justify-content: center; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.55)); flex-shrink: 0; }
+    .score-star-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .score-star-value { position: relative; z-index: 2; font-family: 'Bebas Neue', 'Oswald', sans-serif; font-size: 1.5rem; line-height: 1; color: #0f172a; margin-top: 2px; }
+
+    @media (max-width: 640px) {
+      .score-star-badge { width: 48px; height: 48px; }
+      .score-star-value { font-size: 1.3rem; }
+      .ribbon-banner { min-width: 82px; padding: 2px 10px; font-size: 0.74rem; }
+      .ribbon-banner::before, .ribbon-banner::after { width: 11px; top: 4px; }
+      .ribbon-banner::before { left: -8px; }
+      .ribbon-banner::after { right: -8px; }
+      .result-stamp { font-size: 1.25rem; padding: 4px 10px; border-width: 3px; }
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen min-h-[100dvh]">
+  <div class="grain-overlay"></div>
+
+  <!-- Header -->
+  <header class="w-full max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 sm:pt-4 pb-1 sm:pb-2 flex items-center justify-between gap-2 relative z-10">
+    <button id="homeBtn" type="button" class="text-left group focus:outline-none">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border-2 border-[#d4af37] bg-[#c8102e] text-white font-display text-lg shadow-lg">
+          14
+        </span>
+        <div>
+          <h1 class="font-display text-xl sm:text-3xl leading-none tracking-wider text-white group-hover:text-[#f3e09c] transition-colors">
+            PLAY YOUR MARK WRIGHT
+          </h1>
+          <p class="font-serif-vintage italic text-[10px] sm:text-xs text-[#f3e09c] leading-tight">
+            England World Cup Edition · 1954–2026
+          </p>
+        </div>
+      </div>
+    </button>
+
+    <div id="topBarGame" class="hidden flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 pl-2.5 sm:pl-3.5 pr-1.5 py-1 rounded-xl border border-[#d4af37]/70 bg-[#0d1d38]/90 shadow-lg">
+        <div class="text-right leading-tight">
+          <div id="modeLabel" class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] text-white whitespace-nowrap">
+            Endless Shuffle · Q1
+          </div>
+          <div id="nextPointsLabel" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.08em] text-[#f3e09c] whitespace-nowrap">
+            Next Correct: +1 pt
+          </div>
+        </div>
+        <div class="score-star-badge" aria-label="Current Score">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 3L40.4 20.6L59.6 23.2L45.6 36.7L49.1 55.8L32 46.6L14.9 55.8L18.4 36.7L4.4 23.2L23.6 20.6L32 3Z"
+                  fill="url(#starGoldGrad)" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="starGoldGrad" x1="32" y1="3" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fef3c7" />
+                <stop offset="50%" stop-color="#d4af37" />
+                <stop offset="100%" stop-color="#a17f1a" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span id="scoreEl" class="score-star-value">0</span>
+        </div>
+      </div>
+
+      <button id="menuBtn" type="button" class="btn-retro btn-gold px-3 py-1.5 text-sm sm:text-base">
+        <span>MENU</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-4 py-2 sm:py-4 flex flex-col items-center justify-center relative z-10">
+
+    <!-- ================= START VIEW ================= -->
+    <section id="startView" class="w-full max-w-lg flex flex-col items-center justify-center py-2">
+      <div class="retro-card card-theme-navy w-full">
+        <div class="retro-card-inner p-5 sm:p-7 text-left items-stretch">
+          <span class="corner-accent corner-tl"></span>
+          <span class="corner-accent corner-tr"></span>
+          <span class="corner-accent corner-bl"></span>
+          <span class="corner-accent corner-br"></span>
+
+          <div class="text-center mb-4">
+            <div class="inline-block px-3 py-0.5 rounded border border-[#d4af37]/60 bg-[#c8102e]/90 text-white text-[10px] tracking-[0.22em] uppercase mb-2">
+              England World Cup bonus game
+            </div>
+            <h2 class="font-display text-4xl sm:text-5xl tracking-wider text-white leading-none">
+              PLAY YOUR MARK WRIGHT
+            </h2>
+          </div>
+
+          <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-100 mb-5 leading-snug bg-[#071122]/70 border border-[#d4af37]/40 rounded-lg p-3.5">
+            <li class="flex items-start gap-2.5">
+              <span class="text-[#f3e09c] font-bold">1.</span>
+              <span><strong>England World Cup squads (1954–2026)</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-[#f3e09c] font-bold">2.</span>
+              <span>Every game starts with <strong>Mark Wright (Italy 1990, #14)</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-[#f3e09c] font-bold">3.</span>
+              <span>Guess whether the next England player's squad number is <strong>HIGHER</strong>, <strong>SAME</strong>, or <strong>LOWER</strong> in <strong>25 seconds</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-[#f3e09c] font-bold">4.</span>
+              <span><strong>3 lives</strong> per run. Play through all <strong>365 squad players</strong> and beat your best score!</span>
+            </li>
+          </ul>
+
+          <div class="mb-2">
+            <button id="endlessModeBtn" type="button" class="btn-retro btn-gold w-full flex-col py-3.5 px-2 text-center">
+              <span class="text-2xl leading-none">PLAY</span>
+              <span class="font-sans text-[10px] font-semibold opacity-90 tracking-tight mt-1 normal-case whitespace-nowrap">
+                365 players, 1954-2026 squads, 1pt per correct answer
+              </span>
+            </button>
+          </div>
+
+          <div class="w-full mt-2">
+            <div class="rounded-lg border border-[#d4af37]/45 bg-[#071122]/70 py-2 px-2 text-center">
+              <div class="text-[10px] tracking-[0.18em] uppercase text-[#f3e09c]">Endless Best</div>
+              <div class="font-display text-2xl leading-none text-white mt-0.5"><span id="welcomeEndlessBest">0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GAME VIEW ================= -->
+    <section id="gameView" class="hidden w-full max-w-4xl flex flex-col items-center justify-center">
+      <div class="w-full flex flex-col gap-2 mb-3 sm:mb-4">
+        <div class="flex items-center justify-between gap-2">
+          <div id="progressPips" class="flex-1 flex items-center gap-1 sm:gap-1.5"></div>
+          <div class="flex items-center gap-1.5 shrink-0" aria-label="Lives remaining">
+            <span class="text-[10px] uppercase tracking-[0.15em] text-[#f3e09c] hidden sm:inline">Lives</span>
+            <div id="livesContainer" class="flex items-center gap-0.5"></div>
+          </div>
+        </div>
+
+        <div id="timerContainer" class="w-full">
+          <div class="flex items-center justify-between text-[11px] sm:text-xs uppercase tracking-[0.16em] text-[#f3e09c] mb-0.5 sm:mb-1">
+            <span class="font-semibold">Time Remaining</span>
+            <span id="timerText" class="font-display text-xl sm:text-2xl leading-none text-white tracking-wider">25 seconds</span>
+          </div>
+          <div class="timer-track"><div id="timerBar" class="timer-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- Overlapping Tilted Shirts -->
+      <div class="w-full relative flex items-center justify-center my-2 sm:my-4 px-1">
+        <div class="relative z-10 w-[52%] max-w-[275px] flex flex-col items-center -mr-5 sm:-mr-9 shirt-tilt-left">
+          <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-[#f3e09c] mb-1 font-semibold">Current Player</div>
+          <div id="leftCardSlot" class="w-full relative"></div>
+        </div>
+
+        <div class="pointer-events-none absolute left-1/2 top-[62%] -translate-x-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#0a1628]/95 border-2 border-[#d4af37] shadow-xl">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6 text-[#f3e09c]" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path>
+          </svg>
+        </div>
+
+        <div class="relative z-20 w-[52%] max-w-[275px] flex flex-col items-center -ml-5 sm:-ml-9 shirt-tilt-right">
+          <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-white mb-1 font-semibold">Next Player</div>
+          <div id="rightCardSlot" class="w-full relative"></div>
+        </div>
+      </div>
+
+      <p id="promptText" class="font-sans text-sm sm:text-base font-medium text-white text-center leading-snug mt-3 sm:mt-4 mb-3">
+        Is the next player's squad number<br />higher, lower, or the same?
+      </p>
+
+      <div class="w-full max-w-md flex flex-col items-center">
+        <div class="w-full grid grid-cols-3 gap-2 sm:gap-3.5">
+          <button id="btnHigher" type="button" class="btn-retro btn-higher py-3 sm:py-3.5 px-1.5 sm:px-2 text-lg sm:text-2xl"><span>▲ HIGHER</span></button>
+          <button id="btnSame" type="button" class="btn-retro btn-same py-3 sm:py-3.5 px-1.5 sm:px-2 text-lg sm:text-2xl"><span>= SAME</span></button>
+          <button id="btnLower" type="button" class="btn-retro btn-lower py-3 sm:py-3.5 px-1.5 sm:px-2 text-lg sm:text-2xl"><span>▼ LOWER</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= RESULT MODAL ================= -->
+  <div id="resultModal" class="hidden fixed inset-0 z-40 modal-backdrop flex items-center justify-center p-4">
+    <div id="resultModalCard" class="retro-card w-full max-w-sm card-theme-red">
+      <div class="retro-card-inner text-center px-5 py-6">
+        <span class="corner-accent corner-tl"></span><span class="corner-accent corner-tr"></span>
+        <span class="corner-accent corner-bl"></span><span class="corner-accent corner-br"></span>
+
+        <div id="modalBadge" class="inline-block px-3 py-0.5 rounded border border-[#f3e09c]/60 bg-[#0a1628]/70 text-[#f3e09c] text-xs tracking-[0.2em] uppercase mb-2">
+          Full Time Whistle
+        </div>
+        <h2 id="modalTitle" class="font-display text-5xl tracking-wider text-white leading-none mb-3">GAME OVER</h2>
+        <div id="finalMatchupEl" class="w-full bg-[#071122]/80 border border-[#d4af37]/50 rounded-lg p-3 mb-4 text-sm"></div>
+
+        <div class="w-full grid grid-cols-2 gap-3 mb-4">
+          <div class="rounded-lg border border-[#d4af37]/60 bg-[#0a1628]/80 py-2.5 px-2">
+            <div class="text-[10px] tracking-widest uppercase text-[#f3e09c]">Score</div>
+            <div id="modalFinalScore" class="font-display text-4xl leading-none text-white">0</div>
+          </div>
+          <div class="rounded-lg border border-[#d4af37]/60 bg-[#0a1628]/80 py-2.5 px-2">
+            <div class="text-[10px] tracking-widest uppercase text-[#f3e09c]">Best</div>
+            <div id="modalBestScore" class="font-display text-4xl leading-none text-[#f3e09c]">0</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2.5 w-full">
+          <button id="shareScoreBtn" type="button" class="btn-retro btn-share w-full py-2.5 text-xl"><span id="shareScoreBtnText">SHARE SCORE</span></button>
+          <button id="playAgainBtn" type="button" class="btn-retro btn-gold w-full py-2.5 text-2xl"><span>PLAY AGAIN</span></button>
+          <button id="backToMenuBtn" type="button" class="text-xs uppercase tracking-widest text-[#f3e09c] hover:text-white mt-1 underline underline-offset-4">Back to Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="w-full text-center py-2.5 text-[10px] sm:text-[11px] text-slate-400 tracking-wider relative z-10">
+    Play Your Mark Wright · England World Cup Edition (1954–2026)
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. ENGLAND WORLD CUP TOURNAMENT HOME & AWAY KITS (1954–2026)
+    // =========================================================================
+    const ENGLAND_KITS = {
+      "1954_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#f8fafc", trim: "#1e3a8a", text: "#0f172a", textStroke: "#f8fafc", pattern: "solid" },
+      "1954_away": { body: "#c8102e", sleeves: "#c8102e", collar: "#c8102e", trim: "#f8fafc", text: "#f8fafc", textStroke: "#7f1d1d", pattern: "solid" },
+      "1958_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#1e3a8a", trim: "#1e3a8a", text: "#0f172a", textStroke: "#f8fafc", pattern: "solid" },
+      "1962_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#f8fafc", trim: "#1e3a8a", text: "#0f172a", textStroke: "#f8fafc", pattern: "solid" },
+      "1962_away": { body: "#c8102e", sleeves: "#c8102e", collar: "#f8fafc", trim: "#f8fafc", text: "#f8fafc", textStroke: "#7f1d1d", pattern: "solid" },
+      "1966_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#f8fafc", trim: "#1e3a8a", text: "#1e3a8a", textStroke: "#f8fafc", pattern: "solid" },
+      "1966_away": { body: "#c8102e", sleeves: "#c8102e", collar: "#c8102e", trim: "#f8fafc", text: "#f8fafc", textStroke: "#7f1d1d", pattern: "solid" },
+      "1970_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#1e3a8a", trim: "#1e3a8a", text: "#1e3a8a", textStroke: "#f8fafc", pattern: "solid" },
+      "1970_away": { body: "#7dd3fc", sleeves: "#7dd3fc", collar: "#f8fafc", trim: "#1e3a8a", text: "#0f172a", textStroke: "#e0f2fe", pattern: "solid" },
+      "1982_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#1e3a8a", trim: "#c8102e", text: "#0f172a", textStroke: "#f8fafc", pattern: "band", stripeColor: "#1e3a8a" },
+      "1982_away": { body: "#c8102e", sleeves: "#c8102e", collar: "#f8fafc", trim: "#1e3a8a", text: "#f8fafc", textStroke: "#7f1d1d", pattern: "band", stripeColor: "#1e3a8a" },
+      "1986_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#1e3a8a", trim: "#1e3a8a", text: "#1e3a8a", textStroke: "#f8fafc", pattern: "solid" },
+      "1986_away": { body: "#c8102e", sleeves: "#c8102e", collar: "#f8fafc", trim: "#1e3a8a", text: "#f8fafc", textStroke: "#7f1d1d", pattern: "solid" },
+      "1990_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#1e3a8a", trim: "#c8102e", text: "#1e3a8a", textStroke: "#f8fafc", pattern: "solid" },
+      "1990_away": { body: "#c8102e", sleeves: "#c8102e", collar: "#1e3a8a", trim: "#f8fafc", text: "#f8fafc", textStroke: "#1e3a8a", pattern: "solid" },
+      "1998_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#c8102e", trim: "#1e3a8a", text: "#1e3a8a", textStroke: "#f8fafc", pattern: "solid" },
+      "1998_away": { body: "#c8102e", sleeves: "#c8102e", collar: "#1e3a8a", trim: "#f8fafc", text: "#f8fafc", textStroke: "#7f1d1d", pattern: "solid" },
+      "2002_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#c8102e", trim: "#c8102e", text: "#0f172a", textStroke: "#f8fafc", pattern: "solid" },
+      "2002_away": { body: "#c8102e", sleeves: "#c8102e", collar: "#1e3a8a", trim: "#d4af37", text: "#f8fafc", textStroke: "#7f1d1d", pattern: "solid" },
+      "2006_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#c8102e", trim: "#1e3a8a", text: "#1e3a8a", textStroke: "#f8fafc", pattern: "solid" },
+      "2006_away": { body: "#c8102e", sleeves: "#c8102e", collar: "#f8fafc", trim: "#d4af37", text: "#f8fafc", textStroke: "#7f1d1d", pattern: "solid" },
+      "2010_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#f8fafc", trim: "#1e3a8a", text: "#1e3a8a", textStroke: "#f8fafc", pattern: "solid" },
+      "2010_away": { body: "#c8102e", sleeves: "#c8102e", collar: "#f8fafc", trim: "#f8fafc", text: "#f8fafc", textStroke: "#7f1d1d", pattern: "solid" },
+      "2014_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#1e3a8a", trim: "#1e3a8a", text: "#1e3a8a", textStroke: "#f8fafc", pattern: "solid" },
+      "2014_away": { body: "#c8102e", sleeves: "#c8102e", collar: "#f8fafc", trim: "#f8fafc", text: "#f8fafc", textStroke: "#7f1d1d", pattern: "solid" },
+      "2018_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#c8102e", trim: "#1e3a8a", text: "#1e3a8a", textStroke: "#f8fafc", pattern: "solid" },
+      "2018_away": { body: "#c8102e", sleeves: "#c8102e", collar: "#1e3a8a", trim: "#f8fafc", text: "#f8fafc", textStroke: "#7f1d1d", pattern: "solid" },
+      "2022_home": { body: "#f8fafc", sleeves: "#1e3a8a", collar: "#1e3a8a", trim: "#38bdf8", text: "#0f172a", textStroke: "#f8fafc", pattern: "solid" },
+      "2022_away": { body: "#c8102e", sleeves: "#c8102e", collar: "#1e3a8a", trim: "#38bdf8", text: "#f8fafc", textStroke: "#7f1d1d", pattern: "solid" },
+      "2026_home": { body: "#f8fafc", sleeves: "#f8fafc", collar: "#1e3a8a", trim: "#c8102e", text: "#1e3a8a", textStroke: "#f8fafc", pattern: "solid" },
+      "2026_away": { body: "#c8102e", sleeves: "#c8102e", collar: "#1e3a8a", trim: "#f8fafc", text: "#f8fafc", textStroke: "#7f1d1d", pattern: "solid" }
+    };
+
+    const WORLD_CUP_HOSTS = {
+      "1954": "Switzerland 1954",
+      "1958": "Sweden 1958",
+      "1962": "Chile 1962",
+      "1966": "England 1966",
+      "1970": "Mexico 1970",
+      "1982": "Spain 1982",
+      "1986": "Mexico 1986",
+      "1990": "Italy 1990",
+      "1998": "France 1998",
+      "2002": "Korea/Japan 2002",
+      "2006": "Germany 2006",
+      "2010": "South Africa 2010",
+      "2014": "Brazil 2014",
+      "2018": "Russia 2018",
+      "2022": "Qatar 2022",
+      "2026": "USA/CAN/MEX 2026"
+    };
+
+    // Starter Card: Mark Wright, Italia '90 Home Kit, #14
+    const MARK_WRIGHT = {
+      id: 0,
+      name: "Mark Wright",
+      shirtName: "M. WRIGHT",
+      edition: "1990",
+      kitKey: "1990_home",
+      number: 14
+    };
+    // All 365 England World Cup Squad Entries (1954–2026, excluding Mark Wright)
+    const ALL_PLAYERS = [
+      // 1954 World Cup (Switzerland)
+      { id: 1, name: "Gil Merrick", shirtName: "MERRICK", edition: "1954", kitKey: "1954_home", number: 1 },
+      { id: 2, name: "Ron Staniforth", shirtName: "STANIFORTH", edition: "1954", kitKey: "1954_away", number: 2 },
+      { id: 3, name: "Roger Byrne", shirtName: "R. BYRNE", edition: "1954", kitKey: "1954_home", number: 3 },
+      { id: 4, name: "Billy Wright", shirtName: "B. WRIGHT", edition: "1954", kitKey: "1954_away", number: 4 },
+      { id: 5, name: "Syd Owen", shirtName: "S. OWEN", edition: "1954", kitKey: "1954_home", number: 5 },
+      { id: 6, name: "Jimmy Dickinson", shirtName: "DICKINSON", edition: "1954", kitKey: "1954_away", number: 6 },
+      { id: 7, name: "Stanley Matthews", shirtName: "MATTHEWS", edition: "1954", kitKey: "1954_home", number: 7 },
+      { id: 8, name: "Ivor Broadis", shirtName: "BROADIS", edition: "1954", kitKey: "1954_away", number: 8 },
+      { id: 9, name: "Nat Lofthouse", shirtName: "LOFTHOUSE", edition: "1954", kitKey: "1954_home", number: 9 },
+      { id: 10, name: "Tommy Taylor", shirtName: "TAYLOR", edition: "1954", kitKey: "1954_away", number: 10 },
+      { id: 11, name: "Tom Finney", shirtName: "FINNEY", edition: "1954", kitKey: "1954_home", number: 11 },
+      { id: 12, name: "Ted Burgin", shirtName: "BURGIN", edition: "1954", kitKey: "1954_away", number: 12 },
+      { id: 13, name: "Ken Green", shirtName: "K. GREEN", edition: "1954", kitKey: "1954_home", number: 13 },
+      { id: 14, name: "Bill McGarry", shirtName: "McGARRY", edition: "1954", kitKey: "1954_away", number: 14 },
+      { id: 15, name: "Dennis Wilshaw", shirtName: "WILSHAW", edition: "1954", kitKey: "1954_home", number: 15 },
+      { id: 16, name: "Albert Quixall", shirtName: "QUIXALL", edition: "1954", kitKey: "1954_away", number: 16 },
+      { id: 17, name: "Jimmy Mullen", shirtName: "MULLEN", edition: "1954", kitKey: "1954_home", number: 17 },
+      { id: 18, name: "Allenby Chilton", shirtName: "CHILTON", edition: "1954", kitKey: "1954_away", number: 18 },
+      { id: 19, name: "Ken Armstrong", shirtName: "ARMSTRONG", edition: "1954", kitKey: "1954_home", number: 19 },
+      { id: 20, name: "Bedford Jezzard", shirtName: "JEZZARD", edition: "1954", kitKey: "1954_away", number: 20 },
+      { id: 21, name: "Johnny Haynes", shirtName: "HAYNES", edition: "1954", kitKey: "1954_home", number: 21 },
+      { id: 22, name: "Harry Hooper", shirtName: "HOOPER", edition: "1954", kitKey: "1954_away", number: 22 },
+      // 1958 World Cup (Sweden)
+      { id: 23, name: "Colin McDonald", shirtName: "McDONALD", edition: "1958", kitKey: "1958_home", number: 1 },
+      { id: 24, name: "Don Howe", shirtName: "HOWE", edition: "1958", kitKey: "1958_home", number: 2 },
+      { id: 25, name: "Tommy Banks", shirtName: "T. BANKS", edition: "1958", kitKey: "1958_home", number: 3 },
+      { id: 26, name: "Eddie Clamp", shirtName: "CLAMP", edition: "1958", kitKey: "1958_home", number: 4 },
+      { id: 27, name: "Billy Wright", shirtName: "B. WRIGHT", edition: "1958", kitKey: "1958_home", number: 5 },
+      { id: 28, name: "Bill Slater", shirtName: "SLATER", edition: "1958", kitKey: "1958_home", number: 6 },
+      { id: 29, name: "Bryan Douglas", shirtName: "DOUGLAS", edition: "1958", kitKey: "1958_home", number: 7 },
+      { id: 30, name: "Derek Kevan", shirtName: "KEVAN", edition: "1958", kitKey: "1958_home", number: 8 },
+      { id: 31, name: "Johnny Haynes", shirtName: "HAYNES", edition: "1958", kitKey: "1958_home", number: 9 },
+      { id: 32, name: "Bobby Robson", shirtName: "ROBSON", edition: "1958", kitKey: "1958_home", number: 10 },
+      { id: 33, name: "Tom Finney", shirtName: "FINNEY", edition: "1958", kitKey: "1958_home", number: 11 },
+      { id: 34, name: "Eddie Hopkinson", shirtName: "HOPKINSON", edition: "1958", kitKey: "1958_home", number: 12 },
+      { id: 35, name: "Alan Hodgkinson", shirtName: "HODGKINSON", edition: "1958", kitKey: "1958_home", number: 13 },
+      { id: 36, name: "Peter Sillett", shirtName: "SILLETT", edition: "1958", kitKey: "1958_home", number: 14 },
+      { id: 37, name: "Ronnie Clayton", shirtName: "CLAYTON", edition: "1958", kitKey: "1958_home", number: 15 },
+      { id: 38, name: "Maurice Norman", shirtName: "NORMAN", edition: "1958", kitKey: "1958_home", number: 16 },
+      { id: 39, name: "Peter Brabrook", shirtName: "BRABROOK", edition: "1958", kitKey: "1958_home", number: 17 },
+      { id: 40, name: "Peter Broadbent", shirtName: "BROADBENT", edition: "1958", kitKey: "1958_home", number: 18 },
+      { id: 41, name: "Bobby Smith", shirtName: "SMITH", edition: "1958", kitKey: "1958_home", number: 19 },
+      { id: 42, name: "Bobby Charlton", shirtName: "B. CHARLTON", edition: "1958", kitKey: "1958_home", number: 20 },
+      { id: 43, name: "Alan A'Court", shirtName: "A'COURT", edition: "1958", kitKey: "1958_home", number: 21 },
+      { id: 44, name: "Maurice Setters", shirtName: "SETTERS", edition: "1958", kitKey: "1958_home", number: 22 },
+      // 1962 World Cup (Chile)
+      { id: 45, name: "Ron Springett", shirtName: "SPRINGETT", edition: "1962", kitKey: "1962_home", number: 1 },
+      { id: 46, name: "Jimmy Armfield", shirtName: "ARMFIELD", edition: "1962", kitKey: "1962_away", number: 2 },
+      { id: 47, name: "Ray Wilson", shirtName: "R. WILSON", edition: "1962", kitKey: "1962_home", number: 3 },
+      { id: 48, name: "Bobby Robson", shirtName: "ROBSON", edition: "1962", kitKey: "1962_away", number: 4 },
+      { id: 49, name: "Peter Swan", shirtName: "SWAN", edition: "1962", kitKey: "1962_home", number: 5 },
+      { id: 50, name: "Ron Flowers", shirtName: "FLOWERS", edition: "1962", kitKey: "1962_away", number: 6 },
+      { id: 51, name: "John Connelly", shirtName: "CONNELLY", edition: "1962", kitKey: "1962_home", number: 7 },
+      { id: 52, name: "Jimmy Greaves", shirtName: "GREAVES", edition: "1962", kitKey: "1962_away", number: 8 },
+      { id: 53, name: "Gerry Hitchens", shirtName: "HITCHENS", edition: "1962", kitKey: "1962_home", number: 9 },
+      { id: 54, name: "Johnny Haynes", shirtName: "HAYNES", edition: "1962", kitKey: "1962_away", number: 10 },
+      { id: 55, name: "Bobby Charlton", shirtName: "B. CHARLTON", edition: "1962", kitKey: "1962_home", number: 11 },
+      { id: 56, name: "Alan Hodgkinson", shirtName: "HODGKINSON", edition: "1962", kitKey: "1962_away", number: 12 },
+      { id: 57, name: "Derek Kevan", shirtName: "KEVAN", edition: "1962", kitKey: "1962_home", number: 13 },
+      { id: 58, name: "Stan Anderson", shirtName: "S. ANDERSON", edition: "1962", kitKey: "1962_away", number: 14 },
+      { id: 59, name: "Maurice Norman", shirtName: "NORMAN", edition: "1962", kitKey: "1962_home", number: 15 },
+      { id: 60, name: "Bobby Moore", shirtName: "MOORE", edition: "1962", kitKey: "1962_away", number: 16 },
+      { id: 61, name: "Bryan Douglas", shirtName: "DOUGLAS", edition: "1962", kitKey: "1962_home", number: 17 },
+      { id: 62, name: "Ray Pointer", shirtName: "POINTER", edition: "1962", kitKey: "1962_away", number: 18 },
+      { id: 63, name: "Alan Peacock", shirtName: "PEACOCK", edition: "1962", kitKey: "1962_home", number: 19 },
+      { id: 64, name: "George Eastham", shirtName: "EASTHAM", edition: "1962", kitKey: "1962_away", number: 20 },
+      { id: 65, name: "Don Howe", shirtName: "HOWE", edition: "1962", kitKey: "1962_home", number: 21 },
+      { id: 66, name: "Gordon Banks", shirtName: "G. BANKS", edition: "1962", kitKey: "1962_away", number: 22 },
+      // 1966 World Cup (England)
+      { id: 67, name: "Gordon Banks", shirtName: "G. BANKS", edition: "1966", kitKey: "1966_away", number: 1 },
+      { id: 68, name: "George Cohen", shirtName: "COHEN", edition: "1966", kitKey: "1966_home", number: 2 },
+      { id: 69, name: "Ray Wilson", shirtName: "R. WILSON", edition: "1966", kitKey: "1966_away", number: 3 },
+      { id: 70, name: "Nobby Stiles", shirtName: "STILES", edition: "1966", kitKey: "1966_home", number: 4 },
+      { id: 71, name: "Jack Charlton", shirtName: "J. CHARLTON", edition: "1966", kitKey: "1966_away", number: 5 },
+      { id: 72, name: "Bobby Moore", shirtName: "MOORE", edition: "1966", kitKey: "1966_home", number: 6 },
+      { id: 73, name: "Alan Ball", shirtName: "BALL", edition: "1966", kitKey: "1966_away", number: 7 },
+      { id: 74, name: "Jimmy Greaves", shirtName: "GREAVES", edition: "1966", kitKey: "1966_home", number: 8 },
+      { id: 75, name: "Bobby Charlton", shirtName: "B. CHARLTON", edition: "1966", kitKey: "1966_away", number: 9 },
+      { id: 76, name: "Geoff Hurst", shirtName: "HURST", edition: "1966", kitKey: "1966_home", number: 10 },
+      { id: 77, name: "John Connelly", shirtName: "CONNELLY", edition: "1966", kitKey: "1966_away", number: 11 },
+      { id: 78, name: "Ron Springett", shirtName: "SPRINGETT", edition: "1966", kitKey: "1966_home", number: 12 },
+      { id: 79, name: "Peter Bonetti", shirtName: "BONETTI", edition: "1966", kitKey: "1966_away", number: 13 },
+      { id: 80, name: "Jimmy Armfield", shirtName: "ARMFIELD", edition: "1966", kitKey: "1966_home", number: 14 },
+      { id: 81, name: "Gerry Byrne", shirtName: "G. BYRNE", edition: "1966", kitKey: "1966_away", number: 15 },
+      { id: 82, name: "Martin Peters", shirtName: "PETERS", edition: "1966", kitKey: "1966_home", number: 16 },
+      { id: 83, name: "Ron Flowers", shirtName: "FLOWERS", edition: "1966", kitKey: "1966_away", number: 17 },
+      { id: 84, name: "Norman Hunter", shirtName: "HUNTER", edition: "1966", kitKey: "1966_home", number: 18 },
+      { id: 85, name: "Terry Paine", shirtName: "PAINE", edition: "1966", kitKey: "1966_away", number: 19 },
+      { id: 86, name: "Ian Callaghan", shirtName: "CALLAGHAN", edition: "1966", kitKey: "1966_home", number: 20 },
+      { id: 87, name: "Roger Hunt", shirtName: "HUNT", edition: "1966", kitKey: "1966_away", number: 21 },
+      { id: 88, name: "George Eastham", shirtName: "EASTHAM", edition: "1966", kitKey: "1966_home", number: 22 },
+      // 1970 World Cup (Mexico)
+      { id: 89, name: "Gordon Banks", shirtName: "G. BANKS", edition: "1970", kitKey: "1970_home", number: 1 },
+      { id: 90, name: "Keith Newton", shirtName: "NEWTON", edition: "1970", kitKey: "1970_away", number: 2 },
+      { id: 91, name: "Terry Cooper", shirtName: "COOPER", edition: "1970", kitKey: "1970_home", number: 3 },
+      { id: 92, name: "Alan Mullery", shirtName: "MULLERY", edition: "1970", kitKey: "1970_away", number: 4 },
+      { id: 93, name: "Brian Labone", shirtName: "LABONE", edition: "1970", kitKey: "1970_home", number: 5 },
+      { id: 94, name: "Bobby Moore", shirtName: "MOORE", edition: "1970", kitKey: "1970_away", number: 6 },
+      { id: 95, name: "Francis Lee", shirtName: "F. LEE", edition: "1970", kitKey: "1970_home", number: 7 },
+      { id: 96, name: "Alan Ball", shirtName: "BALL", edition: "1970", kitKey: "1970_away", number: 8 },
+      { id: 97, name: "Bobby Charlton", shirtName: "B. CHARLTON", edition: "1970", kitKey: "1970_home", number: 9 },
+      { id: 98, name: "Geoff Hurst", shirtName: "HURST", edition: "1970", kitKey: "1970_away", number: 10 },
+      { id: 99, name: "Martin Peters", shirtName: "PETERS", edition: "1970", kitKey: "1970_home", number: 11 },
+      { id: 100, name: "Peter Bonetti", shirtName: "BONETTI", edition: "1970", kitKey: "1970_away", number: 12 },
+      { id: 101, name: "Alex Stepney", shirtName: "STEPNEY", edition: "1970", kitKey: "1970_home", number: 13 },
+      { id: 102, name: "Tommy Wright", shirtName: "T. WRIGHT", edition: "1970", kitKey: "1970_away", number: 14 },
+      { id: 103, name: "Norman Hunter", shirtName: "HUNTER", edition: "1970", kitKey: "1970_home", number: 15 },
+      { id: 104, name: "Emlyn Hughes", shirtName: "HUGHES", edition: "1970", kitKey: "1970_away", number: 16 },
+      { id: 105, name: "Jack Charlton", shirtName: "J. CHARLTON", edition: "1970", kitKey: "1970_home", number: 17 },
+      { id: 106, name: "Colin Bell", shirtName: "BELL", edition: "1970", kitKey: "1970_away", number: 18 },
+      { id: 107, name: "Jeff Astle", shirtName: "ASTLE", edition: "1970", kitKey: "1970_home", number: 19 },
+      { id: 108, name: "Peter Osgood", shirtName: "OSGOOD", edition: "1970", kitKey: "1970_away", number: 20 },
+      { id: 109, name: "Allan Clarke", shirtName: "CLARKE", edition: "1970", kitKey: "1970_home", number: 21 },
+      { id: 110, name: "Nobby Stiles", shirtName: "STILES", edition: "1970", kitKey: "1970_away", number: 22 },
+      // 1982 World Cup (Spain)
+      { id: 111, name: "Ray Clemence", shirtName: "CLEMENCE", edition: "1982", kitKey: "1982_home", number: 1 },
+      { id: 112, name: "Viv Anderson", shirtName: "V. ANDERSON", edition: "1982", kitKey: "1982_away", number: 2 },
+      { id: 113, name: "Trevor Brooking", shirtName: "BROOKING", edition: "1982", kitKey: "1982_home", number: 3 },
+      { id: 114, name: "Terry Butcher", shirtName: "BUTCHER", edition: "1982", kitKey: "1982_away", number: 4 },
+      { id: 115, name: "Steve Coppell", shirtName: "COPPELL", edition: "1982", kitKey: "1982_home", number: 5 },
+      { id: 116, name: "Steve Foster", shirtName: "FOSTER", edition: "1982", kitKey: "1982_away", number: 6 },
+      { id: 117, name: "Kevin Keegan", shirtName: "KEEGAN", edition: "1982", kitKey: "1982_home", number: 7 },
+      { id: 118, name: "Trevor Francis", shirtName: "FRANCIS", edition: "1982", kitKey: "1982_away", number: 8 },
+      { id: 119, name: "Glenn Hoddle", shirtName: "HODDLE", edition: "1982", kitKey: "1982_home", number: 9 },
+      { id: 120, name: "Terry McDermott", shirtName: "McDERMOTT", edition: "1982", kitKey: "1982_away", number: 10 },
+      { id: 121, name: "Paul Mariner", shirtName: "MARINER", edition: "1982", kitKey: "1982_home", number: 11 },
+      { id: 122, name: "Mick Mills", shirtName: "M. MILLS", edition: "1982", kitKey: "1982_away", number: 12 },
+      { id: 123, name: "Joe Corrigan", shirtName: "CORRIGAN", edition: "1982", kitKey: "1982_home", number: 13 },
+      { id: 124, name: "Phil Neal", shirtName: "NEAL", edition: "1982", kitKey: "1982_away", number: 14 },
+      { id: 125, name: "Graham Rix", shirtName: "RIX", edition: "1982", kitKey: "1982_home", number: 15 },
+      { id: 126, name: "Bryan Robson", shirtName: "ROBSON", edition: "1982", kitKey: "1982_away", number: 16 },
+      { id: 127, name: "Kenny Sansom", shirtName: "SANSOM", edition: "1982", kitKey: "1982_home", number: 17 },
+      { id: 128, name: "Phil Thompson", shirtName: "THOMPSON", edition: "1982", kitKey: "1982_away", number: 18 },
+      { id: 129, name: "Ray Wilkins", shirtName: "WILKINS", edition: "1982", kitKey: "1982_home", number: 19 },
+      { id: 130, name: "Peter Withe", shirtName: "WITHE", edition: "1982", kitKey: "1982_away", number: 20 },
+      { id: 131, name: "Tony Woodcock", shirtName: "WOODCOCK", edition: "1982", kitKey: "1982_home", number: 21 },
+      { id: 132, name: "Peter Shilton", shirtName: "SHILTON", edition: "1982", kitKey: "1982_away", number: 22 },
+      // 1986 World Cup (Mexico)
+      { id: 133, name: "Peter Shilton", shirtName: "SHILTON", edition: "1986", kitKey: "1986_home", number: 1 },
+      { id: 134, name: "Gary Stevens", shirtName: "G. STEVENS", edition: "1986", kitKey: "1986_away", number: 2 },
+      { id: 135, name: "Kenny Sansom", shirtName: "SANSOM", edition: "1986", kitKey: "1986_home", number: 3 },
+      { id: 136, name: "Glenn Hoddle", shirtName: "HODDLE", edition: "1986", kitKey: "1986_away", number: 4 },
+      { id: 137, name: "Alvin Martin", shirtName: "MARTIN", edition: "1986", kitKey: "1986_home", number: 5 },
+      { id: 138, name: "Terry Butcher", shirtName: "BUTCHER", edition: "1986", kitKey: "1986_away", number: 6 },
+      { id: 139, name: "Bryan Robson", shirtName: "ROBSON", edition: "1986", kitKey: "1986_home", number: 7 },
+      { id: 140, name: "Ray Wilkins", shirtName: "WILKINS", edition: "1986", kitKey: "1986_away", number: 8 },
+      { id: 141, name: "Mark Hateley", shirtName: "HATELEY", edition: "1986", kitKey: "1986_home", number: 9 },
+      { id: 142, name: "Gary Lineker", shirtName: "LINEKER", edition: "1986", kitKey: "1986_away", number: 10 },
+      { id: 143, name: "Chris Waddle", shirtName: "WADDLE", edition: "1986", kitKey: "1986_home", number: 11 },
+      { id: 144, name: "Viv Anderson", shirtName: "V. ANDERSON", edition: "1986", kitKey: "1986_away", number: 12 },
+      { id: 145, name: "Chris Woods", shirtName: "WOODS", edition: "1986", kitKey: "1986_home", number: 13 },
+      { id: 146, name: "Terry Fenwick", shirtName: "FENWICK", edition: "1986", kitKey: "1986_away", number: 14 },
+      { id: 147, name: "Gary A. Stevens", shirtName: "G.A. STEVENS", edition: "1986", kitKey: "1986_home", number: 15 },
+      { id: 148, name: "Peter Reid", shirtName: "REID", edition: "1986", kitKey: "1986_away", number: 16 },
+      { id: 149, name: "Trevor Steven", shirtName: "STEVEN", edition: "1986", kitKey: "1986_home", number: 17 },
+      { id: 150, name: "Steve Hodge", shirtName: "HODGE", edition: "1986", kitKey: "1986_away", number: 18 },
+      { id: 151, name: "John Barnes", shirtName: "BARNES", edition: "1986", kitKey: "1986_home", number: 19 },
+      { id: 152, name: "Peter Beardsley", shirtName: "BEARDSLEY", edition: "1986", kitKey: "1986_away", number: 20 },
+      { id: 153, name: "Kerry Dixon", shirtName: "DIXON", edition: "1986", kitKey: "1986_home", number: 21 },
+      { id: 154, name: "Gary Bailey", shirtName: "BAILEY", edition: "1986", kitKey: "1986_away", number: 22 },
+      // 1990 World Cup (Italy) — Mark Wright (#14) excluded as fixed starter
+      { id: 155, name: "Peter Shilton", shirtName: "SHILTON", edition: "1990", kitKey: "1990_home", number: 1 },
+      { id: 156, name: "Gary Stevens", shirtName: "G. STEVENS", edition: "1990", kitKey: "1990_away", number: 2 },
+      { id: 157, name: "Stuart Pearce", shirtName: "PEARCE", edition: "1990", kitKey: "1990_home", number: 3 },
+      { id: 158, name: "Neil Webb", shirtName: "WEBB", edition: "1990", kitKey: "1990_away", number: 4 },
+      { id: 159, name: "Des Walker", shirtName: "D. WALKER", edition: "1990", kitKey: "1990_home", number: 5 },
+      { id: 160, name: "Terry Butcher", shirtName: "BUTCHER", edition: "1990", kitKey: "1990_away", number: 6 },
+      { id: 161, name: "Bryan Robson", shirtName: "ROBSON", edition: "1990", kitKey: "1990_home", number: 7 },
+      { id: 162, name: "Chris Waddle", shirtName: "WADDLE", edition: "1990", kitKey: "1990_away", number: 8 },
+      { id: 163, name: "Peter Beardsley", shirtName: "BEARDSLEY", edition: "1990", kitKey: "1990_home", number: 9 },
+      { id: 164, name: "Gary Lineker", shirtName: "LINEKER", edition: "1990", kitKey: "1990_away", number: 10 },
+      { id: 165, name: "John Barnes", shirtName: "BARNES", edition: "1990", kitKey: "1990_home", number: 11 },
+      { id: 166, name: "Paul Parker", shirtName: "PARKER", edition: "1990", kitKey: "1990_away", number: 12 },
+      { id: 167, name: "Chris Woods", shirtName: "WOODS", edition: "1990", kitKey: "1990_home", number: 13 },
+      { id: 168, name: "Tony Dorigo", shirtName: "DORIGO", edition: "1990", kitKey: "1990_home", number: 15 },
+      { id: 169, name: "Steve McMahon", shirtName: "McMAHON", edition: "1990", kitKey: "1990_away", number: 16 },
+      { id: 170, name: "David Platt", shirtName: "PLATT", edition: "1990", kitKey: "1990_home", number: 17 },
+      { id: 171, name: "Steve Hodge", shirtName: "HODGE", edition: "1990", kitKey: "1990_away", number: 18 },
+      { id: 172, name: "Paul Gascoigne", shirtName: "GASCOIGNE", edition: "1990", kitKey: "1990_home", number: 19 },
+      { id: 173, name: "Trevor Steven", shirtName: "STEVEN", edition: "1990", kitKey: "1990_away", number: 20 },
+      { id: 174, name: "Steve Bull", shirtName: "BULL", edition: "1990", kitKey: "1990_home", number: 21 },
+      { id: 175, name: "Dave Beasant", shirtName: "BEASANT", edition: "1990", kitKey: "1990_away", number: 22 },
+      // 1998 World Cup (France)
+      { id: 176, name: "David Seaman", shirtName: "SEAMAN", edition: "1998", kitKey: "1998_home", number: 1 },
+      { id: 177, name: "Sol Campbell", shirtName: "CAMPBELL", edition: "1998", kitKey: "1998_away", number: 2 },
+      { id: 178, name: "Graeme Le Saux", shirtName: "LE SAUX", edition: "1998", kitKey: "1998_home", number: 3 },
+      { id: 179, name: "Paul Ince", shirtName: "INCE", edition: "1998", kitKey: "1998_away", number: 4 },
+      { id: 180, name: "Tony Adams", shirtName: "ADAMS", edition: "1998", kitKey: "1998_home", number: 5 },
+      { id: 181, name: "Gareth Southgate", shirtName: "SOUTHGATE", edition: "1998", kitKey: "1998_away", number: 6 },
+      { id: 182, name: "David Beckham", shirtName: "BECKHAM", edition: "1998", kitKey: "1998_home", number: 7 },
+      { id: 183, name: "David Batty", shirtName: "BATTY", edition: "1998", kitKey: "1998_away", number: 8 },
+      { id: 184, name: "Alan Shearer", shirtName: "SHEARER", edition: "1998", kitKey: "1998_home", number: 9 },
+      { id: 185, name: "Teddy Sheringham", shirtName: "SHERINGHAM", edition: "1998", kitKey: "1998_away", number: 10 },
+      { id: 186, name: "Steve McManaman", shirtName: "McMANAMAN", edition: "1998", kitKey: "1998_home", number: 11 },
+      { id: 187, name: "Gary Neville", shirtName: "NEVILLE", edition: "1998", kitKey: "1998_away", number: 12 },
+      { id: 188, name: "Nigel Martyn", shirtName: "MARTYN", edition: "1998", kitKey: "1998_home", number: 13 },
+      { id: 189, name: "Darren Anderton", shirtName: "ANDERTON", edition: "1998", kitKey: "1998_away", number: 14 },
+      { id: 190, name: "Paul Merson", shirtName: "MERSON", edition: "1998", kitKey: "1998_home", number: 15 },
+      { id: 191, name: "Paul Scholes", shirtName: "SCHOLES", edition: "1998", kitKey: "1998_away", number: 16 },
+      { id: 192, name: "Rob Lee", shirtName: "R. LEE", edition: "1998", kitKey: "1998_home", number: 17 },
+      { id: 193, name: "Martin Keown", shirtName: "KEOWN", edition: "1998", kitKey: "1998_away", number: 18 },
+      { id: 194, name: "Les Ferdinand", shirtName: "L. FERDINAND", edition: "1998", kitKey: "1998_home", number: 19 },
+      { id: 195, name: "Michael Owen", shirtName: "M. OWEN", edition: "1998", kitKey: "1998_away", number: 20 },
+      { id: 196, name: "Rio Ferdinand", shirtName: "R. FERDINAND", edition: "1998", kitKey: "1998_home", number: 21 },
+      { id: 197, name: "Tim Flowers", shirtName: "T. FLOWERS", edition: "1998", kitKey: "1998_away", number: 22 },
+      // 2002 World Cup (South Korea & Japan)
+      { id: 198, name: "David Seaman", shirtName: "SEAMAN", edition: "2002", kitKey: "2002_home", number: 1 },
+      { id: 199, name: "Danny Mills", shirtName: "D. MILLS", edition: "2002", kitKey: "2002_away", number: 2 },
+      { id: 200, name: "Ashley Cole", shirtName: "A. COLE", edition: "2002", kitKey: "2002_home", number: 3 },
+      { id: 201, name: "Trevor Sinclair", shirtName: "SINCLAIR", edition: "2002", kitKey: "2002_away", number: 4 },
+      { id: 202, name: "Rio Ferdinand", shirtName: "R. FERDINAND", edition: "2002", kitKey: "2002_home", number: 5 },
+      { id: 203, name: "Sol Campbell", shirtName: "CAMPBELL", edition: "2002", kitKey: "2002_away", number: 6 },
+      { id: 204, name: "David Beckham", shirtName: "BECKHAM", edition: "2002", kitKey: "2002_home", number: 7 },
+      { id: 205, name: "Paul Scholes", shirtName: "SCHOLES", edition: "2002", kitKey: "2002_away", number: 8 },
+      { id: 206, name: "Robbie Fowler", shirtName: "FOWLER", edition: "2002", kitKey: "2002_home", number: 9 },
+      { id: 207, name: "Michael Owen", shirtName: "M. OWEN", edition: "2002", kitKey: "2002_away", number: 10 },
+      { id: 208, name: "Emile Heskey", shirtName: "HESKEY", edition: "2002", kitKey: "2002_home", number: 11 },
+      { id: 209, name: "Wes Brown", shirtName: "BROWN", edition: "2002", kitKey: "2002_away", number: 12 },
+      { id: 210, name: "Nigel Martyn", shirtName: "MARTYN", edition: "2002", kitKey: "2002_home", number: 13 },
+      { id: 211, name: "Wayne Bridge", shirtName: "BRIDGE", edition: "2002", kitKey: "2002_away", number: 14 },
+      { id: 212, name: "Martin Keown", shirtName: "KEOWN", edition: "2002", kitKey: "2002_home", number: 15 },
+      { id: 213, name: "Gareth Southgate", shirtName: "SOUTHGATE", edition: "2002", kitKey: "2002_away", number: 16 },
+      { id: 214, name: "Teddy Sheringham", shirtName: "SHERINGHAM", edition: "2002", kitKey: "2002_home", number: 17 },
+      { id: 215, name: "Owen Hargreaves", shirtName: "HARGREAVES", edition: "2002", kitKey: "2002_away", number: 18 },
+      { id: 216, name: "Joe Cole", shirtName: "J. COLE", edition: "2002", kitKey: "2002_home", number: 19 },
+      { id: 217, name: "Darius Vassell", shirtName: "VASSELL", edition: "2002", kitKey: "2002_away", number: 20 },
+      { id: 218, name: "Nicky Butt", shirtName: "BUTT", edition: "2002", kitKey: "2002_home", number: 21 },
+      { id: 219, name: "David James", shirtName: "D. JAMES", edition: "2002", kitKey: "2002_away", number: 22 },
+      { id: 220, name: "Kieron Dyer", shirtName: "DYER", edition: "2002", kitKey: "2002_home", number: 23 },
+      // 2006 World Cup (Germany)
+      { id: 221, name: "Paul Robinson", shirtName: "ROBINSON", edition: "2006", kitKey: "2006_home", number: 1 },
+      { id: 222, name: "Gary Neville", shirtName: "NEVILLE", edition: "2006", kitKey: "2006_away", number: 2 },
+      { id: 223, name: "Ashley Cole", shirtName: "A. COLE", edition: "2006", kitKey: "2006_home", number: 3 },
+      { id: 224, name: "Steven Gerrard", shirtName: "GERRARD", edition: "2006", kitKey: "2006_away", number: 4 },
+      { id: 225, name: "Rio Ferdinand", shirtName: "R. FERDINAND", edition: "2006", kitKey: "2006_home", number: 5 },
+      { id: 226, name: "John Terry", shirtName: "TERRY", edition: "2006", kitKey: "2006_away", number: 6 },
+      { id: 227, name: "David Beckham", shirtName: "BECKHAM", edition: "2006", kitKey: "2006_home", number: 7 },
+      { id: 228, name: "Frank Lampard", shirtName: "LAMPARD", edition: "2006", kitKey: "2006_away", number: 8 },
+      { id: 229, name: "Wayne Rooney", shirtName: "ROONEY", edition: "2006", kitKey: "2006_home", number: 9 },
+      { id: 230, name: "Michael Owen", shirtName: "M. OWEN", edition: "2006", kitKey: "2006_away", number: 10 },
+      { id: 231, name: "Joe Cole", shirtName: "J. COLE", edition: "2006", kitKey: "2006_home", number: 11 },
+      { id: 232, name: "Sol Campbell", shirtName: "CAMPBELL", edition: "2006", kitKey: "2006_away", number: 12 },
+      { id: 233, name: "David James", shirtName: "D. JAMES", edition: "2006", kitKey: "2006_home", number: 13 },
+      { id: 234, name: "Wayne Bridge", shirtName: "BRIDGE", edition: "2006", kitKey: "2006_away", number: 14 },
+      { id: 235, name: "Jamie Carragher", shirtName: "CARRAGHER", edition: "2006", kitKey: "2006_home", number: 15 },
+      { id: 236, name: "Owen Hargreaves", shirtName: "HARGREAVES", edition: "2006", kitKey: "2006_away", number: 16 },
+      { id: 237, name: "Jermaine Jenas", shirtName: "JENAS", edition: "2006", kitKey: "2006_home", number: 17 },
+      { id: 238, name: "Michael Carrick", shirtName: "CARRICK", edition: "2006", kitKey: "2006_away", number: 18 },
+      { id: 239, name: "Aaron Lennon", shirtName: "LENNON", edition: "2006", kitKey: "2006_home", number: 19 },
+      { id: 240, name: "Stewart Downing", shirtName: "DOWNING", edition: "2006", kitKey: "2006_away", number: 20 },
+      { id: 241, name: "Peter Crouch", shirtName: "CROUCH", edition: "2006", kitKey: "2006_home", number: 21 },
+      { id: 242, name: "Scott Carson", shirtName: "CARSON", edition: "2006", kitKey: "2006_away", number: 22 },
+      { id: 243, name: "Theo Walcott", shirtName: "WALCOTT", edition: "2006", kitKey: "2006_home", number: 23 },
+      // 2010 World Cup (South Africa)
+      { id: 244, name: "David James", shirtName: "D. JAMES", edition: "2010", kitKey: "2010_home", number: 1 },
+      { id: 245, name: "Glen Johnson", shirtName: "JOHNSON", edition: "2010", kitKey: "2010_away", number: 2 },
+      { id: 246, name: "Ashley Cole", shirtName: "A. COLE", edition: "2010", kitKey: "2010_home", number: 3 },
+      { id: 247, name: "Steven Gerrard", shirtName: "GERRARD", edition: "2010", kitKey: "2010_away", number: 4 },
+      { id: 248, name: "Michael Dawson", shirtName: "DAWSON", edition: "2010", kitKey: "2010_home", number: 5 },
+      { id: 249, name: "John Terry", shirtName: "TERRY", edition: "2010", kitKey: "2010_away", number: 6 },
+      { id: 250, name: "Aaron Lennon", shirtName: "LENNON", edition: "2010", kitKey: "2010_home", number: 7 },
+      { id: 251, name: "Frank Lampard", shirtName: "LAMPARD", edition: "2010", kitKey: "2010_away", number: 8 },
+      { id: 252, name: "Peter Crouch", shirtName: "CROUCH", edition: "2010", kitKey: "2010_home", number: 9 },
+      { id: 253, name: "Wayne Rooney", shirtName: "ROONEY", edition: "2010", kitKey: "2010_away", number: 10 },
+      { id: 254, name: "Joe Cole", shirtName: "J. COLE", edition: "2010", kitKey: "2010_home", number: 11 },
+      { id: 255, name: "Robert Green", shirtName: "R. GREEN", edition: "2010", kitKey: "2010_away", number: 12 },
+      { id: 256, name: "Stephen Warnock", shirtName: "WARNOCK", edition: "2010", kitKey: "2010_home", number: 13 },
+      { id: 257, name: "Gareth Barry", shirtName: "BARRY", edition: "2010", kitKey: "2010_away", number: 14 },
+      { id: 258, name: "Matthew Upson", shirtName: "UPSON", edition: "2010", kitKey: "2010_home", number: 15 },
+      { id: 259, name: "James Milner", shirtName: "MILNER", edition: "2010", kitKey: "2010_away", number: 16 },
+      { id: 260, name: "Shaun Wright-Phillips", shirtName: "WRIGHT-PHILLIPS", edition: "2010", kitKey: "2010_home", number: 17 },
+      { id: 261, name: "Jamie Carragher", shirtName: "CARRAGHER", edition: "2010", kitKey: "2010_away", number: 18 },
+      { id: 262, name: "Jermain Defoe", shirtName: "DEFOE", edition: "2010", kitKey: "2010_home", number: 19 },
+      { id: 263, name: "Ledley King", shirtName: "KING", edition: "2010", kitKey: "2010_away", number: 20 },
+      { id: 264, name: "Emile Heskey", shirtName: "HESKEY", edition: "2010", kitKey: "2010_home", number: 21 },
+      { id: 265, name: "Michael Carrick", shirtName: "CARRICK", edition: "2010", kitKey: "2010_away", number: 22 },
+      { id: 266, name: "Joe Hart", shirtName: "HART", edition: "2010", kitKey: "2010_home", number: 23 },
+      // 2014 World Cup (Brazil)
+      { id: 267, name: "Joe Hart", shirtName: "HART", edition: "2014", kitKey: "2014_home", number: 1 },
+      { id: 268, name: "Glen Johnson", shirtName: "JOHNSON", edition: "2014", kitKey: "2014_away", number: 2 },
+      { id: 269, name: "Leighton Baines", shirtName: "BAINES", edition: "2014", kitKey: "2014_home", number: 3 },
+      { id: 270, name: "Steven Gerrard", shirtName: "GERRARD", edition: "2014", kitKey: "2014_away", number: 4 },
+      { id: 271, name: "Gary Cahill", shirtName: "CAHILL", edition: "2014", kitKey: "2014_home", number: 5 },
+      { id: 272, name: "Phil Jagielka", shirtName: "JAGIELKA", edition: "2014", kitKey: "2014_away", number: 6 },
+      { id: 273, name: "Jack Wilshere", shirtName: "WILSHERE", edition: "2014", kitKey: "2014_home", number: 7 },
+      { id: 274, name: "Frank Lampard", shirtName: "LAMPARD", edition: "2014", kitKey: "2014_away", number: 8 },
+      { id: 275, name: "Daniel Sturridge", shirtName: "STURRIDGE", edition: "2014", kitKey: "2014_home", number: 9 },
+      { id: 276, name: "Wayne Rooney", shirtName: "ROONEY", edition: "2014", kitKey: "2014_away", number: 10 },
+      { id: 277, name: "Danny Welbeck", shirtName: "WELBECK", edition: "2014", kitKey: "2014_home", number: 11 },
+      { id: 278, name: "Chris Smalling", shirtName: "SMALLING", edition: "2014", kitKey: "2014_away", number: 12 },
+      { id: 279, name: "Ben Foster", shirtName: "B. FOSTER", edition: "2014", kitKey: "2014_home", number: 13 },
+      { id: 280, name: "Jordan Henderson", shirtName: "J. HENDERSON", edition: "2014", kitKey: "2014_away", number: 14 },
+      { id: 281, name: "Alex Oxlade-Chamberlain", shirtName: "OXLADE-CHAMBERLAIN", edition: "2014", kitKey: "2014_home", number: 15 },
+      { id: 282, name: "Phil Jones", shirtName: "JONES", edition: "2014", kitKey: "2014_away", number: 16 },
+      { id: 283, name: "James Milner", shirtName: "MILNER", edition: "2014", kitKey: "2014_home", number: 17 },
+      { id: 284, name: "Rickie Lambert", shirtName: "LAMBERT", edition: "2014", kitKey: "2014_away", number: 18 },
+      { id: 285, name: "Raheem Sterling", shirtName: "STERLING", edition: "2014", kitKey: "2014_home", number: 19 },
+      { id: 286, name: "Adam Lallana", shirtName: "LALLANA", edition: "2014", kitKey: "2014_away", number: 20 },
+      { id: 287, name: "Ross Barkley", shirtName: "BARKLEY", edition: "2014", kitKey: "2014_home", number: 21 },
+      { id: 288, name: "Fraser Forster", shirtName: "FORSTER", edition: "2014", kitKey: "2014_away", number: 22 },
+      { id: 289, name: "Luke Shaw", shirtName: "SHAW", edition: "2014", kitKey: "2014_home", number: 23 },
+      // 2018 World Cup (Russia)
+      { id: 290, name: "Jordan Pickford", shirtName: "PICKFORD", edition: "2018", kitKey: "2018_home", number: 1 },
+      { id: 291, name: "Kyle Walker", shirtName: "K. WALKER", edition: "2018", kitKey: "2018_away", number: 2 },
+      { id: 292, name: "Danny Rose", shirtName: "ROSE", edition: "2018", kitKey: "2018_home", number: 3 },
+      { id: 293, name: "Eric Dier", shirtName: "DIER", edition: "2018", kitKey: "2018_away", number: 4 },
+      { id: 294, name: "John Stones", shirtName: "STONES", edition: "2018", kitKey: "2018_home", number: 5 },
+      { id: 295, name: "Harry Maguire", shirtName: "MAGUIRE", edition: "2018", kitKey: "2018_away", number: 6 },
+      { id: 296, name: "Jesse Lingard", shirtName: "LINGARD", edition: "2018", kitKey: "2018_home", number: 7 },
+      { id: 297, name: "Jordan Henderson", shirtName: "J. HENDERSON", edition: "2018", kitKey: "2018_away", number: 8 },
+      { id: 298, name: "Harry Kane", shirtName: "KANE", edition: "2018", kitKey: "2018_home", number: 9 },
+      { id: 299, name: "Raheem Sterling", shirtName: "STERLING", edition: "2018", kitKey: "2018_away", number: 10 },
+      { id: 300, name: "Jamie Vardy", shirtName: "VARDY", edition: "2018", kitKey: "2018_home", number: 11 },
+      { id: 301, name: "Kieran Trippier", shirtName: "TRIPPIER", edition: "2018", kitKey: "2018_away", number: 12 },
+      { id: 302, name: "Jack Butland", shirtName: "BUTLAND", edition: "2018", kitKey: "2018_home", number: 13 },
+      { id: 303, name: "Danny Welbeck", shirtName: "WELBECK", edition: "2018", kitKey: "2018_away", number: 14 },
+      { id: 304, name: "Gary Cahill", shirtName: "CAHILL", edition: "2018", kitKey: "2018_home", number: 15 },
+      { id: 305, name: "Phil Jones", shirtName: "JONES", edition: "2018", kitKey: "2018_away", number: 16 },
+      { id: 306, name: "Fabian Delph", shirtName: "DELPH", edition: "2018", kitKey: "2018_home", number: 17 },
+      { id: 307, name: "Ashley Young", shirtName: "YOUNG", edition: "2018", kitKey: "2018_away", number: 18 },
+      { id: 308, name: "Marcus Rashford", shirtName: "RASHFORD", edition: "2018", kitKey: "2018_home", number: 19 },
+      { id: 309, name: "Dele Alli", shirtName: "DELE", edition: "2018", kitKey: "2018_away", number: 20 },
+      { id: 310, name: "Ruben Loftus-Cheek", shirtName: "LOFTUS-CHEEK", edition: "2018", kitKey: "2018_home", number: 21 },
+      { id: 311, name: "Trent Alexander-Arnold", shirtName: "ALEXANDER-ARNOLD", edition: "2018", kitKey: "2018_away", number: 22 },
+      { id: 312, name: "Nick Pope", shirtName: "POPE", edition: "2018", kitKey: "2018_home", number: 23 },
+      // 2022 World Cup (Qatar)
+      { id: 313, name: "Jordan Pickford", shirtName: "PICKFORD", edition: "2022", kitKey: "2022_home", number: 1 },
+      { id: 314, name: "Kyle Walker", shirtName: "K. WALKER", edition: "2022", kitKey: "2022_away", number: 2 },
+      { id: 315, name: "Luke Shaw", shirtName: "SHAW", edition: "2022", kitKey: "2022_home", number: 3 },
+      { id: 316, name: "Declan Rice", shirtName: "RICE", edition: "2022", kitKey: "2022_away", number: 4 },
+      { id: 317, name: "John Stones", shirtName: "STONES", edition: "2022", kitKey: "2022_home", number: 5 },
+      { id: 318, name: "Harry Maguire", shirtName: "MAGUIRE", edition: "2022", kitKey: "2022_away", number: 6 },
+      { id: 319, name: "Jack Grealish", shirtName: "GREALISH", edition: "2022", kitKey: "2022_home", number: 7 },
+      { id: 320, name: "Jordan Henderson", shirtName: "J. HENDERSON", edition: "2022", kitKey: "2022_away", number: 8 },
+      { id: 321, name: "Harry Kane", shirtName: "KANE", edition: "2022", kitKey: "2022_home", number: 9 },
+      { id: 322, name: "Raheem Sterling", shirtName: "STERLING", edition: "2022", kitKey: "2022_away", number: 10 },
+      { id: 323, name: "Marcus Rashford", shirtName: "RASHFORD", edition: "2022", kitKey: "2022_home", number: 11 },
+      { id: 324, name: "Kieran Trippier", shirtName: "TRIPPIER", edition: "2022", kitKey: "2022_away", number: 12 },
+      { id: 325, name: "Nick Pope", shirtName: "POPE", edition: "2022", kitKey: "2022_home", number: 13 },
+      { id: 326, name: "Kalvin Phillips", shirtName: "PHILLIPS", edition: "2022", kitKey: "2022_away", number: 14 },
+      { id: 327, name: "Eric Dier", shirtName: "DIER", edition: "2022", kitKey: "2022_home", number: 15 },
+      { id: 328, name: "Conor Coady", shirtName: "COADY", edition: "2022", kitKey: "2022_away", number: 16 },
+      { id: 329, name: "Bukayo Saka", shirtName: "SAKA", edition: "2022", kitKey: "2022_home", number: 17 },
+      { id: 330, name: "Trent Alexander-Arnold", shirtName: "ALEXANDER-ARNOLD", edition: "2022", kitKey: "2022_away", number: 18 },
+      { id: 331, name: "Mason Mount", shirtName: "MOUNT", edition: "2022", kitKey: "2022_home", number: 19 },
+      { id: 332, name: "Phil Foden", shirtName: "FODEN", edition: "2022", kitKey: "2022_away", number: 20 },
+      { id: 333, name: "Ben White", shirtName: "WHITE", edition: "2022", kitKey: "2022_home", number: 21 },
+      { id: 334, name: "Jude Bellingham", shirtName: "BELLINGHAM", edition: "2022", kitKey: "2022_away", number: 22 },
+      { id: 335, name: "Aaron Ramsdale", shirtName: "RAMSDALE", edition: "2022", kitKey: "2022_home", number: 23 },
+      { id: 336, name: "Callum Wilson", shirtName: "C. WILSON", edition: "2022", kitKey: "2022_away", number: 24 },
+      { id: 337, name: "James Maddison", shirtName: "MADDISON", edition: "2022", kitKey: "2022_home", number: 25 },
+      { id: 338, name: "Conor Gallagher", shirtName: "GALLAGHER", edition: "2022", kitKey: "2022_away", number: 26 },
+      // 2026 World Cup (Canada, Mexico & United States)
+      { id: 339, name: "Jordan Pickford", shirtName: "PICKFORD", edition: "2026", kitKey: "2026_home", number: 1 },
+      { id: 340, name: "Ezri Konsa", shirtName: "KONSA", edition: "2026", kitKey: "2026_away", number: 2 },
+      { id: 341, name: "Nico O'Reilly", shirtName: "O'REILLY", edition: "2026", kitKey: "2026_home", number: 3 },
+      { id: 342, name: "Declan Rice", shirtName: "RICE", edition: "2026", kitKey: "2026_away", number: 4 },
+      { id: 343, name: "John Stones", shirtName: "STONES", edition: "2026", kitKey: "2026_home", number: 5 },
+      { id: 344, name: "Marc Guéhi", shirtName: "GUÉHI", edition: "2026", kitKey: "2026_away", number: 6 },
+      { id: 345, name: "Bukayo Saka", shirtName: "SAKA", edition: "2026", kitKey: "2026_home", number: 7 },
+      { id: 346, name: "Elliot Anderson", shirtName: "E. ANDERSON", edition: "2026", kitKey: "2026_away", number: 8 },
+      { id: 347, name: "Harry Kane", shirtName: "KANE", edition: "2026", kitKey: "2026_home", number: 9 },
+      { id: 348, name: "Jude Bellingham", shirtName: "BELLINGHAM", edition: "2026", kitKey: "2026_away", number: 10 },
+      { id: 349, name: "Marcus Rashford", shirtName: "RASHFORD", edition: "2026", kitKey: "2026_home", number: 11 },
+      { id: 350, name: "Trevoh Chalobah", shirtName: "CHALOBAH", edition: "2026", kitKey: "2026_away", number: 12 },
+      { id: 351, name: "Dean Henderson", shirtName: "D. HENDERSON", edition: "2026", kitKey: "2026_home", number: 13 },
+      { id: 352, name: "Jordan Henderson", shirtName: "J. HENDERSON", edition: "2026", kitKey: "2026_away", number: 14 },
+      { id: 353, name: "Dan Burn", shirtName: "BURN", edition: "2026", kitKey: "2026_home", number: 15 },
+      { id: 354, name: "Kobbie Mainoo", shirtName: "MAINOO", edition: "2026", kitKey: "2026_away", number: 16 },
+      { id: 355, name: "Morgan Rogers", shirtName: "ROGERS", edition: "2026", kitKey: "2026_home", number: 17 },
+      { id: 356, name: "Anthony Gordon", shirtName: "GORDON", edition: "2026", kitKey: "2026_away", number: 18 },
+      { id: 357, name: "Ollie Watkins", shirtName: "WATKINS", edition: "2026", kitKey: "2026_home", number: 19 },
+      { id: 358, name: "Noni Madueke", shirtName: "MADUEKE", edition: "2026", kitKey: "2026_away", number: 20 },
+      { id: 359, name: "Eberechi Eze", shirtName: "EZE", edition: "2026", kitKey: "2026_home", number: 21 },
+      { id: 360, name: "Ivan Toney", shirtName: "TONEY", edition: "2026", kitKey: "2026_away", number: 22 },
+      { id: 361, name: "James Trafford", shirtName: "TRAFFORD", edition: "2026", kitKey: "2026_home", number: 23 },
+      { id: 362, name: "Reece James", shirtName: "R. JAMES", edition: "2026", kitKey: "2026_away", number: 24 },
+      { id: 363, name: "Djed Spence", shirtName: "SPENCE", edition: "2026", kitKey: "2026_home", number: 25 },
+      { id: 364, name: "Jarell Quansah", shirtName: "QUANSAH", edition: "2026", kitKey: "2026_away", number: 26 }
+    ];
+
+    // =========================================================================
+    // 2. CONSTANTS & STATE
+    // =========================================================================
+    const ENDLESS_BEST_KEY = "pymb_eng_wc_endless_best_v1";
+    const QUESTION_TIME_LIMIT = 25;
+    const MAX_LIVES = 3;
+
+    let deck = [], currentPlayer = null, nextPlayer = null;
+    let stepIndex = 1, score = 0, correctCount = 0, lives = MAX_LIVES, resultsHistory = [];
+    let endlessBest = 0, isResolving = false, timerInterval = null, timeRemaining = QUESTION_TIME_LIMIT;
+    try { endlessBest = parseInt(localStorage.getItem(ENDLESS_BEST_KEY) || "0", 10) || 0; } catch (e) {}
+
+    // =========================================================================
+    // 3. SVG SHIRT RENDERER
+    // =========================================================================
+    let svgUid = 0;
+    function createShirtHTML(player, options = {}) {
+      const revealed = options.revealed !== false;
+      const slotId = options.slotId || "card";
+      const animateDeal = !!options.animateDeal;
+      const kit = ENGLAND_KITS[player.kitKey] || ENGLAND_KITS["1966_away"];
+      const uid = `${slotId}-${++svgUid}`;
+
+      const nameLen = player.shirtName.length;
+      const nameFontSize = nameLen >= 14 ? 12 : nameLen >= 11 ? 14 : nameLen >= 9 ? 16 : 19;
+      const extraBodySvg = kit.pattern === "band" ? `<rect x="44" y="102" width="132" height="36" fill="${kit.stripeColor}" clip-path="url(#clip-${uid})" opacity="0.9" />` : "";
+      const displayValue = revealed ? player.number : "?";
+      const numberFontSize = revealed ? (String(player.number).length >= 2 ? 78 : 88) : 96;
+      const numberClass = revealed ? "card-number-val" : "card-number-val pulse-mystery";
+
+      return `
+        <div class="shirt-stage ${animateDeal ? 'animate-deal' : ''}">
+          <div class="w-full mx-auto relative z-10">
+            <svg viewBox="0 0 220 220" class="w-full h-auto drop-shadow-[0_12px_20px_rgba(0,0,0,0.7)]" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <clipPath id="clip-${uid}"><path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z" /></clipPath>
+                <linearGradient id="shade-${uid}" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#000000" stop-opacity="0.26" />
+                  <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0.3" />
+                </linearGradient>
+                <path id="arch-${uid}" d="M 48 80 Q 110 56 172 80" fill="none" />
+              </defs>
+              <path d="M 52 28 L 12 66 L 34 108 L 58 92 Z" fill="${kit.sleeves}" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M 14 68 L 34 106" stroke="${kit.trim}" stroke-width="5" stroke-linecap="round" />
+              <path d="M 168 28 L 208 66 L 186 108 L 162 92 Z" fill="${kit.sleeves}" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M 206 68 L 186 106" stroke="${kit.trim}" stroke-width="5" stroke-linecap="round" />
+              <path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z" fill="${kit.body}" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+              ${extraBodySvg}
+              <path d="M 52 28 Q 110 12 168 28 L 172 84 L 168 210 Q 110 220 52 210 L 48 84 Z" fill="url(#shade-${uid})" />
+              <path d="M 78 23 Q 110 42 142 23 Q 110 14 78 23 Z" fill="${kit.collar}" stroke="#0f172a" stroke-width="2" />
+              <path d="M 86 24 Q 110 35 134 24" fill="none" stroke="${kit.trim}" stroke-width="1.5" opacity="0.85" />
+              <text font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${nameFontSize}" font-weight="700" letter-spacing="1.8" fill="${kit.text}" stroke="${kit.textStroke}" stroke-width="1.6" paint-order="stroke fill">
+                <textPath href="#arch-${uid}" startOffset="50%" text-anchor="middle">${player.shirtName}</textPath>
+              </text>
+              <g class="${numberClass}" id="num-group-${slotId}">
+                <text x="110" y="176" text-anchor="middle" font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${numberFontSize}" font-weight="700" letter-spacing="-1" fill="${revealed ? kit.text : '#f3e09c'}" stroke="${revealed ? kit.textStroke : '#0f172a'}" stroke-width="3.6" paint-order="stroke fill">${displayValue}</text>
+              </g>
+            </svg>
+          </div>
+          <div class="mt-1 sm:mt-1.5 flex justify-center w-full">
+            <div class="ribbon-banner">${(WORLD_CUP_HOSTS[player.edition] || `World Cup ${player.edition}`).toUpperCase()}</div>
+          </div>
+          <div id="stamp-${slotId}" class="result-stamp"></div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. GAME ENGINE
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      const startView = document.getElementById("startView");
+      const gameView = document.getElementById("gameView");
+      const topBarGame = document.getElementById("topBarGame");
+      const scoreEl = document.getElementById("scoreEl");
+      const welcomeEndlessBest = document.getElementById("welcomeEndlessBest");
+      const endlessModeBtn = document.getElementById("endlessModeBtn");
+      const modeLabel = document.getElementById("modeLabel");
+      const nextPointsLabel = document.getElementById("nextPointsLabel");
+      const progressPips = document.getElementById("progressPips");
+      const livesContainer = document.getElementById("livesContainer");
+      const leftCardSlot = document.getElementById("leftCardSlot");
+      const rightCardSlot = document.getElementById("rightCardSlot");
+      const promptText = document.getElementById("promptText");
+      const timerText = document.getElementById("timerText");
+      const timerBar = document.getElementById("timerBar");
+      const resultModal = document.getElementById("resultModal");
+      const resultModalCard = document.getElementById("resultModalCard");
+      const modalBadge = document.getElementById("modalBadge");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalFinalScore = document.getElementById("modalFinalScore");
+      const modalBestScore = document.getElementById("modalBestScore");
+      const finalMatchupEl = document.getElementById("finalMatchupEl");
+      const shareScoreBtn = document.getElementById("shareScoreBtn");
+      const shareScoreBtnText = document.getElementById("shareScoreBtnText");
+      const btnHigher = document.getElementById("btnHigher");
+      const btnSame = document.getElementById("btnSame");
+      const btnLower = document.getElementById("btnLower");
+      const playAgainBtn = document.getElementById("playAgainBtn");
+      const backToMenuBtn = document.getElementById("backToMenuBtn");
+      const menuBtn = document.getElementById("menuBtn");
+      const homeBtn = document.getElementById("homeBtn");
+
+      const shuffle = arr => { const c = arr.slice(); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; };
+      const updateWelcomeScores = () => { welcomeEndlessBest.textContent = endlessBest; };
+      const renderLives = shakeLast => {
+        livesContainer.innerHTML = "";
+        for (let i = 1; i <= MAX_LIVES; i++) {
+          const span = document.createElement("span");
+          span.className = `heart-icon ${i <= lives ? "heart-active" : "heart-lost"} ${shakeLast && i === lives + 1 ? "heart-shake" : ""}`;
+          span.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+          livesContainer.appendChild(span);
+        }
+      };
+
+      const stopTimer = () => { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } };
+      const updateTimerDisplay = () => {
+        const s = Math.max(0, Math.ceil(timeRemaining));
+        timerText.textContent = `${s} ${s === 1 ? "second" : "seconds"}`;
+        timerBar.style.width = `${Math.max(0, Math.min(100, (timeRemaining / QUESTION_TIME_LIMIT) * 100))}%`;
+        timerBar.classList.remove("warning", "danger");
+        if (timeRemaining <= 5) timerBar.classList.add("danger");
+        else if (timeRemaining <= 10) timerBar.classList.add("warning");
+      };
+      const startTimer = () => {
+        stopTimer();
+        timeRemaining = QUESTION_TIME_LIMIT;
+        updateTimerDisplay();
+        const t0 = Date.now();
+        timerInterval = setInterval(() => {
+          timeRemaining = Math.max(0, QUESTION_TIME_LIMIT - (Date.now() - t0) / 1000);
+          updateTimerDisplay();
+          if (timeRemaining <= 0) { stopTimer(); handleTimeout(); }
+        }, 100);
+      };
+
+      const setButtonsDisabled = d => { btnHigher.disabled = d; btnSame.disabled = d; btnLower.disabled = d; };
+      const saveBestScore = () => {
+        try {
+          if (score > endlessBest) { endlessBest = score; localStorage.setItem(ENDLESS_BEST_KEY, String(endlessBest)); }
+        } catch (e) {}
+      };
+      const updateHUD = shakeLife => {
+        scoreEl.textContent = score;
+        renderLives(!!shakeLife);
+        modeLabel.textContent = `Endless Shuffle · Question ${stepIndex}`;
+        nextPointsLabel.textContent = "Next Correct: +1 pt";
+        progressPips.innerHTML = `<div class="w-full h-1.5 rounded-full bg-[#1d4ed8]/60 border border-[#d4af37]/40"></div>`;
+      };
+
+      const renderArena = animateRight => {
+        leftCardSlot.innerHTML = createShirtHTML(currentPlayer, { revealed: true, slotId: "left", animateDeal: false });
+        rightCardSlot.innerHTML = createShirtHTML(nextPlayer, { revealed: false, slotId: "right", animateDeal: animateRight });
+      };
+      const revealRightNumber = () => {
+        const g = document.getElementById("num-group-right");
+        if (!g) return;
+        const kit = ENGLAND_KITS[nextPlayer.kitKey] || ENGLAND_KITS["1966_away"];
+        const fs = String(nextPlayer.number).length >= 2 ? 78 : 88;
+        g.classList.remove("pulse-mystery");
+        g.innerHTML = `<text x="110" y="176" text-anchor="middle" font-family="'Bebas Neue', 'Oswald', sans-serif" font-size="${fs}" font-weight="700" letter-spacing="-1" fill="${kit.text}" stroke="${kit.textStroke}" stroke-width="3.6" paint-order="stroke fill">${nextPlayer.number}</text>`;
+        g.style.transformOrigin = "110px 148px";
+        g.classList.add("animate-reveal");
+      };
+      const drawEndlessNext = () => {
+        if (deck.length === 0) deck = shuffle(ALL_PLAYERS.filter(p => !currentPlayer || p.id !== currentPlayer.id));
+        return deck.pop();
+      };
+      const advanceAfterAnswer = (isVictory, timedOut) => {
+        const out = lives <= 0;
+        if (out) {
+          saveBestScore();
+          updateHUD(false);
+          setTimeout(() => { showResultModal(false, timedOut); isResolving = false; }, 1150);
+        } else {
+          stepIndex++;
+          updateHUD(false);
+          setTimeout(() => {
+            currentPlayer = nextPlayer;
+            nextPlayer = drawEndlessNext();
+            renderArena(true);
+            promptText.innerHTML = `Is <strong>${nextPlayer.name}</strong>'s squad number<br />higher, lower, or the same as <strong>#${currentPlayer.number}</strong>?`;
+            setButtonsDisabled(false);
+            isResolving = false;
+            startTimer();
+          }, 1150);
+        }
+      };
+
+      const handleTimeout = () => {
+        if (isResolving) return;
+        isResolving = true; setButtonsDisabled(true); revealRightNumber(); lives--; resultsHistory.push(false); updateHUD(true);
+        const s = document.getElementById("stamp-right");
+        setTimeout(() => { if (s) { s.textContent = lives <= 0 ? "TIME'S UP!" : "TIME'S UP! -1 LIFE"; s.className = "result-stamp stamp-wrong show"; } }, 180);
+        advanceAfterAnswer(false, true);
+      };
+      const handleGuess = choice => {
+        if (isResolving) return;
+        isResolving = true; stopTimer(); setButtonsDisabled(true); revealRightNumber();
+        const ok = (choice === "higher" && nextPlayer.number > currentPlayer.number) ||
+                   (choice === "lower" && nextPlayer.number < currentPlayer.number) ||
+                   (choice === "same" && nextPlayer.number === currentPlayer.number);
+        let stampText = ok ? (choice === "same" ? "EXACT TIE!" : "CORRECT!") : (lives <= 1 ? "WRONG!" : "WRONG! -1 LIFE");
+        let stampClass = ok ? (choice === "same" ? "stamp-tie" : "stamp-correct") : "stamp-wrong";
+        if (ok) { score += 1; correctCount++; resultsHistory.push(true); saveBestScore(); }
+        else { lives--; resultsHistory.push(false); updateHUD(true); }
+        const s = document.getElementById("stamp-right");
+        setTimeout(() => { if (s) { s.textContent = stampText; s.className = `result-stamp ${stampClass} show`; } }, 180);
+        advanceAfterAnswer(ok, false);
+      };
+
+      const showMenu = () => { stopTimer(); resultModal.classList.add("hidden"); gameView.classList.add("hidden"); topBarGame.classList.add("hidden"); startView.classList.remove("hidden"); updateWelcomeScores(); };
+      const startGame = () => {
+        stopTimer();
+        score = 0; correctCount = 0; lives = MAX_LIVES; resultsHistory = []; stepIndex = 1; isResolving = false;
+        currentPlayer = MARK_WRIGHT;
+        deck = shuffle(ALL_PLAYERS);
+        nextPlayer = drawEndlessNext();
+        startView.classList.add("hidden"); resultModal.classList.add("hidden"); topBarGame.classList.remove("hidden"); gameView.classList.remove("hidden");
+        updateHUD(false); renderArena(false);
+        promptText.innerHTML = `Is <strong>${nextPlayer.name}</strong>'s squad number<br />higher, lower, or the same as <strong>#${currentPlayer.number}</strong>?`;
+        setButtonsDisabled(false); startTimer();
+      };
+
+      const showResultModal = (isVictory, timedOut) => {
+        stopTimer();
+        shareScoreBtnText.textContent = "SHARE SCORE";
+        modalFinalScore.textContent = `${score}`;
+        modalBestScore.textContent = `${endlessBest}`;
+        resultModalCard.className = "retro-card w-full max-w-sm card-theme-red";
+        modalBadge.textContent = timedOut ? "Out of Lives · Clock Expired" : "Full Time Whistle";
+        modalTitle.textContent = timedOut ? "TIME'S UP!" : "GAME OVER";
+        finalMatchupEl.innerHTML = `
+          <div class="flex items-center justify-between text-white"><div class="text-left"><div class="text-[10px] uppercase text-[#f3e09c]">${WORLD_CUP_HOSTS[currentPlayer.edition] || `WC ${currentPlayer.edition}`}</div><div class="font-semibold">${currentPlayer.name}</div></div><div class="font-display text-2xl text-[#f3e09c]">#${currentPlayer.number}</div></div>
+          <div class="my-1.5 border-t border-[#d4af37]/30"></div>
+          <div class="flex items-center justify-between text-white"><div class="text-left"><div class="text-[10px] uppercase text-[#f3e09c]">${WORLD_CUP_HOSTS[nextPlayer.edition] || `WC ${nextPlayer.edition}`}</div><div class="font-semibold">${nextPlayer.name}</div></div><div class="font-display text-2xl text-white">#${nextPlayer.number}</div></div>
+        `;
+        resultModal.classList.remove("hidden");
+      };
+
+      const handleShare = () => {
+        const text = `Play Your Mark Wright · England World Cup Edition\n${resultsHistory.map(x => x ? "✅" : "❌").join("")}\nScore: ${score}\nLives used: ${MAX_LIVES - lives}/${MAX_LIVES}`;
+        const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); shareScoreBtnText.textContent = "✅ COPIED!"; } catch (e) { shareScoreBtnText.textContent = "COPY FAILED"; }
+        document.body.removeChild(ta);
+        setTimeout(() => { shareScoreBtnText.textContent = "SHARE SCORE"; }, 2200);
+      };
+
+      endlessModeBtn.addEventListener("click", startGame);
+      shareScoreBtn.addEventListener("click", handleShare);
+      playAgainBtn.addEventListener("click", startGame);
+      backToMenuBtn.addEventListener("click", showMenu);
+      menuBtn.addEventListener("click", showMenu);
+      homeBtn.addEventListener("click", showMenu);
+      btnHigher.addEventListener("click", () => handleGuess("higher"));
+      btnSame.addEventListener("click", () => handleGuess("same"));
+      btnLower.addEventListener("click", () => handleGuess("lower"));
+      updateWelcomeScores();
+    });
+  </script>
+</body>
+</html>
